@@ -5,117 +5,320 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SAMPLE: Bluebird Bakery &amp; Café (made-up business) | On The Map Sites</title>
 <meta name="robots" content="noindex">
+<meta name="theme-color" content="#2b1d14">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="https://images.unsplash.com/photo-1793133350525-4035aab0d3df?w=1600&q=70&auto=format&fit=crop">
 <style>
-  :root { --cream:#fdf6ec; --brown:#5a3e2b; --crust:#b5651d; --blue:#3d6e9e; --ink:#2b1d14; }
+  :root { --cream:#fbf5ec; --paper:#fffdf9; --brown:#2b1d14; --cocoa:#5a3e2b; --crust:#b8692a; --blue:#2f5f8a; --soft:#7a6150; --line:#eadcc8; }
   * { box-sizing:border-box; }
-  body { margin:0; font-family: Georgia, "Times New Roman", serif; color:var(--ink); background:var(--cream); line-height:1.6; }
-  .sans { font-family: system-ui, "Segoe UI", Roboto, sans-serif; }
-  .sample-bar { background:#fff3cd; color:#5c4400; text-align:center; font-size:.9rem; padding:9px 14px; border-bottom:1px solid #f0d98a; position:sticky; top:0; z-index:5; font-family:system-ui, sans-serif; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; font-family:"DM Sans", system-ui, sans-serif; color:var(--brown); background:var(--cream); line-height:1.65; font-size:17px; }
+  img { max-width:100%; display:block; height:auto; }
+  .serif { font-family:"Fraunces", Georgia, serif; }
+  .sample-bar { background:#fff3cd; color:#5c4400; text-align:center; font-size:.88rem; padding:8px 14px; border-bottom:1px solid #f0d98a; }
   .sample-bar a { color:#5c4400; font-weight:700; }
-  .wrap { max-width:1000px; margin:0 auto; padding:0 20px; }
-  header { text-align:center; padding:34px 20px 10px; }
-  .logo { font-size:2.4rem; color:var(--brown); margin:0; letter-spacing:.01em; }
+  .wrap { max-width:1140px; margin:0 auto; padding:0 22px; }
+  section { padding:92px 0; scroll-margin-top:70px; }
+  header { position:sticky; top:0; z-index:20; background:rgba(251,245,236,.94); backdrop-filter:blur(8px); border-bottom:1px solid var(--line); }
+  header .wrap { display:flex; align-items:center; justify-content:space-between; gap:18px; padding-top:14px; padding-bottom:14px; }
+  .logo { font-family:"Fraunces", Georgia, serif; font-weight:700; font-size:1.55rem; color:var(--brown); text-decoration:none; display:flex; align-items:center; gap:10px; letter-spacing:-.01em; }
+  .logo svg { width:34px; height:34px; }
   .logo span { color:var(--blue); }
-  .tag { font-style:italic; color:var(--crust); margin:4px 0 14px; }
-  nav { font-family:system-ui, sans-serif; font-weight:600; }
-  nav a { color:var(--brown); text-decoration:none; margin:0 10px; }
-  .hero { margin:24px auto 0; max-width:1000px; border-radius:20px; overflow:hidden; display:grid; grid-template-columns:1fr 1fr; background:#fff; box-shadow:0 20px 40px -28px rgba(43,29,20,.5); }
-  .hero .img { background: radial-gradient(circle at 30% 40%, #f4d6a6 0 18%, transparent 19%), radial-gradient(circle at 65% 60%, #e9b872 0 22%, transparent 23%), radial-gradient(circle at 70% 25%, #f7e1bd 0 12%, transparent 13%), linear-gradient(135deg,#c98a4b,#8a5a33); min-height:320px; }
-  .hero .txt { padding:40px; }
-  h1 { font-size:clamp(1.9rem,4vw,2.6rem); line-height:1.15; margin:0 0 12px; color:var(--brown); }
-  .btn { display:inline-block; font-family:system-ui, sans-serif; background:var(--blue); color:#fff; padding:13px 22px; border-radius:999px; font-weight:700; text-decoration:none; margin:6px 8px 0 0; }
-  .btn.o { background:transparent; color:var(--blue); border:2px solid var(--blue); }
-  section { padding:56px 0; }
-  h2 { font-size:2rem; color:var(--brown); text-align:center; margin:0 0 26px; }
-  .menu { display:grid; grid-template-columns:1fr 1fr; gap:28px 48px; }
-  .menu h3 { font-family:system-ui, sans-serif; text-transform:uppercase; letter-spacing:.12em; font-size:.85rem; color:var(--crust); border-bottom:1px solid #e6d5bd; padding-bottom:6px; }
-  .item { display:flex; justify-content:space-between; gap:14px; padding:6px 0; }
-  .item small { display:block; color:#7a6150; font-style:italic; }
-  .gal { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
-  .gal div { aspect-ratio:4/3; border-radius:14px; }
-  .info { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; font-family:system-ui, sans-serif; }
-  .info .box { background:#fff; border-radius:14px; padding:22px; text-align:center; }
-  .info h3 { margin:0 0 6px; color:var(--brown); font-family:Georgia, serif; }
-  footer { text-align:center; padding:30px 20px; color:#7a6150; font-size:.9rem; font-family:system-ui, sans-serif; }
-  @media (max-width:780px){ .hero,.menu,.info{grid-template-columns:1fr} .gal{grid-template-columns:1fr 1fr} }
+  nav { display:flex; gap:26px; font-weight:500; }
+  nav a { color:var(--cocoa); text-decoration:none; }
+  nav a:hover { color:var(--brown); }
+  .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:14px 26px; border-radius:999px; font-weight:700; text-decoration:none; border:0; cursor:pointer; font-family:inherit; font-size:1rem; }
+  .btn.blue { background:var(--blue); color:#fff; }
+  .btn.blue:hover { background:#244c70; }
+  .btn.line { border:2px solid currentColor; color:inherit; background:transparent; }
+  .btn.cream { background:var(--cream); color:var(--brown); }
+  header .btn { padding:10px 20px; }
+  /* hero */
+  .hero { position:relative; min-height:640px; display:flex; align-items:center; color:#fff; background:#2b1d14 url("https://images.unsplash.com/photo-1793133350525-4035aab0d3df?w=1600&q=70&auto=format&fit=crop") center/cover; }
+  .hero::before { content:""; position:absolute; inset:0; background:linear-gradient(90deg, rgba(30,18,10,.85), rgba(30,18,10,.35) 70%, rgba(30,18,10,.1)); }
+  .hero .wrap { position:relative; width:100%; }
+  .open { display:inline-flex; align-items:center; gap:10px; background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.3); padding:7px 14px; border-radius:999px; font-weight:500; font-size:.95rem; }
+  .open i { width:9px; height:9px; border-radius:50%; background:#5fd38d; }
+  h1 { font-family:"Fraunces", Georgia, serif; font-weight:700; font-size:clamp(2.6rem, 6vw, 4.6rem); line-height:1.02; letter-spacing:-.02em; margin:20px 0 18px; max-width:10.5em; }
+  h1 em { color:#f3c98b; }
+  .hero p { font-size:1.2rem; max-width:30em; color:#f3e7d8; margin:0; }
+  .btns { display:flex; gap:12px; flex-wrap:wrap; margin-top:30px; }
+  /* info strip */
+  .strip { background:var(--paper); border-bottom:1px solid var(--line); }
+  .strip .wrap { display:grid; grid-template-columns:repeat(3,1fr); }
+  .strip div { padding:24px 22px; display:flex; gap:14px; align-items:center; }
+  .strip div + div { border-left:1px solid var(--line); }
+  .strip svg { width:28px; height:28px; color:var(--crust); flex:none; }
+  .strip b { display:block; }
+  .strip small { color:var(--soft); font-size:.92rem; }
+  /* headings */
+  .kicker { font-family:"Fraunces", Georgia, serif; font-style:italic; color:var(--crust); font-size:1.15rem; margin:0 0 6px; }
+  h2 { font-family:"Fraunces", Georgia, serif; font-weight:700; font-size:clamp(2rem, 3.8vw, 3rem); line-height:1.08; letter-spacing:-.015em; margin:0 0 16px; }
+  .center { text-align:center; }
+  .intro { max-width:620px; margin:0 auto 50px; color:var(--soft); font-size:1.08rem; }
+  /* favorites */
+  .favs { display:grid; grid-template-columns:repeat(4,1fr); gap:20px; }
+  .fav { background:var(--paper); border-radius:20px; overflow:hidden; border:1px solid var(--line); }
+  .fav img { aspect-ratio:1; object-fit:cover; width:100%; }
+  .fav div { padding:18px 20px 22px; }
+  .fav h3 { font-family:"Fraunces", Georgia, serif; font-size:1.25rem; margin:0 0 2px; }
+  .fav p { margin:0; color:var(--soft); font-size:.95rem; }
+  .fav .pr { margin-top:10px; font-weight:700; color:var(--crust); }
+  /* menu */
+  .menuwrap { background:var(--paper); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+  .tabs { display:flex; justify-content:center; gap:8px; margin-bottom:38px; flex-wrap:wrap; }
+  .tabs button { font:inherit; font-weight:700; border:1px solid var(--line); background:#fff; color:var(--cocoa); padding:10px 20px; border-radius:999px; cursor:pointer; }
+  .tabs button[aria-selected="true"] { background:var(--brown); color:#fff; border-color:var(--brown); }
+  .panel { max-width:820px; margin:0 auto; display:grid; grid-template-columns:1fr 1fr; gap:6px 56px; }
+  .panel[hidden] { display:none; }
+  .item { display:flex; align-items:baseline; gap:10px; padding:12px 0; border-bottom:1px dashed var(--line); }
+  .item b { font-family:"Fraunces", Georgia, serif; font-size:1.12rem; font-weight:500; }
+  .item small { display:block; color:var(--soft); font-size:.9rem; }
+  .item .dots { flex:1; }
+  .item .pr { font-weight:700; }
+  .note { text-align:center; color:var(--soft); margin-top:30px; font-size:.95rem; }
+  /* story */
+  .story { display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center; }
+  .stack { position:relative; }
+  .stack img:first-child { border-radius:24px; aspect-ratio:4/5; object-fit:cover; width:85%; }
+  .stack img:last-child { position:absolute; right:0; bottom:-30px; width:48%; aspect-ratio:1; object-fit:cover; border-radius:20px; border:8px solid var(--cream); }
+  .sign { font-family:"Fraunces", Georgia, serif; font-style:italic; font-size:1.3rem; color:var(--cocoa); }
+  /* gallery */
+  .gal { display:grid; grid-template-columns:repeat(4,1fr); grid-auto-rows:210px; gap:14px; }
+  .gal img { width:100%; height:100%; object-fit:cover; border-radius:16px; }
+  .gal .t { grid-row:span 2; }
+  .gal .w { grid-column:span 2; }
+  /* reviews */
+  .quotes { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+  .q { background:var(--paper); border:1px solid var(--line); border-radius:20px; padding:30px; }
+  .q p { font-family:"Fraunces", Georgia, serif; font-size:1.18rem; line-height:1.45; margin:10px 0 16px; }
+  .q .st { color:#e0a100; letter-spacing:2px; }
+  .q small { color:var(--soft); }
+  /* visit */
+  .visit { background:var(--brown); color:#f3e7d8; }
+  .visit .wrap { display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:center; }
+  .visit h2 { color:#fff; }
+  .hours { width:100%; border-collapse:collapse; margin:18px 0 26px; }
+  .hours td { padding:9px 0; border-bottom:1px solid rgba(255,255,255,.12); }
+  .hours td:last-child { text-align:right; font-weight:700; color:#fff; }
+  .hours tr.today td { color:#f3c98b; }
+  .visit img { border-radius:24px; aspect-ratio:4/3; object-fit:cover; }
+  .visit a:not(.btn) { color:#f3c98b; }
+  footer { background:#1e130c; color:#b9a593; padding:38px 0 110px; font-size:.95rem; }
+  footer .wrap { display:flex; justify-content:space-between; gap:24px; flex-wrap:wrap; }
+  footer a { color:#fff; }
+  .mbar { display:none; }
+  a:focus-visible, button:focus-visible { outline:3px solid var(--crust); outline-offset:3px; }
+  @media (max-width:940px) {
+    nav { display:none; }
+    .favs { grid-template-columns:1fr 1fr; }
+    .panel, .story, .visit .wrap, .quotes { grid-template-columns:1fr; }
+    .story { gap:70px; }
+    .strip .wrap { grid-template-columns:1fr; }
+    .strip div + div { border-left:0; border-top:1px solid var(--line); }
+    .gal { grid-template-columns:1fr 1fr; grid-auto-rows:160px; }
+    .gal .w { grid-column:span 2; }
+    section { padding:64px 0; }
+    .hero { min-height:560px; }
+    .hero::before { background:linear-gradient(0deg, rgba(30,18,10,.9) 15%, rgba(30,18,10,.45)); }
+    .mbar { display:grid; grid-template-columns:1fr 1fr; gap:10px; position:fixed; left:0; right:0; bottom:0; padding:10px 12px calc(10px + env(safe-area-inset-bottom)); background:var(--paper); border-top:1px solid var(--line); z-index:30; box-shadow:0 -10px 30px -18px rgba(0,0,0,.4); }
+    .mbar .btn { padding:13px; }
+    header .btn { display:none; }
+  }
+  @media (max-width:520px) { .favs { grid-template-columns:1fr; } .logo { font-size:1.3rem; } }
+  @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
 </style>
 </head>
 <body>
-<div class="sample-bar">🛈 <strong>Sample design</strong> for a made-up business. Bluebird Bakery &amp; Café is not a real company. Built by <a href="../../index.html">On The Map Sites</a>.</div>
+<div class="sample-bar">ⓘ <strong>Sample design</strong> for a made-up business. Bluebird Bakery &amp; Café is not a real company. Built by <a href="../../index.html">On The Map Sites</a>.</div>
 
 <header>
-  <p class="logo">Bluebird <span>Bakery</span> &amp; Café</p>
-  <p class="tag">Baked from scratch every morning since 2009</p>
-  <nav><a href="#menu">Menu</a><a href="#gallery">Gallery</a><a href="#visit">Visit</a></nav>
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Bluebird Bakery and Café home">
+      <svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="17" fill="#2f5f8a"/><path d="M8 19c3-6 9-8 15-6l4-3-1 5c0 5-4 9-10 9-4 0-7-2-8-5z" fill="#fbf5ec"/><circle cx="21" cy="15" r="1.3" fill="#2f5f8a"/></svg>
+      Bluebird <span>Bakery</span>
+    </a>
+    <nav aria-label="Main"><a href="#favorites">Favorites</a><a href="#menu">Menu</a><a href="#story">Our story</a><a href="#visit">Visit</a></nav>
+    <a class="btn blue" href="#menu" data-demo="On a real Pro site, this opens online ordering (for example Square, Toast or Clover) so customers can pay ahead and skip the line.">Order ahead</a>
+  </div>
 </header>
 
-<div class="hero">
-  <div class="img" role="img" aria-label="Photo placeholder of fresh pastries"></div>
-  <div class="txt">
-    <h1>Warm croissants, good coffee, and a seat by the window.</h1>
-    <p>Sourdough, pastries and celebration cakes made by hand on Main Street in Maple Falls. Order ahead and skip the line.</p>
-    <a class="btn" href="#menu" onclick="alert('In a real Pro site this opens online ordering (e.g. Square or Toast).');return false;">Order ahead</a>
-    <a class="btn o" href="#menu">See the menu</a>
+<main id="top">
+<section class="hero" aria-label="Introduction">
+  <div class="wrap">
+    <span class="open"><i aria-hidden="true"></i>Open today until 3pm · Downtown Conway</span>
+    <h1>Baked from scratch, <em>every single morning.</em></h1>
+    <p>Buttery croissants, slow-rise sourdough and celebration cakes, made by hand since 2009. Order ahead and skip the line.</p>
+    <div class="btns">
+      <a class="btn blue" href="#menu" data-demo="On a real Pro site, this opens online ordering (for example Square, Toast or Clover) so customers can pay ahead and skip the line.">Order ahead</a>
+      <a class="btn line" href="#menu">See the menu</a>
+    </div>
+  </div>
+</section>
+
+<div class="strip">
+  <div class="wrap">
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><b>Open Tue–Sun</b><small>6:30am–3pm · Closed Mondays</small></span></div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><span><b>Oak Street, Downtown Conway</b><small>Free parking out back</small></span></div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16l-1.5 12a2 2 0 0 1-2 1.8h-9a2 2 0 0 1-2-1.8z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><span><b>Order ahead online</b><small>Ready in 15 minutes</small></span></div>
   </div>
 </div>
 
-<section id="menu">
+<section id="favorites">
   <div class="wrap">
-    <h2>Menu</h2>
-    <div class="menu">
-      <div>
-        <h3>Pastries</h3>
-        <div class="item"><span>Butter croissant</span><b>$3.75</b></div>
-        <div class="item"><span>Almond croissant<small>twice-baked, almond cream</small></span><b>$4.50</b></div>
-        <div class="item"><span>Blueberry scone</span><b>$3.50</b></div>
-        <div class="item"><span>Cinnamon roll<small>Saturdays only</small></span><b>$4.25</b></div>
-      </div>
-      <div>
-        <h3>Coffee &amp; tea</h3>
-        <div class="item"><span>Drip coffee</span><b>$2.75</b></div>
-        <div class="item"><span>Latte / cappuccino</span><b>$4.75</b></div>
-        <div class="item"><span>Honey lavender latte</span><b>$5.25</b></div>
-        <div class="item"><span>Loose-leaf tea</span><b>$3.25</b></div>
-      </div>
-      <div>
-        <h3>Breads</h3>
-        <div class="item"><span>Country sourdough</span><b>$8.00</b></div>
-        <div class="item"><span>Seeded rye</span><b>$8.50</b></div>
-        <div class="item"><span>Baguette</span><b>$4.00</b></div>
-      </div>
-      <div>
-        <h3>Lunch</h3>
-        <div class="item"><span>Turkey &amp; brie on sourdough</span><b>$11.50</b></div>
-        <div class="item"><span>Tomato soup &amp; grilled cheese</span><b>$10.00</b></div>
-        <div class="item"><span>Seasonal quiche<small>with side salad</small></span><b>$9.75</b></div>
-      </div>
+    <p class="kicker center">Fresh out of the oven</p>
+    <h2 class="center">Customer favorites</h2>
+    <p class="intro center">Come early. The almond croissants are usually gone by ten.</p>
+    <div class="favs">
+      <div class="fav"><img src="https://images.unsplash.com/photo-1793803961485-42ff9babcda5?w=600&q=70&auto=format&fit=crop" alt="Croissants served with tongs from a wooden tray" loading="lazy"><div><h3>Butter croissant</h3><p>72-hour laminated dough, French butter.</p><div class="pr">$3.75</div></div></div>
+      <div class="fav"><img src="https://images.unsplash.com/photo-1707528904105-4a97ac86feb5?w=600&q=70&auto=format&fit=crop" alt="Cinnamon rolls and pastries on the counter" loading="lazy"><div><h3>Cinnamon roll</h3><p>Brown butter glaze, baked to order on Sundays.</p><div class="pr">$4.50</div></div></div>
+      <div class="fav"><img src="https://images.unsplash.com/photo-1738898326912-83ec04de4ccf?w=600&q=70&auto=format&fit=crop" alt="Bread and pastries behind the bakery counter" loading="lazy"><div><h3>Country sourdough</h3><p>Wild yeast, two-day rise, crackly crust.</p><div class="pr">$8.00</div></div></div>
+      <div class="fav"><img src="https://images.unsplash.com/photo-1723910065937-423711621b02?w=600&q=70&auto=format&fit=crop" alt="Pastry display case" loading="lazy"><div><h3>Seasonal fruit tart</h3><p>Vanilla bean custard, Arkansas berries.</p><div class="pr">$5.25</div></div></div>
     </div>
   </div>
 </section>
 
-<section id="gallery" style="background:#fff">
+<section class="menuwrap" id="menu">
   <div class="wrap">
-    <h2>From our kitchen</h2>
+    <p class="kicker center">Updated every week</p>
+    <h2 class="center">The menu</h2>
+    <p class="intro center" style="margin-bottom:30px">On your real site, you can update this menu yourself from your phone in about a minute.</p>
+    <div class="tabs" role="tablist" aria-label="Menu sections">
+      <button role="tab" aria-selected="true" aria-controls="p1" id="t1">Pastries</button>
+      <button role="tab" aria-selected="false" aria-controls="p2" id="t2" tabindex="-1">Breads</button>
+      <button role="tab" aria-selected="false" aria-controls="p3" id="t3" tabindex="-1">Coffee</button>
+      <button role="tab" aria-selected="false" aria-controls="p4" id="t4" tabindex="-1">Lunch</button>
+    </div>
+    <div class="panel" role="tabpanel" id="p1" aria-labelledby="t1">
+      <div class="item"><span><b>Butter croissant</b></span><span class="dots"></span><span class="pr">$3.75</span></div>
+      <div class="item"><span><b>Almond croissant</b><small>Twice-baked, frangipane</small></span><span class="dots"></span><span class="pr">$4.75</span></div>
+      <div class="item"><span><b>Pain au chocolat</b></span><span class="dots"></span><span class="pr">$4.25</span></div>
+      <div class="item"><span><b>Cinnamon roll</b></span><span class="dots"></span><span class="pr">$4.50</span></div>
+      <div class="item"><span><b>Blueberry scone</b><small>Lemon glaze</small></span><span class="dots"></span><span class="pr">$3.50</span></div>
+      <div class="item"><span><b>Seasonal fruit tart</b></span><span class="dots"></span><span class="pr">$5.25</span></div>
+    </div>
+    <div class="panel" role="tabpanel" id="p2" aria-labelledby="t2" hidden>
+      <div class="item"><span><b>Country sourdough</b></span><span class="dots"></span><span class="pr">$8.00</span></div>
+      <div class="item"><span><b>Seeded rye</b></span><span class="dots"></span><span class="pr">$8.50</span></div>
+      <div class="item"><span><b>Baguette</b></span><span class="dots"></span><span class="pr">$4.00</span></div>
+      <div class="item"><span><b>Brioche loaf</b><small>Fridays only</small></span><span class="dots"></span><span class="pr">$9.00</span></div>
+    </div>
+    <div class="panel" role="tabpanel" id="p3" aria-labelledby="t3" hidden>
+      <div class="item"><span><b>Drip coffee</b><small>Local roaster, free refills</small></span><span class="dots"></span><span class="pr">$2.75</span></div>
+      <div class="item"><span><b>Latte</b></span><span class="dots"></span><span class="pr">$4.75</span></div>
+      <div class="item"><span><b>Honey lavender latte</b></span><span class="dots"></span><span class="pr">$5.50</span></div>
+      <div class="item"><span><b>Cold brew</b></span><span class="dots"></span><span class="pr">$4.25</span></div>
+    </div>
+    <div class="panel" role="tabpanel" id="p4" aria-labelledby="t4" hidden>
+      <div class="item"><span><b>Turkey &amp; brie on sourdough</b></span><span class="dots"></span><span class="pr">$11.50</span></div>
+      <div class="item"><span><b>Tomato soup &amp; grilled cheese</b></span><span class="dots"></span><span class="pr">$10.00</span></div>
+      <div class="item"><span><b>Quiche of the day</b><small>With a small salad</small></span><span class="dots"></span><span class="pr">$9.75</span></div>
+      <div class="item"><span><b>Chicken salad croissant</b></span><span class="dots"></span><span class="pr">$10.50</span></div>
+    </div>
+    <p class="note">Celebration cakes need 48 hours' notice. <a href="#visit" style="color:var(--blue);font-weight:700">Order a cake</a></p>
+  </div>
+</section>
+
+<section id="story">
+  <div class="wrap story">
+    <div class="stack">
+      <img src="https://images.unsplash.com/photo-1771498637378-c5ff74b70b52?w=900&q=70&auto=format&fit=crop" alt="Wooden display case full of baked goods" loading="lazy">
+      <img src="https://images.unsplash.com/photo-1777709350429-d152848a698e?w=500&q=70&auto=format&fit=crop" alt="Pastries on display" loading="lazy">
+    </div>
+    <div>
+      <p class="kicker">Our story</p>
+      <h2>A little corner bakery with a big oven</h2>
+      <p style="color:var(--soft)">We opened Bluebird in 2009 with one oven, two mixers and a lot of early mornings. Today we bake more than 600 pastries a day, still by hand, still starting at 3am.</p>
+      <p style="color:var(--soft)">We buy flour from a family mill, berries from Arkansas farms, and coffee from a roaster a few blocks away. Pull up a chair. Stay a while.</p>
+      <p class="sign">Maggie &amp; Tom, owners (sample)</p>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:40px">
+  <div class="wrap">
     <div class="gal">
-      <div style="background:linear-gradient(135deg,#e9b872,#a0522d)"></div>
-      <div style="background:linear-gradient(135deg,#f7e1bd,#c98a4b)"></div>
-      <div style="background:linear-gradient(135deg,#d9a066,#6b4226)"></div>
+      <img class="t" src="https://images.unsplash.com/photo-1620830958756-46335282c574?w=600&q=70&auto=format&fit=crop" alt="Bread on the glass display counter" loading="lazy">
+      <img class="w" src="https://images.unsplash.com/photo-1738866299755-6ef45d3fc01e?w=900&q=70&auto=format&fit=crop" alt="Bakery counter filled with baked goods" loading="lazy">
+      <img src="https://images.unsplash.com/photo-1771498326035-c148ca1511de?w=500&q=70&auto=format&fit=crop" alt="Fresh bread and pastries in a case" loading="lazy">
+      <img src="https://images.unsplash.com/photo-1528591922185-a0eb2f8f50b6?w=500&q=70&auto=format&fit=crop" alt="Pastries in a serve-over counter" loading="lazy">
+      <img class="w" src="https://images.unsplash.com/photo-1793803988823-b1652adb2def?w=900&q=70&auto=format&fit=crop" alt="Fresh croissants on a wooden tray" loading="lazy">
     </div>
-    <p class="sans" style="text-align:center;font-size:.85rem;color:#7a6150">Photo placeholders. A real site uses the owner's own photos.</p>
   </div>
 </section>
 
-<section id="visit">
+<section style="padding-top:20px">
   <div class="wrap">
-    <h2>Come visit</h2>
-    <div class="info">
-      <div class="box"><h3>Hours</h3>Tue–Fri 7am–3pm<br>Sat–Sun 8am–2pm<br>Closed Mondays</div>
-      <div class="box"><h3>Find us</h3>123 Main Street<br>Maple Falls<br>(made-up address)</div>
-      <div class="box"><h3>Cakes &amp; catering</h3>Custom cakes with 3 days' notice.<br>Call (555) 010-0123</div>
+    <p class="kicker center">Kind words</p>
+    <h2 class="center" style="margin-bottom:40px">What Conway is saying</h2>
+    <div class="quotes">
+      <div class="q"><span class="st">★★★★★</span><p>"The almond croissant ruined every other croissant for me. Worth the drive from Little Rock."</p><small>Sample review</small></div>
+      <div class="q"><span class="st">★★★★★</span><p>"Ordered ahead on my phone, walked in, and it was waiting for me. Best part of my morning."</p><small>Sample review</small></div>
+      <div class="q"><span class="st">★★★★★</span><p>"They made our wedding cake and every guest asked where it came from. Beautiful and delicious."</p><small>Sample review</small></div>
     </div>
   </div>
 </section>
 
-<footer>Bluebird Bakery &amp; Café is a made-up business. This is a sample design by <a href="../../index.html">On The Map Sites</a>.</footer>
+<section class="visit" id="visit">
+  <div class="wrap">
+    <div>
+      <p class="kicker" style="color:#f3c98b">Come say hi</p>
+      <h2>Visit the bakery</h2>
+      <p>Oak Street, Downtown Conway, AR<br><a href="tel:+15015550199">(501) 555-0199</a></p>
+      <table class="hours">
+        <tr><td>Monday</td><td>Closed</td></tr>
+        <tr class="today"><td>Tuesday – Friday</td><td>6:30am – 3pm</td></tr>
+        <tr><td>Saturday</td><td>7am – 3pm</td></tr>
+        <tr><td>Sunday</td><td>8am – 2pm</td></tr>
+      </table>
+      <div class="btns" style="margin-top:0">
+        <a class="btn cream" href="#visit" data-demo="On a real site, this opens Google Maps directions to the bakery.">Get directions</a>
+        <a class="btn line" href="#visit" data-demo="On a real Pro site, customers can choose a cake, pick a date and pay a deposit online.">Order a cake</a>
+      </div>
+    </div>
+    <img src="https://images.unsplash.com/photo-1788731328763-2dc2b535115b?w=900&q=70&auto=format&fit=crop" alt="Bakery storefront with a striped awning" loading="lazy">
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><strong style="color:#fff" class="serif">Bluebird Bakery &amp; Café</strong><br>Baked fresh daily in Downtown Conway</div>
+    <div>Tue–Sun · Closed Mondays<br><a href="tel:+15015550199">(501) 555-0199</a></div>
+    <div>Made-up business. Sample design by <a href="../../index.html">On The Map Sites</a>.<br>Photos: Unsplash.</div>
+  </div>
+</footer>
+
+<div class="mbar">
+  <a class="btn blue" href="#menu" data-demo="On a real Pro site, this opens online ordering so customers can pay ahead and skip the line.">Order ahead</a>
+  <a class="btn line" href="tel:+15015550199" style="color:var(--brown)">Call</a>
+</div>
+
+<script>
+// Menu tabs
+(function () {
+  var tabs = [].slice.call(document.querySelectorAll('[role="tab"]'));
+  function select(t) {
+    tabs.forEach(function (x) {
+      var on = x === t;
+      x.setAttribute('aria-selected', on);
+      x.tabIndex = on ? 0 : -1;
+      document.getElementById(x.getAttribute('aria-controls')).hidden = !on;
+    });
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { select(t); });
+    t.addEventListener('keydown', function (e) {
+      var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (!d) return;
+      var n = tabs[(i + d + tabs.length) % tabs.length];
+      select(n); n.focus();
+    });
+  });
+})();
+</script>
+<script src="../sample.js"></script>
 </body>
 </html>

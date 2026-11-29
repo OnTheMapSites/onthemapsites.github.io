@@ -5,113 +5,302 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SAMPLE: Copper Creek Plumbing (made-up business) | On The Map Sites</title>
 <meta name="robots" content="noindex">
+<meta name="theme-color" content="#0f2238">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="https://images.unsplash.com/photo-1749532125405-70950966b0e5?w=1100&q=70&auto=format&fit=crop">
 <style>
-  :root { --navy:#1d3557; --blue:#457b9d; --sky:#e8f1f8; --cu:#c96f3b; --ink:#16202e; }
+  :root { --navy:#0f2238; --navy2:#17324f; --cu:#d9632b; --cu2:#b84e1c; --sky:#eef4fa; --ink:#0f1b29; --soft:#4d5d70; --line:#dbe4ee; }
   * { box-sizing:border-box; }
-  body { margin:0; font-family: system-ui, "Segoe UI", Roboto, sans-serif; color:var(--ink); line-height:1.6; }
-  .sample-bar { background:#fff3cd; color:#5c4400; text-align:center; font-size:.9rem; padding:9px 14px; border-bottom:1px solid #f0d98a; position:sticky; top:0; z-index:5; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; font-family:"Archivo", system-ui, sans-serif; color:var(--ink); line-height:1.6; font-size:17px; background:#fff; }
+  img { max-width:100%; display:block; height:auto; }
+  .sample-bar { background:#fff3cd; color:#5c4400; text-align:center; font-size:.88rem; padding:8px 14px; border-bottom:1px solid #f0d98a; }
   .sample-bar a { color:#5c4400; font-weight:700; }
-  .emerg { background:var(--cu); color:#fff; text-align:center; padding:8px; font-weight:700; }
+  .wrap { max-width:1140px; margin:0 auto; padding:0 22px; }
+  section { padding:86px 0; scroll-margin-top:110px; }
+  .emerg { background:var(--cu); color:#fff; font-weight:700; font-size:.95rem; }
+  .emerg .wrap { display:flex; justify-content:center; align-items:center; gap:10px; padding-top:9px; padding-bottom:9px; text-align:center; flex-wrap:wrap; }
   .emerg a { color:#fff; }
-  .wrap { max-width:1080px; margin:0 auto; padding:0 20px; }
-  header { background:var(--navy); color:#fff; }
-  header .wrap { display:flex; justify-content:space-between; align-items:center; padding-top:14px; padding-bottom:14px; flex-wrap:wrap; gap:12px; }
-  .brand { font-weight:800; font-size:1.25rem; }
-  .brand small { display:block; font-weight:500; font-size:.8rem; opacity:.75; }
-  nav a { color:#dbe7f3; text-decoration:none; margin-left:16px; font-weight:600; }
-  .hero { background:linear-gradient(120deg,var(--navy) 0 55%, var(--blue) 55%); color:#fff; padding:70px 0; }
-  .hero .wrap { display:grid; grid-template-columns:1.3fr 1fr; gap:36px; align-items:center; }
-  h1 { font-size:clamp(2rem,4.5vw,3rem); line-height:1.1; margin:0 0 14px; }
-  .btn { display:inline-block; background:var(--cu); color:#fff; padding:14px 22px; border-radius:8px; font-weight:800; text-decoration:none; }
-  .trust { background:#fff; color:var(--ink); border-radius:14px; padding:22px; }
-  .trust li { margin:6px 0; }
-  section { padding:60px 0; }
-  h2 { font-size:clamp(1.6rem,3vw,2.1rem); margin:0 0 22px; color:var(--navy); }
-  .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
-  .card { border:1px solid #dbe4ee; border-radius:12px; padding:22px; }
-  .card h3 { margin:0 0 6px; color:var(--navy); }
-  .price { color:var(--cu); font-weight:800; }
+  .dot { width:9px; height:9px; border-radius:50%; background:#fff; box-shadow:0 0 0 0 rgba(255,255,255,.7); animation:pulse 1.8s infinite; }
+  @keyframes pulse { 70% { box-shadow:0 0 0 10px rgba(255,255,255,0); } 100% { box-shadow:0 0 0 0 rgba(255,255,255,0); } }
+  header { position:sticky; top:0; z-index:20; background:#fff; border-bottom:1px solid var(--line); }
+  header .wrap { display:flex; align-items:center; justify-content:space-between; gap:18px; padding-top:14px; padding-bottom:14px; }
+  .brand { display:flex; align-items:center; gap:12px; text-decoration:none; color:var(--navy); }
+  .brand svg { width:42px; height:42px; flex:none; }
+  .brand b { display:block; font-size:1.2rem; font-weight:900; letter-spacing:-.01em; line-height:1.1; }
+  .brand small { color:var(--soft); font-weight:600; font-size:.8rem; }
+  nav { display:flex; gap:24px; font-weight:600; }
+  nav a { color:var(--soft); text-decoration:none; }
+  nav a:hover { color:var(--navy); }
+  .hcall { text-align:right; text-decoration:none; color:var(--navy); line-height:1.15; }
+  .hcall small { display:block; color:var(--soft); font-weight:600; font-size:.8rem; }
+  .hcall b { font-size:1.3rem; font-weight:900; }
+  .hcall { white-space:nowrap; }
+  .emerg .wrap { flex-wrap:nowrap; }
+  .btn { display:inline-flex; align-items:center; justify-content:center; gap:10px; padding:16px 26px; border-radius:10px; font-weight:800; text-decoration:none; border:0; cursor:pointer; font-family:inherit; font-size:1.03rem; }
+  .btn svg { width:20px; height:20px; }
+  .btn.cu { background:var(--cu); color:#fff; }
+  .btn.cu:hover { background:var(--cu2); }
+  .btn.ghost { background:#fff; color:var(--navy); border:2px solid var(--line); }
+  .btn.ghost:hover { border-color:var(--navy); }
+  /* hero */
+  .hero { background:linear-gradient(180deg, var(--sky), #fff); padding:64px 0 76px; }
+  .hero .wrap { display:grid; grid-template-columns:1.05fr 1fr; gap:56px; align-items:center; }
+  .tag { display:inline-flex; gap:8px; align-items:center; background:#fff; border:1px solid var(--line); border-radius:999px; padding:6px 14px; font-weight:700; font-size:.9rem; color:var(--navy2); }
+  .tag i { font-style:normal; color:#f5a300; letter-spacing:1px; }
+  h1 { font-size:clamp(2.3rem, 5vw, 3.9rem); font-weight:900; line-height:1.02; letter-spacing:-.035em; margin:18px 0 18px; color:var(--navy); }
+  h1 em { font-style:normal; color:var(--cu); }
+  .lead { font-size:1.18rem; color:var(--soft); margin:0; max-width:32em; }
+  .btns { display:flex; gap:12px; flex-wrap:wrap; margin-top:30px; }
+  .mini { display:flex; gap:22px; margin-top:28px; color:var(--soft); font-weight:600; font-size:.95rem; flex-wrap:wrap; }
+  .mini span { display:flex; align-items:center; gap:8px; }
+  .mini svg { width:20px; height:20px; color:var(--cu); }
+  .photo { position:relative; }
+  .photo img { border-radius:24px; aspect-ratio:5/6; object-fit:cover; width:100%; box-shadow:0 40px 70px -40px rgba(15,34,56,.6); }
+  .float { position:absolute; background:#fff; border-radius:16px; padding:14px 18px; box-shadow:0 20px 40px -20px rgba(15,34,56,.45); display:flex; gap:12px; align-items:center; font-weight:700; }
+  .float small { display:block; color:var(--soft); font-weight:500; font-size:.82rem; }
+  .float.a { left:-28px; bottom:40px; }
+  .float.b { right:-18px; top:28px; }
+  .float .n { font-size:1.7rem; font-weight:900; color:var(--cu); }
+  .badge { width:42px; height:42px; border-radius:12px; background:#e7f6ec; color:#1f8a4c; display:grid; place-items:center; }
+  .badge svg { width:24px; height:24px; }
+  /* services */
+  .eyebrow { color:var(--cu); font-weight:800; text-transform:uppercase; letter-spacing:.14em; font-size:.8rem; margin:0 0 10px; }
+  h2 { font-size:clamp(1.9rem, 3.4vw, 2.7rem); font-weight:900; line-height:1.08; letter-spacing:-.025em; margin:0 0 14px; color:var(--navy); }
+  .head { display:flex; justify-content:space-between; align-items:end; gap:30px; margin-bottom:42px; flex-wrap:wrap; }
+  .head p { color:var(--soft); margin:0; max-width:34em; }
+  .svc { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+  .svc a { display:block; border:1px solid var(--line); border-radius:16px; padding:26px; text-decoration:none; color:inherit; background:#fff; transition:border-color .2s, transform .2s; }
+  .svc a:hover { border-color:var(--cu); transform:translateY(-3px); }
+  .svc .ic { width:50px; height:50px; border-radius:12px; background:var(--sky); color:var(--navy2); display:grid; place-items:center; margin-bottom:16px; }
+  .svc .ic svg { width:26px; height:26px; }
+  .svc h3 { margin:0 0 6px; font-size:1.2rem; color:var(--navy); }
+  .svc p { margin:0 0 14px; color:var(--soft); }
+  .svc .pr { display:flex; justify-content:space-between; font-weight:800; color:var(--cu); }
+  /* promise band */
+  .band { background:var(--navy); color:#fff; }
+  .band .wrap { display:grid; grid-template-columns:1fr 1.1fr; gap:56px; align-items:center; }
+  .band h2 { color:#fff; }
+  .band p { color:#b9c8d8; }
+  .band img { border-radius:20px; aspect-ratio:4/3; object-fit:cover; object-position:50% 85%; width:100%; }
+  .steps { display:grid; gap:18px; margin-top:26px; counter-reset:s; }
+  .steps div { display:flex; gap:16px; }
+  .steps div::before { counter-increment:s; content:counter(s); flex:none; width:38px; height:38px; border-radius:50%; background:var(--cu); display:grid; place-items:center; font-weight:900; }
+  .steps b { display:block; }
+  .steps span { color:#b9c8d8; }
+  /* reviews */
+  .revs { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+  .rev { border:1px solid var(--line); border-radius:16px; padding:26px; display:flex; flex-direction:column; }
+  .rev .st { color:#f5a300; letter-spacing:2px; }
+  .rev p { flex:1; margin:12px 0 18px; }
+  .rev b { display:block; }
+  .rev small { color:var(--soft); }
+  .gbox { display:flex; align-items:center; gap:14px; border:1px solid var(--line); border-radius:14px; padding:12px 18px; }
+  .gbox strong { font-size:2rem; color:var(--navy); line-height:1; }
+  /* area */
   .area { background:var(--sky); }
-  .towns { display:flex; flex-wrap:wrap; gap:8px; }
-  .towns span { background:#fff; border:1px solid #c9d9e8; border-radius:999px; padding:6px 14px; font-weight:600; }
-  .rev { background:var(--sky); border-radius:12px; padding:20px; }
-  .stars { color:#f4a300; letter-spacing:2px; }
-  .cta { background:var(--navy); color:#fff; text-align:center; }
-  .cta h2 { color:#fff; }
-  footer { background:#0f1d30; color:#9fb3c8; padding:26px 0; font-size:.9rem; }
-  @media (max-width:820px){ .hero .wrap,.grid{grid-template-columns:1fr} .hero{background:var(--navy)} nav{display:none} }
+  .area .wrap { display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:center; }
+  .towns { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:20px; }
+  .towns span { background:#fff; border-radius:10px; padding:11px 14px; font-weight:700; display:flex; gap:10px; align-items:center; }
+  .towns span::before { content:""; width:8px; height:8px; border-radius:50%; background:var(--cu); }
+  .map { aspect-ratio:1; border-radius:24px; background:
+      radial-gradient(circle at 48% 46%, rgba(217,99,43,.25) 0 26%, transparent 27%),
+      linear-gradient(90deg, transparent 49.4%, #fff 49.4% 50.6%, transparent 50.6%),
+      linear-gradient(0deg, transparent 54.4%, #fff 54.4% 55.6%, transparent 55.6%),
+      linear-gradient(28deg, transparent 63%, #fff 63% 64.2%, transparent 64.2%),
+      linear-gradient(150deg, transparent 38%, #bcd6ec 38% 41%, transparent 41%),
+      #dbe8f3; position:relative; box-shadow:inset 0 0 0 1px var(--line); }
+  .map b { position:absolute; left:48%; top:46%; transform:translate(-50%,-100%); background:var(--navy); color:#fff; padding:8px 12px; border-radius:10px; font-size:.9rem; white-space:nowrap; }
+  .map b::after { content:""; position:absolute; left:50%; bottom:-6px; transform:translateX(-50%) rotate(45deg); width:12px; height:12px; background:var(--navy); }
+  /* book */
+  .book { display:grid; grid-template-columns:1fr 1.15fr; gap:50px; align-items:start; }
+  .card { border:1px solid var(--line); border-radius:20px; padding:32px; box-shadow:0 30px 60px -44px rgba(15,34,56,.5); }
+  form { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .full { grid-column:1/-1; }
+  label { display:grid; gap:6px; font-weight:700; font-size:.9rem; }
+  input, select, textarea { font:inherit; padding:13px 14px; border:1px solid var(--line); border-radius:10px; width:100%; color:var(--ink); background:#fff; }
+  textarea { min-height:90px; resize:vertical; }
+  input:focus, select:focus, textarea:focus { outline:3px solid #f6d3c1; border-color:var(--cu); }
+  .slots { display:flex; gap:8px; flex-wrap:wrap; }
+  .slots label { display:block; }
+  .slots input { position:absolute; opacity:0; width:1px; }
+  .slots span { display:inline-block; border:1px solid var(--line); border-radius:999px; padding:8px 14px; font-weight:700; cursor:pointer; }
+  .slots input:checked + span { background:var(--navy); color:#fff; border-color:var(--navy); }
+  .slots input:focus-visible + span { outline:3px solid var(--cu); }
+  footer { background:var(--navy); color:#9fb3c8; padding:40px 0 110px; font-size:.95rem; }
+  footer .wrap { display:flex; justify-content:space-between; gap:24px; flex-wrap:wrap; }
+  footer a { color:#fff; }
+  .mbar { display:none; }
+  a:focus-visible, button:focus-visible { outline:3px solid var(--cu); outline-offset:3px; }
+  @media (max-width:940px) {
+    nav, .hcall small { display:none; }
+    .hero .wrap, .band .wrap, .area .wrap, .book { grid-template-columns:1fr; gap:36px; }
+    .svc, .revs { grid-template-columns:1fr; }
+    .photo img { aspect-ratio:4/3; }
+    .float.a { left:12px; bottom:-22px; }
+    .float.b { display:none; }
+    section { padding:62px 0; }
+    .mbar { display:grid; grid-template-columns:1.3fr 1fr; gap:10px; position:fixed; left:0; right:0; bottom:0; padding:10px 12px calc(10px + env(safe-area-inset-bottom)); background:#fff; border-top:1px solid var(--line); z-index:30; box-shadow:0 -10px 30px -18px rgba(0,0,0,.4); }
+    .mbar .btn { padding:13px; }
+    .map { max-width:420px; }
+  }
+  @media (max-width:560px) {
+    form { grid-template-columns:1fr; }
+    .hcall b { font-size:1.05rem; }
+    .emerg .long { display:none; }
+    .emerg { font-size:.9rem; }
+    .brand b { font-size:1.05rem; }
+    .brand small { display:none; }
+    .card { padding:22px; }
+  }
+  @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } .dot { animation:none; } .svc a { transition:none; } }
 </style>
 </head>
 <body>
-<div class="sample-bar">🛈 <strong>Sample design</strong> for a made-up business. Copper Creek Plumbing is not a real company. Built by <a href="../../index.html">On The Map Sites</a>.</div>
-<div class="emerg">24/7 emergency service. Burst pipe or no hot water? Call <a href="#contact">(555) 010-0177</a></div>
+<div class="sample-bar">ⓘ <strong>Sample design</strong> for a made-up business. Copper Creek Plumbing is not a real company. Built by <a href="../../index.html">On The Map Sites</a>.</div>
+<div class="emerg"><div class="wrap"><span class="dot" aria-hidden="true"></span>24/7 emergency plumbing<span class="long">. Burst pipe or no hot water?</span> <a href="tel:+15015550177">Call now</a></div></div>
 
 <header>
   <div class="wrap">
-    <div class="brand">Copper Creek Plumbing<small>Licensed &amp; insured · Maple Falls</small></div>
-    <nav><a href="#services">Services</a><a href="#area">Service area</a><a href="#reviews">Reviews</a><a href="#contact">Contact</a></nav>
+    <a class="brand" href="#top" aria-label="Copper Creek Plumbing home">
+      <svg viewBox="0 0 42 42" aria-hidden="true"><rect width="42" height="42" rx="11" fill="#0f2238"/><path d="M21 8c-5 7-8 11-8 15a8 8 0 0 0 16 0c0-4-3-8-8-15z" fill="#d9632b"/><path d="M17.5 24a3.5 3.5 0 0 0 3.5 3.5" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>
+      <span><b>Copper Creek Plumbing</b><small>Licensed master plumber · AR #00000 (sample)</small></span>
+    </a>
+    <nav aria-label="Main"><a href="#services">Services</a><a href="#how">How it works</a><a href="#reviews">Reviews</a><a href="#area">Service area</a></nav>
+    <a class="hcall" href="tel:+15015550177"><small>Call or text, 24/7</small><b>(501) 555-0177</b></a>
   </div>
 </header>
 
-<div class="hero">
+<main id="top">
+<section class="hero">
   <div class="wrap">
     <div>
-      <h1>Fast, honest plumbing, done right the first time.</h1>
-      <p>Upfront prices before we start. Clean, on-time technicians. Same-day service for most calls in the Maple Falls area.</p>
-      <p style="margin-top:22px"><a class="btn" href="#contact">📞 Call (555) 010-0177</a></p>
+      <span class="tag"><i>★★★★★</i> 4.8 · 212 Google reviews</span>
+      <h1>Fast, honest plumbing. <em>Done right</em> the first time.</h1>
+      <p class="lead">Upfront prices before we start. Clean, on-time plumbers. Same-day service for most calls in Little Rock, North Little Rock and Saline County.</p>
+      <div class="btns">
+        <a class="btn cu" href="tel:+15015550177"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>Call (501) 555-0177</a>
+        <a class="btn ghost" href="#book">Book online</a>
+      </div>
+      <div class="mini">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>Flat-rate pricing</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>1-year warranty</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>No overtime fees</span>
+      </div>
     </div>
-    <div class="trust">
-      <strong>Why neighbors choose us</strong>
-      <ul>
-        <li>✔ Upfront, flat-rate pricing</li>
-        <li>✔ Same-day appointments</li>
-        <li>✔ 1-year warranty on all work</li>
-        <li>✔ <span class="stars">★★★★★</span> 4.8 rating (sample)</li>
-      </ul>
+    <div class="photo">
+      <img src="https://images.unsplash.com/photo-1749532125405-70950966b0e5?w=1100&q=70&auto=format&fit=crop" alt="Plumber repairing a bathroom sink" width="1100" height="1320">
+      <div class="float b"><span class="n">60</span><div>minutes<small>Average arrival time</small></div></div>
+      <div class="float a"><span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg></span><div>Licensed &amp; insured<small>Background-checked plumbers</small></div></div>
     </div>
   </div>
-</div>
+</section>
 
 <section id="services">
   <div class="wrap">
-    <h2>Plumbing services</h2>
-    <div class="grid">
-      <div class="card"><h3>Drain cleaning</h3><p>Slow or clogged sinks, tubs and main lines cleared fast.</p><p class="price">From $129</p></div>
-      <div class="card"><h3>Water heaters</h3><p>Repair and same-day replacement, tank or tankless.</p><p class="price">Free estimate</p></div>
-      <div class="card"><h3>Leak repair</h3><p>Hidden leaks found and fixed before they cause damage.</p><p class="price">From $99</p></div>
-      <div class="card"><h3>Toilets &amp; faucets</h3><p>Running toilets, dripping taps and new fixture installs.</p><p class="price">From $89</p></div>
-      <div class="card"><h3>Sewer camera</h3><p>See exactly what's wrong in your line before you pay for a fix.</p><p class="price">From $149</p></div>
-      <div class="card"><h3>Remodels</h3><p>Kitchen and bathroom plumbing for your renovation.</p><p class="price">Free estimate</p></div>
+    <div class="head">
+      <div><p class="eyebrow">Services</p><h2>What can we fix today?</h2></div>
+      <p>Every job starts with a written, flat-rate price. You approve it before we touch a thing.</p>
+    </div>
+    <div class="svc">
+      <a href="#book"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16v5H4zM8 9v4a4 4 0 0 0 8 0V9M12 17v4"/></svg></div><h3>Drain cleaning</h3><p>Slow or clogged sinks, tubs and main lines cleared fast.</p><div class="pr"><span>From $129</span><span aria-hidden="true">→</span></div></a>
+      <a href="#book"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 9c-1.5 2-2.5 3-2.5 4.5a2.5 2.5 0 0 0 5 0C14.5 12 13.5 11 12 9z"/></svg></div><h3>Water heaters</h3><p>Repair or same-day replacement, tank or tankless.</p><div class="pr"><span>Free estimate</span><span aria-hidden="true">→</span></div></a>
+      <a href="#book"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3c-4 5-6 8-6 11a6 6 0 0 0 12 0c0-3-2-6-6-11z"/></svg></div><h3>Leak detection</h3><p>Hidden leaks found and fixed before they cause damage.</p><div class="pr"><span>From $99</span><span aria-hidden="true">→</span></div></a>
+      <a href="#book"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 10h14v3a7 7 0 0 1-14 0zM9 10V4h6v6M10 20h4"/></svg></div><h3>Toilets &amp; faucets</h3><p>Running toilets, dripping taps and new fixture installs.</p><div class="pr"><span>From $89</span><span aria-hidden="true">→</span></div></a>
+      <a href="#book"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3"/></svg></div><h3>Sewer camera</h3><p>See exactly what's wrong in your line before you pay to fix it.</p><div class="pr"><span>From $149</span><span aria-hidden="true">→</span></div></a>
+      <a href="#book"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 21h18M5 21V10l7-6 7 6v11M10 21v-6h4v6"/></svg></div><h3>Remodels &amp; repipes</h3><p>Kitchen and bathroom plumbing for your renovation.</p><div class="pr"><span>Free estimate</span><span aria-hidden="true">→</span></div></a>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="how">
+  <div class="wrap">
+    <img src="https://images.unsplash.com/photo-1641199788912-9a7385a35c82?w=1000&h=750&q=70&auto=format&fit=crop&crop=bottom" alt="Copper Creek work van parked on a job" loading="lazy" width="1000" height="750">
+    <div>
+      <p class="eyebrow">How it works</p>
+      <h2>No surprises. No mess. No runaround.</h2>
+      <p>Most plumbing headaches come from not knowing what it'll cost. We fix that first.</p>
+      <div class="steps">
+        <div><p style="margin:0"><b>Call, text or book online</b><span>Pick a time that works. We text you when we're on the way.</span></p></div>
+        <div><p style="margin:0"><b>Get a flat-rate price</b><span>We find the problem and give you the price in writing before work starts.</span></p></div>
+        <div><p style="margin:0"><b>Fixed, cleaned up, guaranteed</b><span>Shoe covers on, mess gone, and a 1-year warranty on the work.</span></p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="reviews">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="eyebrow">Reviews</p><h2>Neighbors trust Copper Creek</h2></div>
+      <div class="gbox"><strong>4.8</strong><div><span style="color:#f5a300;letter-spacing:2px">★★★★★</span><br><small style="color:var(--soft)">212 Google reviews (sample)</small></div></div>
+    </div>
+    <div class="revs">
+      <div class="rev"><span class="st">★★★★★</span><p>"Burst pipe at 11pm and they were here in under an hour. Explained everything, and the price was exactly what they quoted."</p><b>Sample review</b><small>The Heights, Little Rock</small></div>
+      <div class="rev"><span class="st">★★★★★</span><p>"New water heater installed the same day I called. Clean, polite, and they hauled the old one away."</p><b>Sample review</b><small>Bryant</small></div>
+      <div class="rev"><span class="st">★★★★★</span><p>"Finally a plumber who shows up when they say they will. The camera inspection saved us from a much bigger repair."</p><b>Sample review</b><small>Park Hill, North Little Rock</small></div>
     </div>
   </div>
 </section>
 
 <section class="area" id="area">
   <div class="wrap">
-    <h2>Where we work</h2>
-    <div class="towns"><span>Maple Falls</span><span>Cedar Hill</span><span>Oak Park</span><span>Riverbend</span><span>Pine Grove</span><span>Lakeview</span></div>
+    <div>
+      <p class="eyebrow">Service area</p>
+      <h2>Plumbers based right here in Central Arkansas</h2>
+      <p style="color:var(--soft);margin:0">Same-day service across Pulaski and Saline County. Outside the list? Call anyway.</p>
+      <div class="towns"><span>Little Rock</span><span>North Little Rock</span><span>Sherwood</span><span>Jacksonville</span><span>Maumelle</span><span>Bryant</span><span>Benton</span><span>Cabot</span></div>
+    </div>
+    <div class="map" role="img" aria-label="Illustrated map of the service area around Little Rock"><b>Copper Creek service area</b></div>
   </div>
 </section>
 
-<section id="reviews">
-  <div class="wrap">
-    <h2>Reviews</h2>
-    <div class="grid">
-      <div class="rev"><div class="stars">★★★★★</div>"Came out within two hours for a burst pipe. Explained everything and the price was exactly what they quoted."<br><b>Sample review</b></div>
-      <div class="rev"><div class="stars">★★★★★</div>"New water heater installed same day. Clean, polite and fair."<br><b>Sample review</b></div>
-      <div class="rev"><div class="stars">★★★★★</div>"Finally a plumber who shows up when they say they will."<br><b>Sample review</b></div>
+<section id="book">
+  <div class="wrap book">
+    <div>
+      <p class="eyebrow">Book online</p>
+      <h2>Pick a time. We'll take it from there.</h2>
+      <p style="color:var(--soft)">Choose a window and we'll text to confirm within 15 minutes during business hours.</p>
+      <p style="margin-top:26px;font-weight:700">Emergency right now?</p>
+      <a class="btn cu" href="tel:+15015550177">Call (501) 555-0177</a>
+      <p style="color:var(--soft);margin-top:22px;font-size:.95rem">Office hours: Mon–Fri 7am–7pm, Sat 8am–4pm<br>Emergencies: 24/7, every day of the year</p>
+    </div>
+    <div class="card">
+      <form>
+        <label>Name<input required autocomplete="name"></label>
+        <label>Phone<input type="tel" required autocomplete="tel"></label>
+        <label class="full">What's going on?<select><option>Clogged drain</option><option>Water heater</option><option>Leak</option><option>Toilet or faucet</option><option>Something else</option></select></label>
+        <fieldset class="full" style="border:0;padding:0;margin:0">
+          <legend style="font-weight:700;font-size:.9rem;margin-bottom:8px">Preferred time</legend>
+          <div class="slots">
+            <label><input type="radio" name="t" checked><span>Today</span></label>
+            <label><input type="radio" name="t"><span>Tomorrow AM</span></label>
+            <label><input type="radio" name="t"><span>Tomorrow PM</span></label>
+            <label><input type="radio" name="t"><span>This week</span></label>
+          </div>
+        </fieldset>
+        <label class="full">Details (optional)<textarea placeholder="Where is the problem? How long has it been happening?"></textarea></label>
+        <button class="btn cu full" type="submit">Request my appointment</button>
+      </form>
     </div>
   </div>
 </section>
+</main>
 
-<section class="cta" id="contact">
+<footer>
   <div class="wrap">
-    <h2>Need a plumber today?</h2>
-    <p>Call or text (555) 010-0177 · Mon–Fri 7am–7pm, Sat 8am–4pm · 24/7 emergencies</p>
-    <p style="margin-top:20px"><a class="btn" href="#contact" onclick="alert('This is a sample site, so the phone number is not real.');return false;">📞 Call now</a></p>
+    <div><strong style="color:#fff">Copper Creek Plumbing</strong><br>Licensed, insured, local.</div>
+    <div>24/7 emergency line<br><a href="tel:+15015550177">(501) 555-0177</a></div>
+    <div>Made-up business. Sample design by <a href="../../index.html">On The Map Sites</a>.<br>Photos: Unsplash.</div>
   </div>
-</section>
+</footer>
 
-<footer><div class="wrap">Copper Creek Plumbing is a made-up business. This is a sample design by <a href="../../index.html" style="color:#fff">On The Map Sites</a>.</div></footer>
+<div class="mbar">
+  <a class="btn cu" href="tel:+15015550177">Call 24/7</a>
+  <a class="btn ghost" href="#book">Book online</a>
+</div>
+<script src="../sample.js"></script>
 </body>
 </html>

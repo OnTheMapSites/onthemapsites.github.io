@@ -5,115 +5,294 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SAMPLE: Green Ridge Lawn Care (made-up business) | On The Map Sites</title>
 <meta name="robots" content="noindex">
+<meta name="theme-color" content="#173d2c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="https://images.unsplash.com/photo-1773427663260-8418a314f0ee?w=1600&q=70&auto=format&fit=crop">
 <style>
-  :root { --g:#2d6a4f; --g2:#40916c; --lt:#d8f3dc; --ink:#1b2d23; --sun:#ffb703; }
+  :root { --deep:#173d2c; --g:#2d6a4f; --g2:#40916c; --mint:#e9f5ee; --ink:#14241b; --soft:#4a5d52; --sun:#ffb703; --line:#dde9e1; }
   * { box-sizing:border-box; }
-  body { margin:0; font-family: system-ui, "Segoe UI", Roboto, sans-serif; color:var(--ink); line-height:1.6; background:#fff; }
-  .sample-bar { background:#fff3cd; color:#5c4400; text-align:center; font-size:.9rem; padding:9px 14px; border-bottom:1px solid #f0d98a; position:sticky; top:0; z-index:5; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; font-family:"Outfit", system-ui, sans-serif; color:var(--ink); line-height:1.6; background:#fff; font-size:17px; }
+  img { max-width:100%; display:block; height:auto; }
+  a { color:var(--g); }
+  .sample-bar { background:#fff3cd; color:#5c4400; text-align:center; font-size:.88rem; padding:8px 14px; border-bottom:1px solid #f0d98a; }
   .sample-bar a { color:#5c4400; font-weight:700; }
-  .wrap { max-width:1040px; margin:0 auto; padding:0 20px; }
-  header { display:flex; justify-content:space-between; align-items:center; padding:16px 20px; max-width:1040px; margin:0 auto; flex-wrap:wrap; gap:10px; }
-  .brand { font-weight:800; font-size:1.3rem; color:var(--g); display:flex; gap:8px; align-items:center; }
-  .call { background:var(--sun); color:var(--ink); font-weight:800; text-decoration:none; padding:10px 18px; border-radius:999px; }
-  .hero { background: linear-gradient(160deg, rgba(27,45,35,.78), rgba(45,106,79,.55)), repeating-linear-gradient(100deg,#52b788 0 14px,#40916c 14px 28px); color:#fff; padding:90px 0 80px; }
-  .hero h1 { font-size:clamp(2rem,5vw,3.2rem); line-height:1.1; margin:0 0 14px; max-width:14em; }
-  .hero p { font-size:1.15rem; max-width:32em; opacity:.95; }
-  .btns { display:flex; gap:12px; flex-wrap:wrap; margin-top:24px; }
-  .btn { display:inline-block; padding:13px 22px; border-radius:10px; font-weight:800; text-decoration:none; }
-  .btn.y { background:var(--sun); color:var(--ink); } .btn.w { border:2px solid #fff; color:#fff; }
-  .rating { margin-top:22px; font-weight:700; } .rating span { color:var(--sun); letter-spacing:2px; }
-  section { padding:60px 0; }
-  h2 { font-size:clamp(1.6rem,3vw,2.1rem); margin:0 0 24px; }
-  .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
-  .svc { background:var(--lt); border-radius:14px; padding:22px; }
-  .svc h3 { margin:0 0 6px; color:var(--g); }
-  .gallery { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; }
-  .gallery div { aspect-ratio:1; border-radius:10px; }
-  .rev { background:#f6faf7; border-left:4px solid var(--g2); padding:18px 20px; border-radius:8px; }
-  .rev b { display:block; margin-top:8px; font-size:.9rem; }
-  .quote { background:var(--g); color:#fff; border-radius:16px; padding:34px; display:grid; grid-template-columns:1fr 1fr; gap:28px; }
-  form { display:grid; gap:10px; }
-  input, textarea, select { font:inherit; padding:11px 13px; border-radius:8px; border:0; }
-  button { font:inherit; font-weight:800; padding:13px; border:0; border-radius:8px; background:var(--sun); cursor:pointer; }
-  footer { background:var(--ink); color:#b7c9bd; padding:28px 0; font-size:.9rem; }
-  @media (max-width:800px){ .grid,.quote{grid-template-columns:1fr} .gallery{grid-template-columns:repeat(2,1fr)} }
+  .wrap { max-width:1120px; margin:0 auto; padding:0 22px; }
+  /* header */
+  header { position:sticky; top:0; z-index:20; background:rgba(255,255,255,.96); backdrop-filter:blur(8px); border-bottom:1px solid var(--line); }
+  header .wrap { display:flex; align-items:center; justify-content:space-between; gap:16px; padding-top:12px; padding-bottom:12px; }
+  .brand { display:flex; align-items:center; gap:10px; font-weight:800; font-size:1.25rem; color:var(--deep); text-decoration:none; letter-spacing:-.01em; }
+  .brand svg { width:34px; height:34px; }
+  nav { display:flex; gap:22px; font-weight:600; }
+  nav a { color:var(--soft); text-decoration:none; }
+  nav a:hover { color:var(--deep); }
+  .call { display:inline-flex; align-items:center; gap:8px; background:var(--deep); color:#fff; font-weight:700; text-decoration:none; padding:10px 18px; border-radius:999px; white-space:nowrap; }
+  .call svg { width:18px; height:18px; }
+  /* hero */
+  .hero { position:relative; color:#fff; min-height:620px; display:flex; align-items:flex-end; background:#173d2c url("https://images.unsplash.com/photo-1773427663260-8418a314f0ee?w=1600&q=70&auto=format&fit=crop") center/cover; }
+  .hero::before { content:""; position:absolute; inset:0; background:linear-gradient(90deg, rgba(14,36,26,.88) 0%, rgba(14,36,26,.6) 45%, rgba(14,36,26,.15) 100%); }
+  .hero .wrap { position:relative; padding-top:90px; padding-bottom:80px; width:100%; }
+  .pill { display:inline-flex; align-items:center; gap:8px; background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.25); padding:6px 14px; border-radius:999px; font-weight:600; font-size:.92rem; }
+  .pill b { color:var(--sun); letter-spacing:1px; }
+  h1 { font-size:clamp(2.4rem, 5.6vw, 4.2rem); line-height:1.02; letter-spacing:-.03em; margin:18px 0 16px; max-width:11.5em; }
+  .hero p.lead { font-size:1.2rem; max-width:31em; color:#e3efe7; margin:0; }
+  .btns { display:flex; gap:12px; flex-wrap:wrap; margin-top:30px; }
+  .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:15px 26px; border-radius:12px; font-weight:800; text-decoration:none; font-size:1.02rem; border:0; cursor:pointer; font-family:inherit; }
+  .btn.sun { background:var(--sun); color:var(--ink); }
+  .btn.sun:hover { background:#ffc533; }
+  .btn.line { border:2px solid rgba(255,255,255,.8); color:#fff; }
+  .btn.line:hover { background:#fff; color:var(--deep); }
+  /* trust */
+  .trust { background:var(--deep); color:#cfe5d7; }
+  .trust .wrap { display:grid; grid-template-columns:repeat(4,1fr); gap:18px; padding-top:22px; padding-bottom:22px; }
+  .trust div { display:flex; gap:12px; align-items:center; font-weight:600; font-size:.98rem; }
+  .trust svg { width:26px; height:26px; flex:none; color:var(--sun); }
+  /* sections */
+  section { padding:88px 0; }
+  .eyebrow { color:var(--g2); font-weight:800; text-transform:uppercase; letter-spacing:.14em; font-size:.8rem; margin:0 0 10px; }
+  h2 { font-size:clamp(1.9rem, 3.4vw, 2.7rem); line-height:1.1; letter-spacing:-.02em; margin:0 0 14px; }
+  .head { max-width:640px; margin-bottom:44px; }
+  .head p { color:var(--soft); margin:0; font-size:1.08rem; }
+  .svc { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+  .svc article { border:1px solid var(--line); border-radius:18px; padding:28px; background:#fff; transition:transform .2s, box-shadow .2s; }
+  .svc article:hover { transform:translateY(-4px); box-shadow:0 22px 40px -28px rgba(23,61,44,.45); }
+  .ico { width:52px; height:52px; border-radius:14px; background:var(--mint); color:var(--g); display:grid; place-items:center; margin-bottom:18px; }
+  .ico svg { width:28px; height:28px; }
+  .svc h3 { margin:0 0 6px; font-size:1.25rem; }
+  .svc p { margin:0 0 14px; color:var(--soft); }
+  .from { font-weight:800; color:var(--g); }
+  /* split */
+  .split { display:grid; grid-template-columns:1.05fr 1fr; gap:60px; align-items:center; }
+  section { scroll-margin-top:64px; }
+  .split img { object-position:70% 40%; border-radius:22px; aspect-ratio:4/5; object-fit:cover; width:100%; box-shadow:0 30px 60px -36px rgba(23,61,44,.6); }
+  .checks { list-style:none; padding:0; margin:26px 0 0; display:grid; gap:16px; }
+  .checks li { display:flex; gap:14px; }
+  .checks svg { width:26px; height:26px; flex:none; color:var(--g2); margin-top:2px; }
+  .checks b { display:block; }
+  .checks span { color:var(--soft); }
+  /* gallery */
+  .gal { display:grid; grid-template-columns:2fr 1fr 1fr; grid-template-rows:240px 240px; gap:14px; }
+  .gal img { width:100%; height:100%; object-fit:cover; border-radius:16px; }
+  .gal img:first-child { grid-row:span 2; }
+  /* reviews */
+  .bg-mint { background:var(--mint); }
+  .revs { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+  .rev { background:#fff; border-radius:18px; padding:28px; box-shadow:0 14px 34px -26px rgba(23,61,44,.5); display:flex; flex-direction:column; }
+  .stars { color:#f5a300; letter-spacing:2px; font-size:1.1rem; }
+  .rev p { flex:1; margin:12px 0 18px; font-size:1.05rem; }
+  .who { display:flex; align-items:center; gap:12px; font-weight:700; }
+  .who i { width:42px; height:42px; border-radius:50%; background:var(--g); color:#fff; display:grid; place-items:center; font-style:normal; }
+  .who small { display:block; font-weight:500; color:var(--soft); }
+  .score { display:flex; align-items:center; gap:16px; margin-bottom:34px; flex-wrap:wrap; }
+  .score strong { font-size:3rem; line-height:1; }
+  /* area */
+  .towns { display:flex; flex-wrap:wrap; gap:10px; margin-top:22px; }
+  .towns span { border:1px solid var(--line); background:#fff; border-radius:999px; padding:8px 16px; font-weight:600; }
+  /* faq */
+  details { border-bottom:1px solid var(--line); padding:18px 0; }
+  summary { font-weight:700; font-size:1.1rem; cursor:pointer; list-style:none; display:flex; justify-content:space-between; gap:16px; }
+  summary::-webkit-details-marker { display:none; }
+  summary::after { content:"+"; font-size:1.5rem; line-height:1; color:var(--g2); }
+  details[open] summary::after { content:"–"; }
+  details p { color:var(--soft); margin:10px 0 0; }
+  /* quote */
+  .quote { background:var(--deep); color:#fff; border-radius:26px; padding:56px; display:grid; grid-template-columns:1fr 1.1fr; gap:48px; position:relative; overflow:hidden; }
+  .quote h2 { color:#fff; }
+  .quote p { color:#cfe5d7; }
+  .quote .big { font-size:1.6rem; font-weight:800; color:var(--sun); text-decoration:none; }
+  form { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  form .full { grid-column:1/-1; }
+  label { display:grid; gap:6px; font-size:.9rem; font-weight:600; color:#cfe5d7; }
+  input, select, textarea { font:inherit; color:var(--ink); padding:13px 14px; border-radius:10px; border:0; width:100%; background:#fff; }
+  textarea { min-height:96px; resize:vertical; }
+  input:focus, select:focus, textarea:focus { outline:3px solid var(--sun); }
+  footer { background:#0e241a; color:#a9c2b3; padding:40px 0 110px; font-size:.95rem; }
+  footer .wrap { display:flex; justify-content:space-between; gap:24px; flex-wrap:wrap; }
+  footer a { color:#fff; }
+  /* mobile call bar */
+  .mbar { display:none; }
+  a:focus-visible, button:focus-visible, summary:focus-visible { outline:3px solid var(--sun); outline-offset:3px; }
+  @media (max-width:900px) {
+    nav { display:none; }
+    .trust .wrap { grid-template-columns:1fr 1fr; }
+    .svc, .revs { grid-template-columns:1fr; }
+    .split, .quote { grid-template-columns:1fr; gap:32px; }
+    .split img { aspect-ratio:4/3; }
+    .quote { padding:34px 24px; }
+    .gal { grid-template-columns:1fr 1fr; grid-template-rows:200px 140px 140px; }
+    .gal img:first-child { grid-column:span 2; grid-row:auto; }
+    section { padding:64px 0; }
+    .hero { min-height:560px; }
+    .hero::before { background:linear-gradient(0deg, rgba(14,36,26,.92) 10%, rgba(14,36,26,.45) 100%); }
+    .mbar { display:grid; grid-template-columns:1fr 1fr; gap:10px; position:fixed; left:0; right:0; bottom:0; padding:10px 12px calc(10px + env(safe-area-inset-bottom)); background:#fff; border-top:1px solid var(--line); z-index:30; box-shadow:0 -10px 30px -18px rgba(0,0,0,.4); }
+    .mbar .btn { padding:13px; }
+    .mbar .call2 { background:var(--deep); color:#fff; }
+    header .call span { display:none; }
+  }
+  @media (max-width:520px) {
+    form { grid-template-columns:1fr; }
+    .brand { font-size:1.08rem; }
+  }
+  @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } .svc article { transition:none; } }
 </style>
 </head>
 <body>
-<div class="sample-bar">🛈 <strong>Sample design</strong> for a made-up business. Green Ridge Lawn Care is not a real company. Built by <a href="../../index.html">On The Map Sites</a>.</div>
+<div class="sample-bar">ⓘ <strong>Sample design</strong> for a made-up business. Green Ridge Lawn Care is not a real company. Built by <a href="../../index.html">On The Map Sites</a>.</div>
 
 <header>
-  <div class="brand">🌿 Green Ridge Lawn Care</div>
-  <a class="call" href="#quote">📞 (555) 010-0142</a>
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Green Ridge Lawn Care home">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#2d6a4f"/><path d="M8 30c4-9 9-14 16-17-3 4-5 9-5 17h-2c0-5 1-9 3-12-5 3-8 7-10 12z" fill="#b7e4c7"/><path d="M22 30c1-6 4-10 10-13-2 3-3 8-3 13z" fill="#ffb703"/></svg>
+      Green Ridge Lawn Care
+    </a>
+    <nav aria-label="Main"><a href="#services">Services</a><a href="#work">Our work</a><a href="#reviews">Reviews</a><a href="#area">Service area</a></nav>
+    <a class="call" href="tel:+15015550142"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg><span>(501) 555-0142</span></a>
+  </div>
 </header>
 
-<div class="hero">
+<main id="top">
+<section class="hero" aria-label="Introduction">
   <div class="wrap">
-    <h1>A greener, cleaner yard without lifting a finger.</h1>
-    <p>Weekly mowing, edging, mulch and seasonal clean-ups for homes across Maple Falls and nearby towns. Family-owned, fully insured, and we always show up.</p>
-    <div class="btns"><a class="btn y" href="#quote">Get a free quote</a><a class="btn w" href="#services">Our services</a></div>
-    <p class="rating"><span>★★★★★</span> 4.9 from 86 Google reviews (sample)</p>
+    <span class="pill"><b>★★★★★</b> 4.9 from 86 Google reviews</span>
+    <h1>The best-looking yard on your street.</h1>
+    <p class="lead">Weekly mowing, crisp edging, fresh mulch and seasonal clean-ups for homes across Little Rock, Maumelle and North Little Rock. Family-owned, fully insured, and we always show up.</p>
+    <div class="btns">
+      <a class="btn sun" href="#quote">Get a free quote</a>
+      <a class="btn line" href="#services">See our services</a>
+    </div>
+  </div>
+</section>
+
+<div class="trust">
+  <div class="wrap">
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>Licensed &amp; insured</div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Same-week start</div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg>No contracts</div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/></svg>Family-owned since 2014</div>
   </div>
 </div>
 
 <section id="services">
   <div class="wrap">
-    <h2>What we do</h2>
-    <div class="grid">
-      <div class="svc"><h3>Weekly mowing</h3><p>Mow, edge, trim and blow. From $40 per visit for most yards.</p></div>
-      <div class="svc"><h3>Mulch &amp; beds</h3><p>Fresh mulch, weeding and crisp bed edges that last all season.</p></div>
-      <div class="svc"><h3>Spring &amp; fall clean-up</h3><p>Leaves, branches and debris hauled away. Your yard, reset.</p></div>
-      <div class="svc"><h3>Hedge trimming</h3><p>Neat shrubs and hedges, shaped the way you like them.</p></div>
-      <div class="svc"><h3>Aeration &amp; seeding</h3><p>Thicker, healthier grass with core aeration and overseeding.</p></div>
-      <div class="svc"><h3>Snow removal</h3><p>Driveways and walks cleared before you leave for work.</p></div>
+    <div class="head">
+      <p class="eyebrow">What we do</p>
+      <h2>Everything your yard needs, one crew</h2>
+      <p>Simple, upfront pricing. Most quotes are ready the same day.</p>
+    </div>
+    <div class="svc">
+      <article><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 20h18M5 20c1-6 3-10 7-12M19 20c-1-6-3-10-7-12M12 8v12"/></svg></div><h3>Weekly mowing</h3><p>Mow, edge, trim and blow, every week on the same day.</p><span class="from">From $40 a visit</span></article>
+      <article><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 18c3-1 5-4 8-4s5 3 8 4M7 14c0-4 2-8 5-10 3 2 5 6 5 10"/></svg></div><h3>Mulch &amp; flower beds</h3><p>Fresh mulch, weeding and sharp bed edges that last all season.</p><span class="from">From $150</span></article>
+      <article><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3c-4 4-6 7-6 10a6 6 0 0 0 12 0c0-3-2-6-6-10z"/><path d="M12 21v-8"/></svg></div><h3>Leaf &amp; yard clean-ups</h3><p>Leaves, limbs and storm debris hauled away. Your yard, reset.</p><span class="from">From $120</span></article>
+      <article><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="9" width="16" height="11" rx="3"/><path d="M8 9V6a4 4 0 0 1 8 0v3"/></svg></div><h3>Hedge &amp; shrub trimming</h3><p>Neat, healthy shrubs shaped exactly the way you like them.</p><span class="from">From $75</span></article>
+      <article><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="7" cy="17" r="1.5"/><circle cx="12" cy="17" r="1.5"/><circle cx="17" cy="17" r="1.5"/><circle cx="9.5" cy="12" r="1.5"/><circle cx="14.5" cy="12" r="1.5"/><path d="M3 21h18"/></svg></div><h3>Aeration &amp; overseeding</h3><p>Thicker, greener Bermuda and fescue lawns, every fall.</p><span class="from">From $95</span></article>
+      <article><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2v6M8 6l4 4 4-4M5 22h14l-2-8H7z"/></svg></div><h3>Weed &amp; feed program</h3><p>Fertilizer and weed control timed for Arkansas seasons.</p><span class="from">From $55 a visit</span></article>
     </div>
   </div>
 </section>
 
-<section style="background:#f6faf7">
+<section class="bg-mint">
+  <div class="wrap split">
+    <img src="https://images.unsplash.com/photo-1782613064276-750c3a3ccdec?w=900&q=70&auto=format&fit=crop" alt="Crew member mowing a front yard with a push mower" loading="lazy" width="900" height="1125">
+    <div>
+      <p class="eyebrow">Why neighbors switch to us</p>
+      <h2>A crew you never have to chase</h2>
+      <p style="color:var(--soft);margin:0">We know you've been let down before. Here's our promise.</p>
+      <ul class="checks">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m7.5 12 3 3 6-6"/></svg><div><b>Same day, every week</b><span>A text the evening before, and a photo when we're done.</span></div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m7.5 12 3 3 6-6"/></svg><div><b>Price stays the price</b><span>No surprise fees. If something costs extra, we ask first.</span></div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m7.5 12 3 3 6-6"/></svg><div><b>Not happy? We come back free</b><span>Missed a spot? Tell us within 48 hours and we'll fix it.</span></div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m7.5 12 3 3 6-6"/></svg><div><b>Pay online, no paperwork</b><span>Card on file or invoice by email. Cancel any time.</span></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="work">
   <div class="wrap">
-    <h2>Recent work</h2>
-    <div class="gallery">
-      <div style="background:linear-gradient(135deg,#52b788,#2d6a4f)"></div>
-      <div style="background:linear-gradient(135deg,#95d5b2,#40916c)"></div>
-      <div style="background:linear-gradient(135deg,#74c69d,#1b4332)"></div>
-      <div style="background:linear-gradient(135deg,#b7e4c7,#52b788)"></div>
+    <div class="head">
+      <p class="eyebrow">Recent work</p>
+      <h2>Yards we're proud of</h2>
+      <p>On your real site, this gallery shows your own before-and-after photos.</p>
     </div>
-    <p style="font-size:.85rem;color:#5b6b60">Photo placeholders. A real site uses the owner's own photos.</p>
+    <div class="gal">
+      <img src="https://images.unsplash.com/photo-1783197677947-12060a1405fe?w=900&q=70&auto=format&fit=crop" alt="Freshly mowed front yard of a gray house" loading="lazy">
+      <img src="https://images.unsplash.com/photo-1779636489740-6077a4198be6?w=600&q=70&auto=format&fit=crop" alt="Two crew members mowing and trimming a front lawn" loading="lazy">
+      <img src="https://images.unsplash.com/photo-1690068023694-053da714f95f?w=600&q=70&auto=format&fit=crop" alt="Push mower cutting thick grass" loading="lazy">
+      <img src="https://images.unsplash.com/photo-1792630862839-b61626aeb0d8?w=600&q=70&auto=format&fit=crop" alt="Backyard lawn after a clean-up" loading="lazy">
+      <img src="https://images.unsplash.com/photo-1683316924890-6a8c5ab10d29?w=600&q=70&auto=format&fit=crop" alt="Trimming grass along a garden bed" loading="lazy">
+    </div>
   </div>
 </section>
 
-<section>
+<section class="bg-mint" id="reviews">
   <div class="wrap">
-    <h2>What neighbors say</h2>
-    <div class="grid">
-      <div class="rev">"They've done our lawn for three years. Always on time and the edges are perfect."<b>Sample review</b></div>
-      <div class="rev">"Booked a fall clean-up on Monday, done by Wednesday. Fair price and very friendly."<b>Sample review</b></div>
-      <div class="rev">"Our yard has never looked this good. The neighbors keep asking who we use!"<b>Sample review</b></div>
+    <div class="score">
+      <strong>4.9</strong>
+      <div><div class="stars">★★★★★</div><span style="color:var(--soft)">86 Google reviews (sample)</span></div>
+    </div>
+    <div class="revs">
+      <div class="rev"><div class="stars">★★★★★</div><p>"Three years with Green Ridge and they've never missed a week. The edges are always perfect, and they text a photo when they're done."</p><div class="who"><i>KM</i><div>Sample review<small>Chenal Valley</small></div></div></div>
+      <div class="rev"><div class="stars">★★★★★</div><p>"Booked a fall clean-up on Monday and it was done by Wednesday. Fair price, friendly crew, and they hauled everything off."</p><div class="who"><i>DR</i><div>Sample review<small>Maumelle</small></div></div></div>
+      <div class="rev"><div class="stars">★★★★★</div><p>"Our yard has never looked this good. The neighbors keep asking who we use, so we just hand them the card."</p><div class="who"><i>AT</i><div>Sample review<small>Lakewood, North Little Rock</small></div></div></div>
     </div>
   </div>
 </section>
 
-<section id="quote">
+<section id="area">
+  <div class="wrap split" style="align-items:start">
+    <div>
+      <p class="eyebrow">Service area</p>
+      <h2>Proudly serving Central Arkansas</h2>
+      <p style="color:var(--soft)">Not sure if you're in our area? Ask! If we're nearby, we'll make it work.</p>
+      <div class="towns"><span>Little Rock</span><span>West Little Rock</span><span>Chenal</span><span>Maumelle</span><span>North Little Rock</span><span>Sherwood</span><span>Bryant</span><span>Benton</span></div>
+    </div>
+    <div>
+      <p class="eyebrow">Questions</p>
+      <details open><summary>Do I need to sign a contract?</summary><p>No. Weekly service is month to month. Cancel any time with a text.</p></details>
+      <details><summary>Do I need to be home?</summary><p>Nope. Just leave the gate unlocked and we'll take care of the rest.</p></details>
+      <details><summary>What if it rains on my day?</summary><p>We move you to the next dry day and text you the new time.</p></details>
+      <details><summary>How do I pay?</summary><p>By card online after each visit, or one invoice a month. Whatever's easier.</p></details>
+    </div>
+  </div>
+</section>
+
+<section id="quote" style="padding-top:0">
   <div class="wrap">
     <div class="quote">
       <div>
-        <h2 style="margin-bottom:10px">Get your free quote</h2>
-        <p>Tell us about your yard and we'll reply the same day. Or call <strong>(555) 010-0142</strong>.</p>
-        <p><strong>Serving:</strong> Maple Falls, Cedar Hill, Oak Park and surrounding areas.<br><strong>Hours:</strong> Mon–Sat, 7am–6pm</p>
+        <p class="eyebrow" style="color:var(--sun)">Free quote</p>
+        <h2>Get your price today</h2>
+        <p>Tell us about your yard and we'll text you a price the same day. No visit needed for most yards.</p>
+        <p style="margin-top:26px">Rather talk?<br><a class="big" href="tel:+15015550142">(501) 555-0142</a></p>
+        <p style="margin:18px 0 0;font-size:.95rem">Mon–Sat, 7am–6pm</p>
       </div>
-      <form onsubmit="event.preventDefault();alert('This is a sample site, so the form does not send anywhere.');">
-        <input placeholder="Your name" required>
-        <input placeholder="Phone" type="tel">
-        <input placeholder="Address">
-        <select><option>Weekly mowing</option><option>Clean-up</option><option>Mulch &amp; beds</option><option>Other</option></select>
-        <textarea rows="3" placeholder="Anything we should know?"></textarea>
-        <button>Send my quote request</button>
+      <form>
+        <label>Name<input required autocomplete="name"></label>
+        <label>Phone<input type="tel" required autocomplete="tel"></label>
+        <label class="full">Street address<input autocomplete="street-address"></label>
+        <label class="full">Service<select><option>Weekly mowing</option><option>Mulch &amp; flower beds</option><option>Leaf &amp; yard clean-up</option><option>Hedge trimming</option><option>Something else</option></select></label>
+        <label class="full">Anything we should know?<textarea placeholder="Gate code, dogs, big backyard..."></textarea></label>
+        <button class="btn sun full" type="submit">Text me my free quote</button>
       </form>
     </div>
   </div>
 </section>
+</main>
 
-<footer><div class="wrap">Green Ridge Lawn Care is a made-up business. This is a sample design by <a href="../../index.html" style="color:#fff">On The Map Sites</a>.</div></footer>
+<footer>
+  <div class="wrap">
+    <div><strong style="color:#fff">Green Ridge Lawn Care</strong><br>Lawn care for Little Rock and Central Arkansas</div>
+    <div>Mon–Sat, 7am–6pm<br><a href="tel:+15015550142">(501) 555-0142</a></div>
+    <div>Made-up business. Sample design by <a href="../../index.html">On The Map Sites</a>.<br>Photos: Unsplash.</div>
+  </div>
+</footer>
+
+<div class="mbar">
+  <a class="btn call2" href="tel:+15015550142">Call now</a>
+  <a class="btn sun" href="#quote">Free quote</a>
+</div>
+<script src="../sample.js"></script>
 </body>
 </html>
