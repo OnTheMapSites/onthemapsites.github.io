@@ -3,12 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Contact | On The Map Sites</title>
-<meta name="description" content="Ask for a free website preview for your local business.">
+<title>Get a Free Website Preview | On The Map Sites, Little Rock AR</title>
+<meta name="description" content="Tell me about your business and get a free preview of your new website, usually within 2 days. Serving Little Rock, North Little Rock, Maumelle and Conway.">
+<link rel="canonical" href="https://onthemapsites.com/contact.html">
+<meta name="theme-color" content="#14213d">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="On The Map Sites">
+<meta property="og:title" content="Get a Free Website Preview | On The Map Sites, Little Rock AR">
+<meta property="og:description" content="Tell me about your business and get a free preview of your new website, usually within 2 days. Serving Little Rock, North Little Rock, Maumelle and Conway.">
+<meta property="og:url" content="https://onthemapsites.com/contact.html">
+<meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="style.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23e4572e' d='M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7z'/%3E%3Ccircle cx='12' cy='9' r='2.6' fill='%23fff'/%3E%3C/svg%3E">
 </head>
 <body>
+<a class="skip" href="#main">Skip to main content</a>
 
 <header class="site-header">
   <div class="wrap">
@@ -16,7 +25,7 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#e4572e" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7z"/><circle cx="12" cy="9" r="2.6" fill="#fff"/></svg>
       On The Map Sites
     </a>
-    <nav class="nav">
+    <nav class="nav" aria-label="Main">
       <a href="index.html">Home</a>
       <a href="portfolio.html">Portfolio</a>
       <a href="pricing.html">Pricing</a>
@@ -25,18 +34,22 @@
   </div>
 </header>
 
-<main>
+<main id="main">
 <section>
   <div class="wrap grid-2" style="align-items:start">
     <div>
       <p class="eyebrow">Contact</p>
       <h1>Get your free website preview</h1>
       <p class="lead">Tell me a little about your business. I'll build a preview of your new site and send you the link, usually within 2 days. No cost, no obligation.</p>
+      <ul class="ticks">
+        <li>For businesses in Little Rock, North Little Rock, Maumelle and Conway</li>
+        <li>No payment details needed</li>
+        <li>You only pay if you love it</li>
+      </ul>
       <div class="card" style="margin-top:24px">
-        <h3>Prefer to talk?</h3>
-        <!-- FILL IN before publishing: Joel's business phone number -->
-        <p class="muted" style="margin:0">Call or text: <strong data-fill="phone">(your phone number)</strong><br>
-        Email: <a href="mailto:hello@onthemapsites.com">hello@onthemapsites.com</a></p>
+        <h3>Prefer email?</h3>
+        <!-- To add a business phone later: add a line like  Call or text: <a href="tel:+15015550000">(501) 555-0000</a>  -->
+        <p class="muted" style="margin:0">Email me at <a href="mailto:onthemapsites@gmail.com">onthemapsites@gmail.com</a> with your business name and town.</p>
       </div>
       <p class="muted" style="margin-top:18px">Joel Jefferson, On The Map Sites</p>
     </div>
@@ -59,7 +72,7 @@
         <label>Do you have a website now? <input name="current" placeholder="Paste the link, or say 'no'"></label>
         <label>Anything else? <textarea name="notes" placeholder="Your main services, area you serve, sites you like…"></textarea></label>
         <button class="btn" type="submit">Send my request</button>
-        <p class="muted" style="font-size:.85rem;margin:0">This opens your email app with your details filled in, ready to send.</p>
+        <p class="muted" style="font-size:.9rem;margin:0">This opens your email app with your details filled in, ready to send. No email app? Write to <a href="mailto:onthemapsites@gmail.com">onthemapsites@gmail.com</a>.</p>
       </form>
     </div>
   </div>
@@ -69,7 +82,7 @@
 <footer class="site-footer">
   <div class="wrap">
     <div><strong style="color:#fff">On The Map Sites</strong><br>Websites for local businesses in Central Arkansas<br>Little Rock · North Little Rock · Maumelle · Conway</div>
-    <div><a href="portfolio.html">Portfolio</a> · <a href="pricing.html">Pricing</a> · <a href="contact.html">Contact</a></div>
+    <div><a href="portfolio.html">Portfolio</a> · <a href="pricing.html">Pricing</a> · <a href="contact.html">Contact</a><br><a href="mailto:onthemapsites@gmail.com">onthemapsites@gmail.com</a></div>
     <div>© 2026 On The Map Sites</div>
   </div>
 </footer>
@@ -79,8 +92,9 @@
 document.getElementById('preview-form').addEventListener('submit', function (e) {
   e.preventDefault();
   var f = new FormData(this), lines = [];
-  f.forEach(function (v, k) { lines.push(k + ': ' + v); });
-  location.href = 'mailto:hello@onthemapsites.com'
+  var labels = { name: 'Name', business: 'Business', phone: 'Phone', email: 'Email', type: 'Type of business', current: 'Current website', notes: 'Notes' };
+  f.forEach(function (v, k) { lines.push((labels[k] || k) + ': ' + v); });
+  location.href = 'mailto:onthemapsites@gmail.com'
     + '?subject=' + encodeURIComponent('Free preview request: ' + f.get('business'))
     + '&body=' + encodeURIComponent(lines.join('\n'));
 });
