@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAMPLE: Bluebird Bakery &amp; Café (made-up business) | On The Map Sites</title>
+<meta name="robots" content="noindex">
+<style>
+  :root { --cream:#fdf6ec; --brown:#5a3e2b; --crust:#b5651d; --blue:#3d6e9e; --ink:#2b1d14; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family: Georgia, "Times New Roman", serif; color:var(--ink); background:var(--cream); line-height:1.6; }
+  .sans { font-family: system-ui, "Segoe UI", Roboto, sans-serif; }
+  .sample-bar { background:#fff3cd; color:#5c4400; text-align:center; font-size:.9rem; padding:9px 14px; border-bottom:1px solid #f0d98a; position:sticky; top:0; z-index:5; font-family:system-ui, sans-serif; }
+  .sample-bar a { color:#5c4400; font-weight:700; }
+  .wrap { max-width:1000px; margin:0 auto; padding:0 20px; }
+  header { text-align:center; padding:34px 20px 10px; }
+  .logo { font-size:2.4rem; color:var(--brown); margin:0; letter-spacing:.01em; }
+  .logo span { color:var(--blue); }
+  .tag { font-style:italic; color:var(--crust); margin:4px 0 14px; }
+  nav { font-family:system-ui, sans-serif; font-weight:600; }
+  nav a { color:var(--brown); text-decoration:none; margin:0 10px; }
+  .hero { margin:24px auto 0; max-width:1000px; border-radius:20px; overflow:hidden; display:grid; grid-template-columns:1fr 1fr; background:#fff; box-shadow:0 20px 40px -28px rgba(43,29,20,.5); }
+  .hero .img { background: radial-gradient(circle at 30% 40%, #f4d6a6 0 18%, transparent 19%), radial-gradient(circle at 65% 60%, #e9b872 0 22%, transparent 23%), radial-gradient(circle at 70% 25%, #f7e1bd 0 12%, transparent 13%), linear-gradient(135deg,#c98a4b,#8a5a33); min-height:320px; }
+  .hero .txt { padding:40px; }
+  h1 { font-size:clamp(1.9rem,4vw,2.6rem); line-height:1.15; margin:0 0 12px; color:var(--brown); }
+  .btn { display:inline-block; font-family:system-ui, sans-serif; background:var(--blue); color:#fff; padding:13px 22px; border-radius:999px; font-weight:700; text-decoration:none; margin:6px 8px 0 0; }
+  .btn.o { background:transparent; color:var(--blue); border:2px solid var(--blue); }
+  section { padding:56px 0; }
+  h2 { font-size:2rem; color:var(--brown); text-align:center; margin:0 0 26px; }
+  .menu { display:grid; grid-template-columns:1fr 1fr; gap:28px 48px; }
+  .menu h3 { font-family:system-ui, sans-serif; text-transform:uppercase; letter-spacing:.12em; font-size:.85rem; color:var(--crust); border-bottom:1px solid #e6d5bd; padding-bottom:6px; }
+  .item { display:flex; justify-content:space-between; gap:14px; padding:6px 0; }
+  .item small { display:block; color:#7a6150; font-style:italic; }
+  .gal { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+  .gal div { aspect-ratio:4/3; border-radius:14px; }
+  .info { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; font-family:system-ui, sans-serif; }
+  .info .box { background:#fff; border-radius:14px; padding:22px; text-align:center; }
+  .info h3 { margin:0 0 6px; color:var(--brown); font-family:Georgia, serif; }
+  footer { text-align:center; padding:30px 20px; color:#7a6150; font-size:.9rem; font-family:system-ui, sans-serif; }
+  @media (max-width:780px){ .hero,.menu,.info{grid-template-columns:1fr} .gal{grid-template-columns:1fr 1fr} }
+</style>
+</head>
+<body>
+<div class="sample-bar">🛈 <strong>Sample design</strong> for a made-up business. Bluebird Bakery &amp; Café is not a real company. Built by <a href="../../index.html">On The Map Sites</a>.</div>
+
+<header>
+  <p class="logo">Bluebird <span>Bakery</span> &amp; Café</p>
+  <p class="tag">Baked from scratch every morning since 2009</p>
+  <nav><a href="#menu">Menu</a><a href="#gallery">Gallery</a><a href="#visit">Visit</a></nav>
+</header>
+
+<div class="hero">
+  <div class="img" role="img" aria-label="Photo placeholder of fresh pastries"></div>
+  <div class="txt">
+    <h1>Warm croissants, good coffee, and a seat by the window.</h1>
+    <p>Sourdough, pastries and celebration cakes made by hand on Main Street in Maple Falls. Order ahead and skip the line.</p>
+    <a class="btn" href="#menu" onclick="alert('In a real Pro site this opens online ordering (e.g. Square or Toast).');return false;">Order ahead</a>
+    <a class="btn o" href="#menu">See the menu</a>
+  </div>
+</div>
+
+<section id="menu">
+  <div class="wrap">
+    <h2>Menu</h2>
+    <div class="menu">
+      <div>
+        <h3>Pastries</h3>
+        <div class="item"><span>Butter croissant</span><b>$3.75</b></div>
+        <div class="item"><span>Almond croissant<small>twice-baked, almond cream</small></span><b>$4.50</b></div>
+        <div class="item"><span>Blueberry scone</span><b>$3.50</b></div>
+        <div class="item"><span>Cinnamon roll<small>Saturdays only</small></span><b>$4.25</b></div>
+      </div>
+      <div>
+        <h3>Coffee &amp; tea</h3>
+        <div class="item"><span>Drip coffee</span><b>$2.75</b></div>
+        <div class="item"><span>Latte / cappuccino</span><b>$4.75</b></div>
+        <div class="item"><span>Honey lavender latte</span><b>$5.25</b></div>
+        <div class="item"><span>Loose-leaf tea</span><b>$3.25</b></div>
+      </div>
+      <div>
+        <h3>Breads</h3>
+        <div class="item"><span>Country sourdough</span><b>$8.00</b></div>
+        <div class="item"><span>Seeded rye</span><b>$8.50</b></div>
+        <div class="item"><span>Baguette</span><b>$4.00</b></div>
+      </div>
+      <div>
+        <h3>Lunch</h3>
+        <div class="item"><span>Turkey &amp; brie on sourdough</span><b>$11.50</b></div>
+        <div class="item"><span>Tomato soup &amp; grilled cheese</span><b>$10.00</b></div>
+        <div class="item"><span>Seasonal quiche<small>with side salad</small></span><b>$9.75</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="gallery" style="background:#fff">
+  <div class="wrap">
+    <h2>From our kitchen</h2>
+    <div class="gal">
+      <div style="background:linear-gradient(135deg,#e9b872,#a0522d)"></div>
+      <div style="background:linear-gradient(135deg,#f7e1bd,#c98a4b)"></div>
+      <div style="background:linear-gradient(135deg,#d9a066,#6b4226)"></div>
+    </div>
+    <p class="sans" style="text-align:center;font-size:.85rem;color:#7a6150">Photo placeholders. A real site uses the owner's own photos.</p>
+  </div>
+</section>
+
+<section id="visit">
+  <div class="wrap">
+    <h2>Come visit</h2>
+    <div class="info">
+      <div class="box"><h3>Hours</h3>Tue–Fri 7am–3pm<br>Sat–Sun 8am–2pm<br>Closed Mondays</div>
+      <div class="box"><h3>Find us</h3>123 Main Street<br>Maple Falls<br>(made-up address)</div>
+      <div class="box"><h3>Cakes &amp; catering</h3>Custom cakes with 3 days' notice.<br>Call (555) 010-0123</div>
+    </div>
+  </div>
+</section>
+
+<footer>Bluebird Bakery &amp; Café is a made-up business. This is a sample design by <a href="../../index.html">On The Map Sites</a>.</footer>
+</body>
+</html>

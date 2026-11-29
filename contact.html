@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact | On The Map Sites</title>
+<meta name="description" content="Ask for a free website preview for your local business.">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23e4572e' d='M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7z'/%3E%3Ccircle cx='12' cy='9' r='2.6' fill='%23fff'/%3E%3C/svg%3E">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="index.html">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#e4572e" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7z"/><circle cx="12" cy="9" r="2.6" fill="#fff"/></svg>
+      On The Map Sites
+    </a>
+    <nav class="nav">
+      <a href="index.html">Home</a>
+      <a href="portfolio.html">Portfolio</a>
+      <a href="pricing.html">Pricing</a>
+      <a class="btn" href="contact.html" aria-current="page">Get a free preview</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section>
+  <div class="wrap grid-2" style="align-items:start">
+    <div>
+      <p class="eyebrow">Contact</p>
+      <h1>Get your free website preview</h1>
+      <p class="lead">Tell me a little about your business. I'll build a preview of your new site and send you the link, usually within 2 days. No cost, no obligation.</p>
+      <div class="card" style="margin-top:24px">
+        <h3>Prefer to talk?</h3>
+        <!-- FILL IN before publishing: Joel's business phone number -->
+        <p class="muted" style="margin:0">Call or text: <strong data-fill="phone">(your phone number)</strong><br>
+        Email: <a href="mailto:hello@onthemapsites.com">hello@onthemapsites.com</a></p>
+      </div>
+      <p class="muted" style="margin-top:18px">Joel Jefferson, On The Map Sites</p>
+    </div>
+
+    <div class="card">
+      <form id="preview-form">
+        <label>Your name <input name="name" required autocomplete="name"></label>
+        <label>Business name <input name="business" required autocomplete="organization"></label>
+        <label>Phone <input name="phone" type="tel" autocomplete="tel"></label>
+        <label>Email <input name="email" type="email" required autocomplete="email"></label>
+        <label>What kind of business?
+          <select name="type">
+            <option>Home services (plumbing, cleaning, lawn…)</option>
+            <option>Salon, barber or beauty</option>
+            <option>Restaurant, café or food truck</option>
+            <option>Auto</option>
+            <option>Other</option>
+          </select>
+        </label>
+        <label>Do you have a website now? <input name="current" placeholder="Paste the link, or say 'no'"></label>
+        <label>Anything else? <textarea name="notes" placeholder="Your main services, area you serve, sites you like…"></textarea></label>
+        <button class="btn" type="submit">Send my request</button>
+        <p class="muted" style="font-size:.85rem;margin:0">This opens your email app with your details filled in, ready to send.</p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div><strong style="color:#fff">On The Map Sites</strong><br>Websites for local businesses in Central Arkansas<br>Little Rock · North Little Rock · Maumelle · Conway</div>
+    <div><a href="portfolio.html">Portfolio</a> · <a href="pricing.html">Pricing</a> · <a href="contact.html">Contact</a></div>
+    <div>© 2026 On The Map Sites</div>
+  </div>
+</footer>
+
+<script>
+// Simple version: builds an email to Joel. Later this can switch to Formspree/Netlify Forms.
+document.getElementById('preview-form').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var f = new FormData(this), lines = [];
+  f.forEach(function (v, k) { lines.push(k + ': ' + v); });
+  location.href = 'mailto:hello@onthemapsites.com'
+    + '?subject=' + encodeURIComponent('Free preview request: ' + f.get('business'))
+    + '&body=' + encodeURIComponent(lines.join('\n'));
+});
+</script>
+</body>
+</html>
