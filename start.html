@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Let's Build Your Website | On The Map Sites</title>
+<meta name="description" content="New client? Tell me everything I need to build your website, all in one place.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#14213d">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23e4572e' d='M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7z'/%3E%3Ccircle cx='12' cy='9' r='2.6' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+  .intake { max-width: 760px; margin: 0 auto; }
+  .intake fieldset { border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); padding: 22px 24px 24px; margin: 0 0 22px; display: grid; gap: 14px; min-width: 0; }
+  .intake legend { font-weight: 800; font-size: 1.15rem; padding: 0 8px; margin-left: -8px; color: var(--ink); }
+  .intake legend .step { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--ink); color: #fff; font-size: .9rem; margin-right: 8px; }
+  .intake label:not(.check) { display: block; }
+  .intake label > input, .intake label > textarea { display: block; margin-top: 6px; }
+  .two { align-items: end; }
+  .hint { display: block; font-weight: 400; font-size: .88rem; color: var(--ink-soft); margin-top: 2px; }
+  .opt { font-weight: 400; color: var(--ink-soft); font-size: .85rem; }
+  .choices { display: grid; gap: 8px; font-weight: 400; }
+  .intake .choices label, .intake label.check { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; }
+  .intake .choices input, .intake label.check input { display: inline-block; width: auto; margin: 4px 0 0; accent-color: var(--map); }
+  .intake .missing { border-color: var(--btn); outline: 3px solid #fbd9cc; }
+  .q { font-weight: 700; font-size: .95rem; margin: 0; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .two > * { min-width: 0; }
+  .note-box { background: var(--map-light); border-radius: 10px; padding: 12px 14px; font-size: .92rem; }
+  .warn-box { background: #fff3cd; border: 1px solid #f0d98a; border-radius: 10px; padding: 12px 14px; font-size: .92rem; }
+  .hp { position: absolute; left: -9999px; }
+  .done { text-align: center; }
+  #status { font-weight: 700; }
+  @media (max-width: 600px) { .two { grid-template-columns: 1fr; } .intake fieldset { padding: 18px 16px 20px; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="index.html">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#e4572e" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7z"/><circle cx="12" cy="9" r="2.6" fill="#fff"/></svg>
+      On The Map Sites
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="portfolio.html">Portfolio</a>
+      <a href="pricing.html">Pricing</a>
+      <a class="btn" href="contact.html">Get a free preview</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<section>
+  <div class="wrap intake">
+    <p class="eyebrow">New client</p>
+    <h1>Let's build your website</h1>
+    <p class="lead">Welcome aboard! Everything I need to build your site is on this one page. It takes about 10 minutes.
+      Skip anything you're not sure about. We can sort it out together.</p>
+    <ul class="ticks">
+      <li>Your answers are saved on this device as you type, so you can come back and finish later</li>
+      <li>Questions? Call or text <a href="tel:+15025324061">(502) 532-4061</a></li>
+    </ul>
+    <p class="warn-box" style="margin-top:18px"><strong>Never type a password here.</strong> If I need access to something
+      (your domain or Google listing), I'll show you how to invite me so you never have to share a password.</p>
+
+    <form id="intake" style="margin-top:26px" novalidate>
+      <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+      <fieldset>
+        <legend><span class="step">1</span>You and your business</legend>
+        <div class="two">
+          <label>Your name <input name="Owner name" required autocomplete="name"></label>
+          <label>Your title <span class="opt">(optional)</span> <input name="Owner title" placeholder="Owner, manager…" autocomplete="organization-title"></label>
+        </div>
+        <label>Business legal name <span class="hint">As it should appear on our agreement (e.g. "Smith Plumbing LLC")</span>
+          <input name="Business legal name" required autocomplete="organization"></label>
+        <label>Name customers know you by <span class="opt">(if different)</span> <input name="Business name on the site"></label>
+        <label>Business mailing address <span class="hint">For our agreement only. It won't go on your website unless you say so below.</span>
+          <input name="Mailing address" autocomplete="street-address"></label>
+        <div class="two">
+          <label>Best phone to reach you <input name="Your phone" type="tel" required autocomplete="tel"></label>
+          <label>Best email to reach you <input name="email" type="email" required autocomplete="email"></label>
+        </div>
+        <div>
+          <p class="q">How should I contact you about the project?</p>
+          <div class="choices">
+            <label><input type="radio" name="Contact me by" value="Text"> Text</label>
+            <label><input type="radio" name="Contact me by" value="Phone call"> Phone call</label>
+            <label><input type="radio" name="Contact me by" value="Email"> Email</label>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend><span class="step">2</span>Your package</legend>
+        <div>
+          <p class="q">Which package did we agree on?</p>
+          <div class="choices">
+            <label><input type="radio" name="Package" value="Starter ($499)"> Starter: 1-page site ($499)</label>
+            <label><input type="radio" name="Package" value="Business ($999)"> Business: up to 6 pages ($999)</label>
+            <label><input type="radio" name="Package" value="Pro ($1,999+)"> Pro: booking or online ordering ($1,999+)</label>
+            <label><input type="radio" name="Package" value="Not sure"> Not sure yet</label>
+          </div>
+        </div>
+        <div>
+          <p class="q">Care plan (hosting, updates and small changes after launch)</p>
+          <div class="choices">
+            <label><input type="radio" name="Care plan" value="Monthly ($49/mo)"> Yes, monthly ($49/month)</label>
+            <label><input type="radio" name="Care plan" value="Yearly ($468/yr)"> Yes, yearly ($39/month, paid as $468/year)</label>
+            <label><input type="radio" name="Care plan" value="No"> No thanks, I'll handle hosting myself</label>
+            <label><input type="radio" name="Care plan" value="Not sure"> Not sure yet</label>
+          </div>
+        </div>
+        <label>Is there a date you'd like the site live by? <span class="opt">(optional)</span> <input name="Wanted live by" placeholder="e.g. before spring season, or no rush"></label>
+      </fieldset>
+
+      <fieldset>
+        <legend><span class="step">3</span>Your web address (domain)</legend>
+        <div>
+          <p class="q">Do you already own a web address, like yourbusiness.com?</p>
+          <div class="choices">
+            <label><input type="radio" name="Has a domain" value="Yes"> Yes</label>
+            <label><input type="radio" name="Has a domain" value="No"> No, I need one</label>
+            <label><input type="radio" name="Has a domain" value="Not sure"> Not sure</label>
+          </div>
+        </div>
+        <label>If yes: what is it, and where did you buy it? <span class="hint">e.g. "smithplumbing.com, GoDaddy". No passwords!</span>
+          <input name="Domain and where it's registered"></label>
+        <label>If no: any names you'd like? <span class="hint">I'll check what's available. It will be registered in your name (about $12–20 a year).</span>
+          <input name="Domain ideas"></label>
+      </fieldset>
+
+      <fieldset>
+        <legend><span class="step">4</span>What your customers should see</legend>
+        <label>Phone number to show on the site <input name="Phone on site" type="tel" placeholder="Leave blank to use the one above"></label>
+        <label>Email to show on the site <span class="opt">(optional)</span> <input name="Email on site" type="email"></label>
+        <label>Where should contact-form messages from customers go? <input name="Form messages go to" type="email" placeholder="Leave blank to use your email above"></label>
+        <div>
+          <p class="q">Should your address show on the site?</p>
+          <div class="choices">
+            <label><input type="radio" name="Show address" value="Yes, show my address (customers visit me)"> Yes, customers come to me</label>
+            <label><input type="radio" name="Show address" value="No, service area only"> No, just show the towns I serve</label>
+          </div>
+        </div>
+        <label>Towns or areas you serve <input name="Service area" placeholder="e.g. Little Rock, Maumelle, Conway"></label>
+        <label>Business hours <textarea name="Hours" style="min-height:90px" placeholder="Mon–Fri 8–5, Sat 9–1, closed Sunday. Emergency calls 24/7?"></textarea></label>
+        <label>Your services <span class="hint">List each one. Add prices if you want them shown ("from $75" is fine).</span>
+          <textarea name="Services and prices"></textarea></label>
+        <label>About you <span class="hint">How you started, how long you've been in business, family-owned? A few lines in your own words is perfect.</span>
+          <textarea name="About the business"></textarea></label>
+        <label>Why customers pick you <span class="hint">e.g. same-day service, free estimates, licensed and insured, 20 years' experience</span>
+          <textarea name="Why customers pick you" style="min-height:90px"></textarea></label>
+        <label>Licenses, insurance or awards to mention <span class="opt">(optional)</span> <input name="Licenses and awards"></label>
+        <label>Any current special or offer? <span class="opt">(optional)</span> <input name="Special offer"></label>
+      </fieldset>
+
+      <fieldset>
+        <legend><span class="step">5</span>Photos, logo and style</legend>
+        <div>
+          <p class="q">Do you have a logo?</p>
+          <div class="choices">
+            <label><input type="radio" name="Logo" value="Yes, I'll send it"> Yes, I'll send it</label>
+            <label><input type="radio" name="Logo" value="No, use a clean text logo"> No, a clean text version of my name is fine</label>
+          </div>
+        </div>
+        <p class="note-box"><strong>Sending photos and your logo:</strong> email them to
+          <a href="mailto:onthemapsites@gmail.com">onthemapsites@gmail.com</a> or text them to (502) 532-4061.
+          Real photos of your work, your team, your shop or truck work best, and phone photos are fine.
+          Lots of photos? Paste a Google Photos, Google Drive or Dropbox share link below.</p>
+        <label>Photo share link <span class="opt">(optional)</span> <input name="Photo link" type="url" placeholder="https://…"></label>
+        <label>Colors you like, or colors to avoid <span class="opt">(optional)</span> <input name="Colors" placeholder="e.g. match my truck (navy and orange)"></label>
+        <label>Websites you like <span class="hint">Any business, any town. Tell me what you like about them.</span>
+          <textarea name="Websites I like" style="min-height:90px"></textarea></label>
+      </fieldset>
+
+      <fieldset>
+        <legend><span class="step">6</span>Reviews and online listings</legend>
+        <label>Your Google Maps / Google Business Profile link <span class="hint">Search your business on Google Maps, tap Share, and paste the link</span>
+          <input name="Google listing" type="url" placeholder="https://maps.app.goo.gl/…"></label>
+        <div>
+          <p class="q">May I show some of your Google reviews on the site?</p>
+          <div class="choices">
+            <label><input type="radio" name="Show reviews" value="Yes"> Yes</label>
+            <label><input type="radio" name="Show reviews" value="No"> No</label>
+          </div>
+        </div>
+        <label>Facebook, Instagram, Yelp, Nextdoor or other pages <span class="opt">(optional)</span>
+          <textarea name="Social and other links" style="min-height:80px"></textarea></label>
+        <label>Current website, if you have one <span class="opt">(optional)</span> <input name="Current website" type="url" placeholder="https://…"></label>
+      </fieldset>
+
+      <fieldset>
+        <legend><span class="step">7</span>Anything extra</legend>
+        <label>Online booking, ordering or payments? <span class="hint">Pro package. Tell me what you use now (Square, Calendly, phone only…).</span>
+          <textarea name="Booking or ordering" style="min-height:80px"></textarea></label>
+        <label>Anything else I should know? <textarea name="Anything else" style="min-height:90px"></textarea></label>
+        <label class="check"><input type="checkbox" name="Rights confirmed" value="Yes" required>
+          <span>I own, or have permission to use, the photos, logo and text I send for my website.</span></label>
+      </fieldset>
+
+      <button class="btn" type="submit" id="send">Send my information</button>
+      <p id="status" role="status" aria-live="polite"></p>
+      <p class="muted" style="font-size:.9rem">Your answers go straight to Joel at onthemapsites@gmail.com and are used only to build your website.</p>
+    </form>
+
+    <div id="thanks" class="card done" hidden>
+      <h2>Thank you! 🎉</h2>
+      <p class="lead" style="margin:0 auto 12px">I've got everything. I'll be in touch within one business day with next steps.</p>
+      <p class="muted">Don't forget to email or text me your photos and logo if you haven't yet.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div><strong style="color:#fff">On The Map Sites</strong><br>Websites for local businesses in Central Arkansas<br>Little Rock · North Little Rock · Maumelle · Conway</div>
+    <div><a href="portfolio.html">Portfolio</a> · <a href="pricing.html">Pricing</a> · <a href="contact.html">Contact</a><br><a href="tel:+15025324061">(502) 532-4061</a> · <a href="mailto:onthemapsites@gmail.com">onthemapsites@gmail.com</a></div>
+    <div>© 2026 On The Map Sites</div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var form = document.getElementById('intake'), KEY = 'otms-intake';
+  var status = document.getElementById('status'), btn = document.getElementById('send');
+
+  // Keep answers on this device while they type (so a long form is never lost).
+  try {
+    var saved = JSON.parse(localStorage.getItem(KEY) || '{}');
+    Array.prototype.forEach.call(form.elements, function (el) {
+      if (!el.name || el.name === '_honey' || !(el.name in saved)) return;
+      if (el.type === 'radio') el.checked = saved[el.name] === el.value;
+      else if (el.type === 'checkbox') el.checked = saved[el.name] === el.value;
+      else el.value = saved[el.name];
+    });
+  } catch (e) {}
+  function answers() {
+    var out = {};
+    Array.prototype.forEach.call(form.elements, function (el) {
+      if (!el.name || el.name === '_honey') return;
+      if ((el.type === 'radio' || el.type === 'checkbox') && !el.checked) return;
+      if (el.value.trim()) out[el.name] = el.value.trim();
+    });
+    return out;
+  }
+  form.addEventListener('input', function () { try { localStorage.setItem(KEY, JSON.stringify(answers())); } catch (e) {} });
+
+  function asText(a) { return Object.keys(a).map(function (k) { return k + ': ' + a[k]; }).join('\n'); }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var missing = Array.prototype.filter.call(form.querySelectorAll('[required]'), function (el) {
+      return el.type === 'checkbox' ? !el.checked : !el.value.trim();
+    });
+    form.querySelectorAll('.missing').forEach(function (el) { el.classList.remove('missing'); });
+    missing.forEach(function (el) { el.classList.add('missing'); });
+    if (missing.length) {
+      status.textContent = 'Please fill in the highlighted question' + (missing.length > 1 ? 's' : '') + ' first.';
+      missing[0].focus();
+      return;
+    }
+    if (form._honey.value) return;  // a bot filled the hidden box
+    var a = answers();
+    var biz = a['Business name on the site'] || a['Business legal name'];
+    var payload = Object.assign({
+      _subject: 'New client info: ' + biz,
+      _template: 'box',
+      _captcha: 'false'
+    }, a);
+    btn.disabled = true; status.textContent = 'Sending…';
+    fetch('https://formsubmit.co/ajax/onthemapsites@gmail.com', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
+      body: JSON.stringify(payload)
+    }).then(function (r) { return r.json(); }).then(function (d) {
+      if (String(d.success) !== 'true') throw new Error(d.message || 'not sent');
+      try { localStorage.removeItem(KEY); } catch (e) {}
+      form.hidden = true;
+      document.getElementById('thanks').hidden = false;
+      window.scrollTo(0, 0);
+    }).catch(function () {
+      // Backup: open their email app with every answer filled in.
+      btn.disabled = false;
+      status.innerHTML = 'That didn\'t go through, so I opened your email app with your answers filled in. Just press Send. ' +
+        'Nothing opened? Call or text <a href="tel:+15025324061">(502) 532-4061</a>.';
+      location.href = 'mailto:onthemapsites@gmail.com?subject=' + encodeURIComponent('New client info: ' + biz) +
+        '&body=' + encodeURIComponent(asText(a));
+    });
+  });
+})();
+</script>
+</body>
+</html>
