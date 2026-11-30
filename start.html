@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Let's Build Your Website | On The Map Sites</title>
-<meta name="description" content="Get started with your new website: tell me about your business in about 10 minutes. Nothing to pay until we've agreed and signed.">
+<meta name="description" content="Get started with your new website: tell me about your business in about 10 minutes. Nothing to pay until you're ready.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#14213d">
 <link rel="stylesheet" href="style.css">
@@ -61,7 +61,7 @@
       Skip anything you're not sure about. We can sort it out together.</p>
     <ul class="ticks">
       <li>Your answers are saved on this device as you type, so you can come back and finish later</li>
-      <li>Nothing to pay today. Paying is the very last step, after you sign a short agreement</li>
+      <li>Nothing to pay today. Paying is the very last step, after you accept my short service terms</li>
       <li>Questions? Call or text <a href="tel:+15025324061">(502) 532-4061</a></li>
     </ul>
     <p class="warn-box" style="margin-top:18px"><strong>Never type a password here.</strong> If I need access to something
@@ -76,10 +76,10 @@
           <label>Your name <input name="Owner name" required autocomplete="name"></label>
           <label>Your title <span class="opt">(optional)</span> <input name="Owner title" placeholder="Owner, manager…" autocomplete="organization-title"></label>
         </div>
-        <label>Business legal name <span class="hint">As it should appear on our agreement (e.g. "Smith Plumbing LLC")</span>
+        <label>Business legal name <span class="hint">As it should appear on our paperwork (e.g. "Smith Plumbing LLC")</span>
           <input name="Business legal name" required autocomplete="organization"></label>
         <label>Name customers know you by <span class="opt">(if different)</span> <input name="Business name on the site"></label>
-        <label>Business mailing address <span class="hint">For our agreement only. It won't go on your website unless you say so below.</span>
+        <label>Business mailing address <span class="hint">For our paperwork only. It won't go on your website unless you say so below.</span>
           <input name="Mailing address" autocomplete="street-address"></label>
         <div class="two">
           <label>Best phone to reach you <input name="Your phone" type="tel" required autocomplete="tel"></label>
@@ -222,11 +222,11 @@
       <h2>Thank you! 🎉</h2>
       <p class="lead" style="margin:0 auto 12px">I've got your information. Two steps left, whenever you're ready:</p>
       <ol class="muted" style="text-align:left;max-width:30em;margin:14px auto">
-        <li><strong>Sign the agreement online</strong>: a short, plain-English page that spells out what you get</li>
+        <li><strong>Accept the service terms online</strong>: a short, plain-English page about what you get and how payment works</li>
         <li><strong>Pay the deposit</strong> (half the price) and I start building</li>
       </ol>
-      <p><a class="btn" id="to-agreement" href="agreement.html">Next: review and sign the agreement</a></p>
-      <p class="muted">Rather talk first? No problem. I'll call or text you within one business day, and I can show you a free preview before you sign anything.
+      <p><a class="btn" id="to-agreement" href="terms.html">Next: review the service terms</a></p>
+      <p class="muted">Rather talk first? No problem. I'll call or text you within one business day, and I can show you a free preview before you commit to anything.
         Send your photos and logo any time by email or text.</p>
     </div>
   </div>
@@ -298,8 +298,8 @@
       _template: 'box',
       _captcha: 'false',
       _autoresponse: 'Thanks for choosing On The Map Sites! I got your information. ' +
-        'Next steps, whenever you are ready: 1) review and sign the agreement online at https://onthemapsites.github.io/agreement.html ' +
-        '2) pay the deposit (half the price) and I start building. Nothing is owed until you sign. ' +
+        'Next steps, whenever you are ready: 1) review and accept the service terms at https://onthemapsites.github.io/terms.html ' +
+        '2) pay the deposit (half the price) and I start building. Nothing is owed until you accept the terms and pay the deposit. ' +
         'Rather talk first? I will call or text you within one business day. ' +
         'Send your photos and logo any time by replying to this email or texting (502) 532-4061. - Joel Jefferson, On The Map Sites'
     }, a);
@@ -311,7 +311,7 @@
     }).then(function (r) { return r.json(); }).then(function (d) {
       if (String(d.success) !== 'true') throw new Error(d.message || 'not sent');
       try { localStorage.removeItem(KEY); } catch (e) {}
-      // Hand their details to the agreement page (stays in this browser tab only)
+      // Hand their details to the service terms page (stays in this browser tab only)
       var pk = (a['Package'] || '').split(' ')[0].toLowerCase();
       try {
         sessionStorage.setItem('otms-client', JSON.stringify({
@@ -319,7 +319,7 @@
           phone: a['Your phone'] || '', email: a['email'] || '', care: a['Care plan'] || ''
         }));
       } catch (e) {}
-      if (['starter', 'business', 'pro'].indexOf(pk) > -1) document.getElementById('to-agreement').href = 'agreement.html?package=' + pk;
+      if (['starter', 'business', 'pro'].indexOf(pk) > -1) document.getElementById('to-agreement').href = 'terms.html?package=' + pk;
       form.hidden = true;
       document.getElementById('thanks').hidden = false;
       window.scrollTo(0, 0);
