@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Let's Build Your Website | On The Map Sites</title>
-<meta name="description" content="New client? Tell me everything I need to build your website, all in one place.">
+<meta name="description" content="Get started with your new website: tell me about your business in about 10 minutes. Nothing to pay until we've agreed and signed.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#14213d">
 <link rel="stylesheet" href="style.css">
@@ -55,12 +55,13 @@
 <main id="main">
 <section>
   <div class="wrap intake">
-    <p class="eyebrow">New client</p>
+    <p class="eyebrow">Get started</p>
     <h1>Let's build your website</h1>
-    <p class="lead">Welcome aboard! Everything I need to build your site is on this one page. It takes about 10 minutes.
+    <p class="lead">Everything I need to build your site is on this one page. It takes about 10 minutes.
       Skip anything you're not sure about. We can sort it out together.</p>
     <ul class="ticks">
       <li>Your answers are saved on this device as you type, so you can come back and finish later</li>
+      <li>Nothing to pay today. Paying is the very last step, after you sign a short agreement</li>
       <li>Questions? Call or text <a href="tel:+15025324061">(502) 532-4061</a></li>
     </ul>
     <p class="warn-box" style="margin-top:18px"><strong>Never type a password here.</strong> If I need access to something
@@ -97,7 +98,7 @@
       <fieldset>
         <legend><span class="step">2</span>Your package</legend>
         <div>
-          <p class="q">Which package did we agree on?</p>
+          <p class="q">Which package would you like?</p>
           <div class="choices">
             <label><input type="radio" name="Package" value="Starter ($499)"> Starter: 1-page site ($499)</label>
             <label><input type="radio" name="Package" value="Business ($999)"> Business: up to 6 pages ($999)</label>
@@ -193,7 +194,18 @@
       </fieldset>
 
       <fieldset>
-        <legend><span class="step">7</span>Anything extra</legend>
+        <legend><span class="step">7</span>Extra requests <span class="opt">(optional)</span></legend>
+        <p class="hint" style="margin:0">Your wishes for the site. I'll fit in what your package covers, and if something
+          is beyond it, I'll tell you the price before doing anything.</p>
+        <label>Pages or sections you'd like <input name="Extra: pages or sections" placeholder="e.g. a gallery of past jobs, an FAQ, a coupons page"></label>
+        <label>Features you'd like <input name="Extra: features" placeholder="e.g. Spanish version, before/after photos, a 'Request a quote' button"></label>
+        <label>Look and feel <input name="Extra: look and feel" placeholder="e.g. clean and modern, warm and friendly, big photos, no stock photos"></label>
+        <label>Anything you don't want <input name="Extra: avoid" placeholder="e.g. no pop-ups, don't show prices"></label>
+        <label>Other requests <textarea name="Extra: other requests" style="min-height:80px"></textarea></label>
+      </fieldset>
+
+      <fieldset>
+        <legend><span class="step">8</span>Last bits</legend>
         <label>Online booking, ordering or payments? <span class="hint">Pro package. Tell me what you use now (Square, Calendly, phone only…).</span>
           <textarea name="Booking or ordering" style="min-height:80px"></textarea></label>
         <label>Anything else I should know? <textarea name="Anything else" style="min-height:90px"></textarea></label>
@@ -208,8 +220,14 @@
 
     <div id="thanks" class="card done" hidden>
       <h2>Thank you! 🎉</h2>
-      <p class="lead" style="margin:0 auto 12px">I've got everything. I'll be in touch within one business day with next steps.</p>
-      <p class="muted">Don't forget to email or text me your photos and logo if you haven't yet.</p>
+      <p class="lead" style="margin:0 auto 12px">I've got your information. Two steps left, whenever you're ready:</p>
+      <ol class="muted" style="text-align:left;max-width:30em;margin:14px auto">
+        <li><strong>Sign the agreement online</strong>: a short, plain-English page that spells out what you get</li>
+        <li><strong>Pay the deposit</strong> (half the price) and I start building</li>
+      </ol>
+      <p><a class="btn" id="to-agreement" href="agreement.html">Next: review and sign the agreement</a></p>
+      <p class="muted">Rather talk first? No problem. I'll call or text you within one business day, and I can show you a free preview before you sign anything.
+        Send your photos and logo any time by email or text.</p>
     </div>
   </div>
 </section>
@@ -227,6 +245,11 @@
 (function () {
   var form = document.getElementById('intake'), KEY = 'otms-intake';
   var status = document.getElementById('status'), btn = document.getElementById('send');
+
+  // "Get started" buttons on the Pricing page pass the plan, e.g. start.html?package=business
+  var q = new URLSearchParams(location.search);
+  var pick = {starter: 'Starter ($499)', business: 'Business ($999)', pro: 'Pro ($1,999+)'}[(q.get('package') || '').toLowerCase()];
+  var pickCare = {monthly: 'Monthly ($49/mo)', yearly: 'Yearly ($468/yr)'}[(q.get('care') || '').toLowerCase()];
 
   // Keep answers on this device while they type (so a long form is never lost).
   try {
@@ -247,6 +270,10 @@
     });
     return out;
   }
+  Array.prototype.forEach.call(form.elements, function (el) {
+    if (pick && el.name === 'Package') el.checked = el.value === pick;
+    if (pickCare && el.name === 'Care plan') el.checked = el.value === pickCare;
+  });
   form.addEventListener('input', function () { try { localStorage.setItem(KEY, JSON.stringify(answers())); } catch (e) {} });
 
   function asText(a) { return Object.keys(a).map(function (k) { return k + ': ' + a[k]; }).join('\n'); }
@@ -269,7 +296,12 @@
     var payload = Object.assign({
       _subject: 'New client info: ' + biz,
       _template: 'box',
-      _captcha: 'false'
+      _captcha: 'false',
+      _autoresponse: 'Thanks for choosing On The Map Sites! I got your information. ' +
+        'Next steps, whenever you are ready: 1) review and sign the agreement online at https://onthemapsites.github.io/agreement.html ' +
+        '2) pay the deposit (half the price) and I start building. Nothing is owed until you sign. ' +
+        'Rather talk first? I will call or text you within one business day. ' +
+        'Send your photos and logo any time by replying to this email or texting (502) 532-4061. - Joel Jefferson, On The Map Sites'
     }, a);
     btn.disabled = true; status.textContent = 'Sending…';
     fetch('https://formsubmit.co/ajax/onthemapsites@gmail.com', {
@@ -279,6 +311,15 @@
     }).then(function (r) { return r.json(); }).then(function (d) {
       if (String(d.success) !== 'true') throw new Error(d.message || 'not sent');
       try { localStorage.removeItem(KEY); } catch (e) {}
+      // Hand their details to the agreement page (stays in this browser tab only)
+      var pk = (a['Package'] || '').split(' ')[0].toLowerCase();
+      try {
+        sessionStorage.setItem('otms-client', JSON.stringify({
+          name: a['Owner name'] || '', business: a['Business legal name'] || '', address: a['Mailing address'] || '',
+          phone: a['Your phone'] || '', email: a['email'] || '', care: a['Care plan'] || ''
+        }));
+      } catch (e) {}
+      if (['starter', 'business', 'pro'].indexOf(pk) > -1) document.getElementById('to-agreement').href = 'agreement.html?package=' + pk;
       form.hidden = true;
       document.getElementById('thanks').hidden = false;
       window.scrollTo(0, 0);
