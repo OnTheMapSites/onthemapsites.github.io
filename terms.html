@@ -112,7 +112,7 @@
       <ul>
         <li><strong>Price:</strong> <span data-f="price"></span>, paid in full before I start building. I start once it's paid.</li>
         <li>You pay by card or bank transfer through a secure Stripe link or invoice.</li>
-        <li>Your payment is <strong>not refundable</strong> once I've started building your site.</li>
+        <li><strong>Refunds:</strong> if you cancel after I've started building but before your site goes live, you get <strong>half your payment back</strong> (<span data-f="half"></span>). Once your site is live, there's no refund.</li>
       </ul>
 
       <h3>3. Timing</h3>
@@ -167,8 +167,8 @@
       </ul>
 
       <h3>9. Stopping early</h3>
-      <p>Either of us can stop the project by email. If you stop after I've started building, I keep your payment and give you the work done so far.
-        If I stop before I've started, I refund your payment in full. If I stop after I've started, I refund the part of your payment I haven't
+      <p>Either of us can stop the project by email. If you stop before I've started building, I refund your payment in full. If you stop after I've started
+        but before launch, I refund half your payment and give you the work done so far. If I stop before I've started, I refund your payment in full. If I stop after I've started, I refund the part of your payment I haven't
         earned yet (at $50 an hour) and give you the work done so far.</p>
 
       <h3>10. The small print</h3>
@@ -257,7 +257,7 @@
       set(k, v || {name: '[your name]', business: '[Business legal name]', address: '[address]', phone: '[phone]', email: '[email]'}[k]);
     });
     set('date', today); set('pkg', p.name); set('desc', p.desc); set('price', usd(p.price));
-    set('deposit', usd(p.price)); set('timeline', p.timeline); set('rounds', p.rounds);
+    set('deposit', usd(p.price)); set('half', usd(p.price / 2)); set('timeline', p.timeline); set('rounds', p.rounds);
   }
   details.addEventListener('input', render); sel.addEventListener('change', render); render();
 
