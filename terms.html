@@ -71,11 +71,7 @@
     <form id="details" novalidate>
       <fieldset>
         <legend>Your details</legend>
-        <label>Package
-          <select name="package" id="package">
-            <option value="website">Website: up to 5 pages, $499</option>
-          </select>
-        </label>
+        <input type="hidden" name="package" id="package" value="website">
         <div class="two">
           <label>Your full name <input name="name" required autocomplete="name"></label>
           <label>Your title <span class="opt">(optional)</span> <input name="title" placeholder="Owner, manager…" autocomplete="organization-title"></label>
