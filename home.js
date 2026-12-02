@@ -5,23 +5,23 @@
 
   // Sample businesses (made up) used by the demos.
   var TRADES = {
-    plumbing: { name: 'Copper Creek Plumbing', cat: 'Plumber', town: 'Little Rock, AR', query: 'plumber in little rock',
+    plumbing: { name: 'Copper Creek Plumbing', cat: 'Plumber', town: 'Little Rock, AR', query: 'plumber in little rock', phone: '(501) 555-0177',
       tag: 'Fast, honest plumbing with upfront prices.', cta: 'Book a visit', t: '#c2561f', t2: '#0f2747',
       img: IMG('1749532125405-70950966b0e5'), type: 'Home services (plumbing, cleaning, lawn…)',
       svc: [['Leak repair', 'from $89'], ['Water heaters', 'from $149'], ['Drain cleaning', 'from $99']] },
-    lawn: { name: 'Green Ridge Lawn Care', cat: 'Lawn care service', town: 'Tulsa, OK', query: 'lawn care tulsa',
+    lawn: { name: 'Green Ridge Lawn Care', cat: 'Lawn care service', town: 'Tulsa, OK', query: 'lawn care tulsa', phone: '(918) 555-0142',
       tag: 'Weekly mowing, edging and seasonal cleanups.', cta: 'Free quote', t: '#2f8a4b', t2: '#163d2a',
       img: IMG('1773427663260-8418a314f0ee'), type: 'Home services (plumbing, cleaning, lawn…)',
       svc: [['Weekly mowing', 'from $45'], ['Leaf cleanup', 'from $120'], ['Mulch & beds', 'from $180']] },
-    bakery: { name: 'Bluebird Bakery & Café', cat: 'Bakery', town: 'Memphis, TN', query: 'bakery near me',
+    bakery: { name: 'Bluebird Bakery & Café', cat: 'Bakery', town: 'Memphis, TN', query: 'bakery near me', phone: '(901) 555-0199',
       tag: 'Bread and pastries, baked fresh every morning.', cta: 'Order ahead', t: '#2b6cb0', t2: '#2b1d14',
       img: IMG('1793133350525-4035aab0d3df'), type: 'Restaurant, café or food truck',
       svc: [['Butter croissant', '$3.75'], ['Country sourdough', '$8.00'], ['Custom cakes', 'from $45']] },
-    auto: { name: 'Riverside Auto Repair', cat: 'Auto repair shop', town: 'Dallas, TX', query: 'auto repair dallas',
+    auto: { name: 'Riverside Auto Repair', cat: 'Auto repair shop', town: 'Dallas, TX', query: 'auto repair dallas', phone: '(214) 555-0163',
       tag: 'Honest repairs. Most jobs done the same day.', cta: 'Book service', t: '#cf3a2c', t2: '#1b1f27',
       img: IMG('1767681092416-bccf9410bda4'), type: 'Auto',
       svc: [['Oil change', 'from $49'], ['Brake service', 'from $149'], ['Check engine light', '$89']] },
-    grooming: { name: 'Happy Tails Grooming', cat: 'Pet groomer', town: 'Conway, AR', query: 'dog groomer conway',
+    grooming: { name: 'Happy Tails Grooming', cat: 'Pet groomer', town: 'Conway, AR', query: 'dog groomer conway', phone: '(501) 555-0128',
       tag: 'Gentle grooming for dogs of every size.', cta: 'Book a groom', t: '#7c4fd0', t2: '#2a1a40',
       img: IMG('1772437883387-8076cf660c65'), type: 'Other',
       svc: [['Bath & brush', 'from $40'], ['Full groom', 'from $65'], ['Nail trim', '$15']] }
@@ -45,7 +45,7 @@
       '<div class="ms-btns"><span class="ms-btn">Call now</span><span class="ms-btn ghost">' + esc(d.cta) + '</span></div></div></div>' +
       '<div class="ms-trust"><b>★★★★★</b><span>Local &amp; family owned in <span data-f="town2">' + esc(town) + '</span></span></div>' +
       '<div class="ms-sec">Popular services</div><div class="ms-services">' + svc + '</div>' +
-      '<div class="ms-callbar">✆ Tap to call</div>';
+      '<div class="ms-callbar">✆ Call ' + esc(d.phone) + '</div>';
   }
 
   function render(container, d, name, town, animate) {

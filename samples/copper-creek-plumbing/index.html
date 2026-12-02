@@ -156,11 +156,101 @@
     .card { padding:22px; }
   }
   @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } .dot { animation:none; } .svc a { transition:none; } }
+
+  /* ===== showpiece layer ===== */
+  .hero h1, .hero .lead, .hero .btns, .hero .mini, .hero .tag { animation:up .9s cubic-bezier(.2,.7,.2,1) both; }
+  .hero .lead { animation-delay:.12s; } .hero .btns { animation-delay:.22s; } .hero .mini { animation-delay:.32s; }
+  @keyframes up { from { opacity:0; transform:translateY(22px); } }
+  .photo img { transform:translateY(var(--py, 0px)) scale(1.04); transition:transform .1s linear; }
+  .photo { border-radius:24px; }
+  .photo .float { animation:pop .8s cubic-bezier(.3,1.4,.5,1) both; }
+  .photo .float.b { animation-delay:.5s; } .photo .float.a { animation-delay:.7s; }
+  @keyframes pop { from { opacity:0; transform:scale(.8) translateY(14px); } }
+  .live { display:inline-flex; align-items:center; gap:8px; }
+  /* troubleshooter */
+  .fix { background:linear-gradient(180deg, #fff, var(--sky)); }
+  .fix-grid { display:grid; grid-template-columns:1fr 1.15fr; gap:34px; align-items:start; }
+  .syms { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .syms button { font:inherit; text-align:left; display:flex; align-items:center; gap:12px; background:#fff; border:2px solid var(--line); border-radius:16px; padding:16px; font-weight:800; color:var(--navy); cursor:pointer; transition:border-color .2s, transform .2s, box-shadow .2s; }
+  .syms button:hover { border-color:#b8c8d9; transform:translateY(-2px); }
+  .syms button[aria-pressed="true"] { border-color:var(--cu); box-shadow:0 14px 30px -18px rgba(217,99,43,.7); }
+  .syms .e { font-size:1.5rem; width:44px; height:44px; flex:none; border-radius:12px; background:var(--sky); display:grid; place-items:center; }
+  .diag { background:var(--navy); color:#fff; border-radius:24px; padding:30px; position:relative; overflow:hidden; min-height:100%; }
+  .diag::before { content:""; position:absolute; inset:0; background:radial-gradient(600px 260px at 100% 0, rgba(217,99,43,.25), transparent 60%); pointer-events:none; }
+  .diag > * { position:relative; }
+  .gauge-row { display:flex; gap:22px; align-items:center; }
+  .gauge { width:170px; flex:none; }
+  .gauge .needle { transform-origin:100px 100px; transform:rotate(var(--a, -90deg)); transition:transform 1s cubic-bezier(.3,1.5,.5,1); }
+  .lvl { font-size:.8rem; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:var(--lc, #9fb3c8); }
+  .diag h3 { margin:4px 0 6px; font-size:1.6rem; line-height:1.15; }
+  .diag .sub { color:#b9c8d8; margin:0; }
+  .todo { list-style:none; counter-reset:t; margin:22px 0; padding:0; display:grid; gap:10px; }
+  .todo li { display:flex; gap:12px; background:rgba(255,255,255,.06); border-radius:12px; padding:12px 14px; animation:slide .45s both; }
+  .todo li:nth-child(2) { animation-delay:.08s; } .todo li:nth-child(3) { animation-delay:.16s; }
+  .todo li::before { counter-increment:t; content:counter(t); flex:none; width:26px; height:26px; border-radius:50%; background:rgba(255,255,255,.14); display:grid; place-items:center; font-weight:900; font-size:.85rem; }
+  @keyframes slide { from { opacity:0; transform:translateX(-12px); } }
+  .diag .cost { display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; align-items:center; border-top:1px solid rgba(255,255,255,.14); padding-top:18px; }
+  .diag .cost b { color:#ffb48a; }
+  .diag .btn.ghost { background:transparent; color:#fff; border-color:rgba(255,255,255,.35); }
+  .diag-empty { text-align:center; padding:40px 10px; color:#b9c8d8; }
+  .diag-empty b { display:block; color:#fff; font-size:1.3rem; margin-bottom:6px; }
+  /* water pipe in "how it works" */
+  .steps { position:relative; }
+  .pipe { position:absolute; left:16px; top:19px; bottom:19px; width:6px; border-radius:3px; background:rgba(255,255,255,.14); overflow:hidden; }
+  .pipe i { position:absolute; left:0; right:0; top:0; height:var(--fill, 0%); background:linear-gradient(180deg, #5cc8ff, #2b8de0); box-shadow:0 0 12px #5cc8ff; }
+  .pipe i::after { content:""; position:absolute; left:0; right:0; bottom:0; height:30px; background:repeating-linear-gradient(180deg, rgba(255,255,255,.55) 0 3px, transparent 3px 9px); animation:flow .6s linear infinite; }
+  @keyframes flow { to { background-position:0 9px; } }
+  .steps div { position:relative; z-index:1; }
+  .steps div::before { background:var(--navy2); border:2px solid rgba(255,255,255,.25); transition:background .4s, border-color .4s, box-shadow .4s; }
+  .steps div.lit::before { background:var(--cu); border-color:var(--cu); box-shadow:0 0 0 6px rgba(217,99,43,.25); }
+  /* service area map + checker */
+  .areamap { position:relative; aspect-ratio:1; border-radius:24px; background:#dbe8f3; box-shadow:inset 0 0 0 1px var(--line); overflow:hidden; }
+  .areamap svg { width:100%; height:100%; display:block; }
+  .areamap .road { stroke:#fff; stroke-width:5; fill:none; stroke-linecap:round; }
+  .areamap .route { stroke:var(--cu); stroke-width:5; fill:none; stroke-linecap:round; stroke-dasharray:6 9; opacity:0; transition:opacity .3s; }
+  .areamap .route.on { opacity:1; animation:dash 1s linear infinite; }
+  @keyframes dash { to { stroke-dashoffset:-15; } }
+  .areamap .town circle { fill:#fff; stroke:var(--navy2); stroke-width:3; transition:fill .3s, r .3s; }
+  .areamap .town.on circle { fill:var(--cu); stroke:var(--cu); }
+  .areamap .town text { font:800 13px Archivo, sans-serif; fill:var(--navy); paint-order:stroke; stroke:#dbe8f3; stroke-width:4px; }
+  .areamap .hq circle.r { fill:none; stroke:var(--cu); stroke-width:2; transform-box:fill-box; transform-origin:center; animation:ring 2.4s ease-out infinite; }
+  .areamap .hq circle.r:nth-of-type(2) { animation-delay:1.2s; }
+  @keyframes ring { from { transform:scale(.3); opacity:1; } to { transform:scale(3.4); opacity:0; } }
+  .check { display:flex; gap:8px; margin-top:24px; }
+  .check input { flex:1; }
+  .check .btn { padding:13px 20px; }
+  .verdict { margin-top:14px; border-radius:14px; padding:14px 16px; font-weight:700; display:none; gap:12px; align-items:center; animation:slide .4s both; }
+  .verdict.yes { display:flex; background:#e7f6ec; color:#1a6b3c; }
+  .verdict.no { display:flex; background:#fff4e5; color:#8a4b00; }
+  .verdict .eta { margin-left:auto; text-align:right; white-space:nowrap; }
+  .verdict .eta b { display:block; font-size:1.5rem; line-height:1; }
+  .towns button { font:inherit; background:#fff; border:0; border-radius:10px; padding:11px 14px; font-weight:700; display:flex; gap:10px; align-items:center; cursor:pointer; color:var(--ink); text-align:left; transition:background .2s, color .2s; }
+  .towns button::before { content:""; width:8px; height:8px; border-radius:50%; background:var(--cu); flex:none; }
+  .towns button:hover, .towns button.on { background:var(--navy); color:#fff; }
+  .office { display:inline-flex; align-items:center; gap:8px; font-weight:700; padding:6px 12px; border-radius:999px; background:#e7f6ec; color:#1a6b3c; font-size:.9rem; margin-top:6px; }
+  .office.closed { background:#fff4e5; color:#8a4b00; }
+  .office i { width:8px; height:8px; border-radius:50%; background:currentColor; }
+  @media (max-width:940px) {
+    .fix-grid { grid-template-columns:1fr; }
+    .areamap { max-width:460px; width:100%; }
+  }
+  @media (max-width:560px) {
+    .syms { grid-template-columns:1fr; }
+    .gauge-row { flex-direction:column; align-items:flex-start; gap:6px; }
+    .gauge { width:150px; }
+    .diag { padding:24px 20px; }
+  }
+  @media (prefers-reduced-motion:reduce) {
+    .hero h1, .hero .lead, .hero .btns, .hero .mini, .hero .tag, .photo .float, .todo li, .verdict { animation:none; }
+    .photo img { transform:none; }
+    .gauge .needle, .steps div::before { transition:none; }
+    .pipe i::after, .areamap .route.on, .areamap .hq circle.r { animation:none; }
+  }
 </style>
 </head>
 <body>
 <div class="sample-bar">ⓘ <strong>Sample design</strong> for a made-up business. Copper Creek Plumbing is not a real company. Built by <a href="../../index.html">On The Map Sites</a>.</div>
-<div class="emerg"><div class="wrap"><span class="dot" aria-hidden="true"></span>24/7 emergency plumbing<span class="long">. Burst pipe or no hot water?</span> <a href="tel:+15015550177">Call now</a></div></div>
+<div class="emerg"><div class="wrap"><span class="dot" aria-hidden="true"></span>24/7 emergency plumbing<span class="long"> · <span id="oncall">3</span> plumbers on call right now</span> <a href="tel:+15015550177">Call now</a></div></div>
 
 <header>
   <div class="wrap">
@@ -177,7 +267,7 @@
 <section class="hero">
   <div class="wrap">
     <div>
-      <span class="tag"><i>★★★★★</i> 4.8 · 212 Google reviews</span>
+      <span class="tag"><i>★★★★★</i> <span data-count="4.8">4.8</span> · <span data-count="212">212</span> Google reviews</span>
       <h1>Fast, honest plumbing. <em>Done right</em> the first time.</h1>
       <p class="lead">Upfront prices before we start. Clean, on-time plumbers. Same-day service for most calls in Little Rock, North Little Rock and Saline County.</p>
       <div class="btns">
@@ -192,7 +282,7 @@
     </div>
     <div class="photo">
       <img src="https://images.unsplash.com/photo-1749532125405-70950966b0e5?w=1100&q=70&auto=format&fit=crop" alt="Plumber repairing a bathroom sink" width="1100" height="1320">
-      <div class="float b"><span class="n">60</span><div>minutes<small>Average arrival time</small></div></div>
+      <div class="float b"><span class="n" data-count="60">60</span><div>minutes<small>Average arrival time</small></div></div>
       <div class="float a"><span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg></span><div>Licensed &amp; insured<small>Background-checked plumbers</small></div></div>
     </div>
   </div>
@@ -204,13 +294,45 @@
       <div><p class="eyebrow">Services</p><h2>What can we fix today?</h2></div>
       <p>Every job starts with a written, flat-rate price. You approve it before we touch a thing.</p>
     </div>
-    <div class="svc">
+    <div class="svc" data-rv>
       <a href="#book"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16v5H4zM8 9v4a4 4 0 0 0 8 0V9M12 17v4"/></svg></div><h3>Drain cleaning</h3><p>Slow or clogged sinks, tubs and main lines cleared fast.</p><div class="pr"><span>From $129</span><span aria-hidden="true">→</span></div></a>
       <a href="#book"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 9c-1.5 2-2.5 3-2.5 4.5a2.5 2.5 0 0 0 5 0C14.5 12 13.5 11 12 9z"/></svg></div><h3>Water heaters</h3><p>Repair or same-day replacement, tank or tankless.</p><div class="pr"><span>Free estimate</span><span aria-hidden="true">→</span></div></a>
       <a href="#book"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3c-4 5-6 8-6 11a6 6 0 0 0 12 0c0-3-2-6-6-11z"/></svg></div><h3>Leak detection</h3><p>Hidden leaks found and fixed before they cause damage.</p><div class="pr"><span>From $99</span><span aria-hidden="true">→</span></div></a>
       <a href="#book"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 10h14v3a7 7 0 0 1-14 0zM9 10V4h6v6M10 20h4"/></svg></div><h3>Toilets &amp; faucets</h3><p>Running toilets, dripping taps and new fixture installs.</p><div class="pr"><span>From $89</span><span aria-hidden="true">→</span></div></a>
       <a href="#book"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3"/></svg></div><h3>Sewer camera</h3><p>See exactly what's wrong in your line before you pay to fix it.</p><div class="pr"><span>From $149</span><span aria-hidden="true">→</span></div></a>
       <a href="#book"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 21h18M5 21V10l7-6 7 6v11M10 21v-6h4v6"/></svg></div><h3>Remodels &amp; repipes</h3><p>Kitchen and bathroom plumbing for your renovation.</p><div class="pr"><span>Free estimate</span><span aria-hidden="true">→</span></div></a>
+    </div>
+  </div>
+</section>
+
+<section class="fix" id="help">
+  <div class="wrap">
+    <div class="head" data-rv>
+      <div><p class="eyebrow">Not sure how bad it is?</p><h2>Tap what's happening. We'll tell you what to do right now.</h2></div>
+      <p>Straight answers from a licensed plumber, before you even pick up the phone.</p>
+    </div>
+    <div class="fix-grid">
+      <div class="syms" id="syms" role="group" aria-label="Pick your problem" data-rv="left">
+        <button type="button" data-k="burst" aria-pressed="false"><span class="e" aria-hidden="true">💦</span>Water spraying or a burst pipe</button>
+        <button type="button" data-k="sewer" aria-pressed="false"><span class="e" aria-hidden="true">🚽</span>Sewage backing up</button>
+        <button type="button" data-k="heat" aria-pressed="false"><span class="e" aria-hidden="true">🥶</span>No hot water</button>
+        <button type="button" data-k="clog" aria-pressed="false"><span class="e" aria-hidden="true">🌀</span>Clogged or slow drain</button>
+        <button type="button" data-k="toilet" aria-pressed="false"><span class="e" aria-hidden="true">🔁</span>Toilet keeps running</button>
+        <button type="button" data-k="drip" aria-pressed="false"><span class="e" aria-hidden="true">💧</span>Dripping faucet or low pressure</button>
+      </div>
+      <div class="diag" id="diag" aria-live="polite" data-rv="right">
+        <div class="gauge-row">
+          <svg class="gauge" viewBox="0 0 200 118" aria-hidden="true">
+            <path d="M20 100a80 80 0 0 1 47-73" stroke="#3fbf7f" stroke-width="16" fill="none"/>
+            <path d="M74 24a80 80 0 0 1 52 0" stroke="#f5b62e" stroke-width="16" fill="none"/>
+            <path d="M133 27a80 80 0 0 1 47 73" stroke="#e5484d" stroke-width="16" fill="none"/>
+            <g class="needle" id="needle"><path d="M100 100L96 40h8z" fill="#fff"/></g>
+            <circle cx="100" cy="100" r="10" fill="#fff"/><circle cx="100" cy="100" r="4" fill="#0f2238"/>
+          </svg>
+          <div><div class="lvl" id="d-lvl">Pick a problem</div><h3 id="d-title">How urgent is it?</h3><p class="sub" id="d-sub">Choose what's going on and we'll walk you through it.</p></div>
+        </div>
+        <div id="d-body"><div class="diag-empty"><b>👈 Start by tapping a problem</b>You'll get the first steps to take and a typical price.</div></div>
+      </div>
     </div>
   </div>
 </section>
@@ -222,7 +344,7 @@
       <p class="eyebrow">How it works</p>
       <h2>No surprises. No mess. No runaround.</h2>
       <p>Most plumbing headaches come from not knowing what it'll cost. We fix that first.</p>
-      <div class="steps">
+      <div class="steps" id="steps"><span class="pipe" aria-hidden="true"><i id="water"></i></span>
         <div><p style="margin:0"><b>Call, text or book online</b><span>Pick a time that works. We text you when we're on the way.</span></p></div>
         <div><p style="margin:0"><b>Get a flat-rate price</b><span>We find the problem and give you the price in writing before work starts.</span></p></div>
         <div><p style="margin:0"><b>Fixed, cleaned up, guaranteed</b><span>Shoe covers on, mess gone, and a 1-year warranty on the work.</span></p></div>
@@ -237,7 +359,7 @@
       <div><p class="eyebrow">Reviews</p><h2>Neighbors trust Copper Creek</h2></div>
       <div class="gbox"><strong>4.8</strong><div><span style="color:#f5a300;letter-spacing:2px">★★★★★</span><br><small style="color:var(--soft)">212 Google reviews (sample)</small></div></div>
     </div>
-    <div class="revs">
+    <div class="revs" data-rv>
       <div class="rev"><span class="st">★★★★★</span><p>"Burst pipe at 11pm and they were here in under an hour. Explained everything, and the price was exactly what they quoted."</p><b>Sample review</b><small>The Heights, Little Rock</small></div>
       <div class="rev"><span class="st">★★★★★</span><p>"New water heater installed the same day I called. Clean, polite, and they hauled the old one away."</p><b>Sample review</b><small>Bryant</small></div>
       <div class="rev"><span class="st">★★★★★</span><p>"Finally a plumber who shows up when they say they will. The camera inspection saved us from a much bigger repair."</p><b>Sample review</b><small>Park Hill, North Little Rock</small></div>
@@ -251,9 +373,19 @@
       <p class="eyebrow">Service area</p>
       <h2>Plumbers based right here in Central Arkansas</h2>
       <p style="color:var(--soft);margin:0">Same-day service across Pulaski and Saline County. Outside the list? Call anyway.</p>
-      <div class="towns"><span>Little Rock</span><span>North Little Rock</span><span>Sherwood</span><span>Jacksonville</span><span>Maumelle</span><span>Bryant</span><span>Benton</span><span>Cabot</span></div>
+      <form class="check" id="check" role="search" aria-label="Check your town or ZIP">
+        <input id="zip" placeholder="Your town or ZIP code" autocomplete="postal-code" aria-label="Your town or ZIP code">
+        <button class="btn cu" type="submit">Check</button>
+      </form>
+      <div class="verdict" id="verdict" role="status"></div>
+      <div class="towns" id="towns"></div>
     </div>
-    <div class="map" role="img" aria-label="Illustrated map of the service area around Little Rock"><b>Copper Creek service area</b></div>
+    <div class="areamap" data-rv="zoom"><svg id="amap" viewBox="0 0 400 400" role="img" aria-label="Map of the Copper Creek service area around Little Rock">
+      <path d="M-10 120C60 140 110 120 160 170s90 40 140 60 80 20 120 10" stroke="#a9cbe8" stroke-width="16" fill="none"/>
+      <g id="roads"></g><g id="routes"></g><g id="tw"></g>
+      <g class="hq" transform="translate(200 215)"><circle class="r" r="10"/><circle class="r" r="10"/><circle r="12" fill="#0f2238"/><path d="M0 -6c-3 4-4.5 6-4.5 8a4.5 4.5 0 0 0 9 0c0-2-1.5-4-4.5-8z" fill="#d9632b"/></g>
+      <g id="truck" opacity="0"><rect x="-13" y="-8" width="26" height="16" rx="4" fill="#d9632b"/><rect x="4" y="-5" width="7" height="6" rx="1.5" fill="#fff"/><circle cx="-7" cy="9" r="3.5" fill="#0f2238"/><circle cx="7" cy="9" r="3.5" fill="#0f2238"/></g>
+    </svg></div>
   </div>
 </section>
 
@@ -265,9 +397,10 @@
       <p style="color:var(--soft)">Choose a window and we'll text to confirm within 15 minutes during business hours.</p>
       <p style="margin-top:26px;font-weight:700">Emergency right now?</p>
       <a class="btn cu" href="tel:+15015550177">Call (501) 555-0177</a>
-      <p style="color:var(--soft);margin-top:22px;font-size:.95rem">Office hours: Mon–Fri 7am–7pm, Sat 8am–4pm<br>Emergencies: 24/7, every day of the year</p>
+      <span class="office" id="office"><i aria-hidden="true"></i><span>Office open</span></span>
+      <p style="color:var(--soft);margin-top:14px;font-size:.95rem">Office hours: Mon–Fri 7am–7pm, Sat 8am–4pm<br>Emergencies: 24/7, every day of the year</p>
     </div>
-    <div class="card">
+    <div class="card" data-rv="right">
       <form>
         <label>Name<input required autocomplete="name"></label>
         <label>Phone<input type="tel" required autocomplete="tel"></label>
@@ -302,5 +435,125 @@
   <a class="btn ghost" href="#book">Book online</a>
 </div>
 <script src="../sample.js"></script>
+<script>
+(function () {
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $ = function (id) { return document.getElementById(id); };
+  var now = new Date(), day = now.getDay(), mins = now.getHours() * 60 + now.getMinutes();
+
+  /* Emergency bar: on-call count changes through the day; office open/closed from real hours */
+  $('oncall').textContent = mins >= 420 && mins < 1140 ? 6 : 3;
+  var OFFICE = { 0: null, 1: [420, 1140], 2: [420, 1140], 3: [420, 1140], 4: [420, 1140], 5: [420, 1140], 6: [480, 960] };
+  var oh = OFFICE[day], open = oh && mins >= oh[0] && mins < oh[1], off = $('office');
+  var clock = function (m) { var h = Math.floor(m / 60); return (h % 12 || 12) + (h < 12 ? 'am' : 'pm'); };
+  off.querySelector('span').textContent = open ? 'Office open now until ' + clock(oh[1]) : 'Office closed now · emergency line is open';
+  if (!open) off.classList.add('closed');
+
+  /* Troubleshooter */
+  var CASES = {
+    burst: { lvl: 3, title: 'Emergency. Act now.', sub: 'Every minute of running water adds to the damage.', steps: ['Shut off your main water valve. It\'s usually where the line enters the house, or at the meter by the street.', 'Turn off the water heater (gas to "pilot", or flip the breaker).', 'Move valuables out of the way and take photos for insurance.'], cost: 'Most burst-pipe repairs: <b>$250–$600</b>', svc: 'Leak' },
+    sewer: { lvl: 3, title: 'Emergency. Stop using water.', sub: 'A backup can spread quickly and isn\'t safe to touch.', steps: ['Stop running water anywhere in the house: no flushing, laundry or dishwasher.', 'Keep kids and pets away from the wastewater.', 'Don\'t pour chemical cleaners down the drain. They make the repair harder and dangerous.'], cost: 'Camera inspection: <b>from $149</b>', svc: 'Clogged drain' },
+    heat: { lvl: 2, title: 'Same-day fix.', sub: 'Annoying, but usually not an emergency.', steps: ['Check the breaker (electric) or the pilot light (gas).', 'Look for water pooling around the base of the tank.', 'If the tank is leaking, turn off its cold water supply valve on top.'], cost: 'Repairs <b>from $149</b> · replacement estimate free', svc: 'Water heater' },
+    clog: { lvl: 2, title: 'Today or tomorrow.', sub: 'Fine to wait a few hours if it\'s just one drain.', steps: ['Stop running water into that drain so it doesn\'t overflow.', 'Try a plunger. Skip the chemical drain cleaners.', 'If more than one drain is slow, it may be your main line. Call us.'], cost: 'Drain cleaning <b>from $129</b>', svc: 'Clogged drain' },
+    toilet: { lvl: 1, title: 'Can wait for a booking.', sub: 'It\'s wasting water, but it isn\'t urgent.', steps: ['Turn off the small valve behind the toilet if it won\'t stop.', 'Lift the tank lid and check if the flapper is stuck open.', 'Book a time that suits you. Most fixes take under an hour.'], cost: 'Toilet repairs <b>from $89</b>', svc: 'Toilet or faucet' },
+    drip: { lvl: 1, title: 'Can wait for a booking.', sub: 'Worth fixing soon: a drip can waste 3,000 gallons a year.', steps: ['Ask a neighbor if their pressure is low too. That points to the city line.', 'Unscrew and rinse the faucet aerator (the tip of the spout).', 'Make sure your main valve is fully open.'], cost: 'Faucet repairs <b>from $89</b>', svc: 'Toilet or faucet' }
+  };
+  var LV = { 1: ['Low urgency', '#3fbf7f', '-58deg'], 2: ['Medium urgency', '#f5b62e', '0deg'], 3: ['High urgency', '#ff6b6f', '60deg'] };
+  var btns = document.querySelectorAll('#syms button');
+  btns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      btns.forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+      var c = CASES[b.getAttribute('data-k')], lv = LV[c.lvl], diag = $('diag');
+      $('needle').style.setProperty('--a', lv[2]);
+      diag.style.setProperty('--lc', lv[1]);
+      $('d-lvl').textContent = lv[0];
+      $('d-title').textContent = c.title;
+      $('d-sub').textContent = c.sub;
+      var cta = c.lvl === 3
+        ? '<a class="btn cu" href="tel:+15015550177">Call now: (501) 555-0177</a>'
+        : '<a class="btn cu" href="#book" data-book="' + c.svc + '">Book a visit</a>';
+      $('d-body').innerHTML = '<ol class="todo">' + c.steps.map(function (s) { return '<li>' + s + '</li>'; }).join('') + '</ol>' +
+        '<div class="cost"><span>' + c.cost + '</span>' + cta + '</div>';
+      if (innerWidth < 940) diag.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'nearest' });
+    });
+  });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('[data-book]'); if (!a) return;
+    var sel = document.querySelector('#book select');
+    [].forEach.call(sel.options, function (o) { if (o.text === a.getAttribute('data-book')) o.selected = true; });
+  });
+
+  /* Water fills the pipe as you scroll through "How it works" */
+  var steps = $('steps'), water = $('water'), items = [].slice.call(steps.querySelectorAll(':scope > div'));
+  function pipe() {
+    var r = steps.getBoundingClientRect(), p = reduce ? 1 : Math.min(1, Math.max(0, (innerHeight * .7 - r.top) / r.height));
+    water.style.setProperty('--fill', (p * 100).toFixed(1) + '%');
+    items.forEach(function (it) { it.classList.toggle('lit', (it.offsetTop + 19) / steps.offsetHeight <= p + .02); });
+  }
+  /* Hero photo drifts slightly slower than the page */
+  var photo = document.querySelector('.photo img');
+  var ticking = false;
+  function onScroll() { ticking = false; pipe(); if (!reduce && scrollY < 900) photo.style.setProperty('--py', (scrollY * .08).toFixed(1) + 'px'); }
+  addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  onScroll();
+
+  /* Service area map + town / ZIP checker */
+  var HQ = [200, 215];
+  var TOWNS = [
+    ['Little Rock', 168, 248, ['722']], ['North Little Rock', 236, 178, ['72114', '72116', '72117', '72118', '72119']],
+    ['Sherwood', 268, 142, ['72120', '72124']], ['Jacksonville', 300, 96, ['72076', '72078']],
+    ['Maumelle', 120, 150, ['72113']], ['Cabot', 332, 46, ['72023']],
+    ['Bryant', 128, 300, ['72022', '72089']], ['Benton', 88, 342, ['72015', '72018', '72019']]
+  ];
+  var NS = 'http://www.w3.org/2000/svg', mk = function (t, a) { var e = document.createElementNS(NS, t); for (var k in a) e.setAttribute(k, a[k]); return e; };
+  TOWNS.forEach(function (t, i) {
+    var mx = (HQ[0] + t[1]) / 2 + (i % 2 ? 14 : -14), my = (HQ[1] + t[2]) / 2;
+    var d = 'M' + HQ[0] + ' ' + HQ[1] + 'Q' + mx + ' ' + my + ' ' + t[1] + ' ' + t[2];
+    $('roads').appendChild(mk('path', { d: d, class: 'road' }));
+    t.route = mk('path', { d: d, class: 'route' }); $('routes').appendChild(t.route);
+    var g = mk('g', { class: 'town', transform: 'translate(' + t[1] + ' ' + t[2] + ')' });
+    g.appendChild(mk('circle', { r: 7 }));
+    var tx = mk('text', { x: t[1] > 300 ? -12 : 12, y: 5, 'text-anchor': t[1] > 300 ? 'end' : 'start' }); tx.textContent = t[0];
+    g.appendChild(tx); $('tw').appendChild(g); t.g = g;
+    var b = document.createElement('button'); b.type = 'button'; b.textContent = t[0]; t.b = b;
+    b.addEventListener('click', function () { $('zip').value = t[0]; pick(t); });
+    $('towns').appendChild(b);
+  });
+  var truckAnim = 0;
+  function pick(t) {
+    var v = $('verdict');
+    TOWNS.forEach(function (x) { var on = x === t; x.route.classList.toggle('on', on); x.g.classList.toggle('on', on); x.b.classList.toggle('on', on); });
+    if (!t) {
+      v.className = 'verdict no';
+      v.innerHTML = '<span>Not on our list yet, but call anyway. If we\'re nearby, we\'ll make it work.</span>';
+      $('truck').setAttribute('opacity', 0);
+      return;
+    }
+    var dist = Math.hypot(t[1] - HQ[0], t[2] - HQ[1]), eta = Math.round((12 + dist * .25) / 5) * 5;
+    v.className = 'verdict yes';
+    v.innerHTML = '<span>✓ Yes! We serve ' + t[0] + ' every day.</span><span class="eta"><b>~' + eta + ' min</b>typical arrival</span>';
+    var path = t.route, len = path.getTotalLength(), truck = $('truck'), id = ++truckAnim, t0 = null;
+    truck.setAttribute('opacity', 1);
+    if (reduce) { var e = path.getPointAtLength(len); truck.setAttribute('transform', 'translate(' + e.x + ' ' + (e.y - 14) + ')'); return; }
+    (function step(ts) {
+      if (id !== truckAnim) return;
+      if (!t0) t0 = ts;
+      var p = Math.min(1, (ts - t0) / 1600), q = p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2, pt = path.getPointAtLength(len * q);
+      truck.setAttribute('transform', 'translate(' + pt.x.toFixed(1) + ' ' + (pt.y - 14).toFixed(1) + ')');
+      if (p < 1) requestAnimationFrame(step);
+    })(performance.now());
+  }
+  $('check').addEventListener('submit', function (e) {
+    e.preventDefault(); e.stopPropagation();
+    var q = $('zip').value.trim().toLowerCase(), hit = null;
+    if (!q) return $('zip').focus();
+    TOWNS.forEach(function (t) {
+      if (t[0].toLowerCase() === q || (q.length > 3 && t[0].toLowerCase().indexOf(q) === 0)) hit = hit || t;
+      t[3].forEach(function (z) { if (/^\d{5}$/.test(q) && q.indexOf(z) === 0) hit = hit || t; });
+    });
+    pick(hit);
+  });
+})();
+</script>
 </body>
 </html>

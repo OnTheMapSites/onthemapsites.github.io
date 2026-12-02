@@ -136,6 +136,117 @@
     .brand { font-size:1.08rem; }
   }
   @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } .svc article { transition:none; } }
+
+  /* ===== showpiece layer ===== */
+  .hero { overflow:hidden; background:#173d2c; }
+  .hero-bg { position:absolute; inset:-2%; background:url("https://images.unsplash.com/photo-1773427663260-8418a314f0ee?w=1600&q=70&auto=format&fit=crop") center/cover; animation:kb 22s ease-in-out infinite alternate; }
+  @keyframes kb { to { transform:scale(1.08) translate(-1%, -1%); } }
+  .hero::before { z-index:1; }
+  .hero .wrap { z-index:2; }
+  .hero h1 .w { display:inline-block; opacity:0; transform:translateY(.5em); animation:wup .8s cubic-bezier(.2,.7,.2,1) forwards; animation-delay:calc(var(--i) * 90ms + 150ms); }
+  @keyframes wup { to { opacity:1; transform:none; } }
+  .slot { position:absolute; right:22px; bottom:80px; background:rgba(255,255,255,.96); color:var(--ink); border-radius:18px; padding:18px 22px; width:250px; box-shadow:0 30px 60px -30px rgba(0,0,0,.6); animation:wup .8s .9s cubic-bezier(.2,.7,.2,1) both; }
+  .slot small { display:block; color:var(--soft); font-weight:600; font-size:.82rem; text-transform:uppercase; letter-spacing:.08em; }
+  .slot strong { display:block; font-size:1.55rem; line-height:1.15; margin:2px 0 8px; color:var(--deep); }
+  .slot span { display:flex; align-items:center; gap:8px; font-weight:600; font-size:.92rem; color:var(--g); }
+  .slot span i { width:9px; height:9px; border-radius:50%; background:#2fb36b; box-shadow:0 0 0 0 rgba(47,179,107,.6); animation:ping 1.8s infinite; }
+  @keyframes ping { 70% { box-shadow:0 0 0 9px rgba(47,179,107,0); } 100% { box-shadow:0 0 0 0 rgba(47,179,107,0); } }
+  .grass { position:absolute; left:0; right:0; bottom:-2px; height:46px; z-index:2; pointer-events:none; }
+  .grass path { transform-origin:bottom; transform-box:fill-box; animation:sway 3.6s ease-in-out infinite alternate; }
+  .grass path:nth-child(2n) { animation-duration:4.4s; animation-delay:-1s; }
+  .grass path:nth-child(3n) { animation-duration:3.1s; animation-delay:-2s; }
+  @keyframes sway { from { transform:skewX(-6deg); } to { transform:skewX(7deg); } }
+  /* estimator */
+  .est { background:radial-gradient(1200px 500px at 85% -10%, #24563f, transparent 60%), var(--deep); color:#fff; }
+  .est .head p { color:#cfe5d7; }
+  .est-grid { display:grid; grid-template-columns:1fr 1.08fr; gap:34px; align-items:stretch; }
+  .est-ctrl, .est-out { background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.12); border-radius:24px; padding:30px; }
+  .fld + .fld { margin-top:28px; }
+  .fld > b, .fl b { display:block; font-size:1.05rem; margin-bottom:12px; }
+  .fl { display:flex; justify-content:space-between; gap:12px; align-items:baseline; flex-wrap:wrap; }
+  .fl output { color:var(--sun); font-weight:700; font-size:.95rem; }
+  .est input[type=range] { -webkit-appearance:none; appearance:none; width:100%; height:10px; border-radius:99px; background:linear-gradient(90deg, var(--sun) var(--fill,25%), rgba(255,255,255,.18) var(--fill,25%)); outline:none; padding:0; }
+  .est input[type=range]::-webkit-slider-thumb { -webkit-appearance:none; width:28px; height:28px; border-radius:50%; background:#fff; border:5px solid var(--sun); cursor:grab; box-shadow:0 6px 16px rgba(0,0,0,.35); }
+  .est input[type=range]::-moz-range-thumb { width:20px; height:20px; border-radius:50%; background:#fff; border:5px solid var(--sun); cursor:grab; }
+  .est input[type=range]:focus-visible { outline:3px solid #fff; outline-offset:6px; }
+  .ticks { display:flex; justify-content:space-between; color:#9fc3ad; font-size:.85rem; margin-top:8px; font-weight:600; }
+  .seg { display:grid; grid-template-columns:repeat(3,1fr); background:rgba(0,0,0,.22); border-radius:14px; padding:5px; gap:4px; }
+  .seg label, .adds label { display:block; color:inherit; font-size:inherit; }
+  .seg input, .adds input { position:absolute; opacity:0; width:1px; height:1px; }
+  .seg span { display:block; text-align:center; padding:11px 6px; border-radius:10px; font-weight:700; cursor:pointer; transition:background .2s, color .2s; font-size:.95rem; }
+  .seg input:checked + span { background:#fff; color:var(--deep); }
+  .seg input:focus-visible + span, .adds input:focus-visible + span { outline:3px solid var(--sun); outline-offset:2px; }
+  .adds { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .adds span { display:flex; justify-content:space-between; align-items:center; gap:8px; border:1.5px solid rgba(255,255,255,.18); border-radius:14px; padding:13px 14px; font-weight:700; cursor:pointer; transition:border-color .2s, background .2s; font-size:.95rem; }
+  .adds span::before { content:""; width:20px; height:20px; border-radius:6px; border:2px solid rgba(255,255,255,.5); flex:none; transition:.2s; }
+  .adds span em { flex:1; font-style:normal; }
+  .adds small { color:#9fc3ad; font-weight:600; }
+  .adds input:checked + span { border-color:var(--sun); background:rgba(255,183,3,.1); }
+  .adds input:checked + span::before { background:var(--sun) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23173d2c' stroke-width='3.5'%3E%3Cpath d='m5 12 4 4 10-10'/%3E%3C/svg%3E") center/14px no-repeat; border-color:var(--sun); }
+  .est-out { display:flex; flex-direction:column; }
+  .yard { width:100%; height:auto; border-radius:16px; background:#cdd6c4; display:block; }
+  #yardg { transition:transform .7s cubic-bezier(.3,.8,.3,1); transform-origin:210px 160px; }
+  .yard .s1 { fill:#5fae6f; transition:fill .6s; } .yard .s2 { fill:#4c9a5d; transition:fill .6s; }
+  .yard.feed .s1 { fill:#3fa35a; } .yard.feed .s2 { fill:#2f8a4a; }
+  .yard .bed { fill:#b9a58c; transition:fill .6s; } .yard.mulch .bed { fill:#5b3a24; }
+  .yard .hedge { fill:#7f9a62; transition:fill .5s, transform .5s; transform-box:fill-box; transform-origin:center; transform:scale(1.18); }
+  .yard.hedges .hedge { fill:#2d6a4f; transform:scale(1); }
+  .yard .leaf { transition:transform 1s cubic-bezier(.5,0,.8,.4), opacity 1s; transform-box:fill-box; }
+  .yard.leaves .leaf { transform:translate(260px,-90px) rotate(240deg); opacity:0; }
+  .yard .leaf:nth-of-type(2n) { transition-delay:.08s; } .yard .leaf:nth-of-type(3n) { transition-delay:.16s; }
+  .pricebox { display:flex; align-items:flex-end; justify-content:space-between; gap:14px; margin:22px 0 10px; flex-wrap:wrap; }
+  .pricebox small { display:block; color:#9fc3ad; font-weight:600; }
+  .pricebox strong { font-size:3.4rem; line-height:1; letter-spacing:-.03em; }
+  .pricebox em { font-style:normal; color:#cfe5d7; font-weight:600; margin-left:6px; }
+  .lines { list-style:none; padding:0; margin:0 0 20px; display:grid; gap:7px; font-size:.97rem; }
+  .lines li { display:flex; justify-content:space-between; gap:12px; color:#cfe5d7; border-bottom:1px dashed rgba(255,255,255,.14); padding-bottom:7px; animation:lin .4s both; }
+  .lines li b { color:#fff; }
+  @keyframes lin { from { opacity:0; transform:translateX(-8px); } }
+  .fine { color:#9fc3ad; font-size:.85rem; margin:12px 0 0; text-align:center; }
+  /* before / after */
+  .cmp { position:relative; border-radius:22px; overflow:hidden; margin-bottom:16px; aspect-ratio:16/8; --pos:50%; user-select:none; box-shadow:0 30px 60px -40px rgba(23,61,44,.7); }
+  .cmp img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .cmp .before { clip-path:inset(0 calc(100% - var(--pos)) 0 0); filter:saturate(.18) sepia(.55) brightness(.92) contrast(.9); }
+  .cmp .bar2 { position:absolute; top:0; bottom:0; left:var(--pos); width:3px; margin-left:-1.5px; background:#fff; pointer-events:none; }
+  .cmp .bar2::after { content:"⟷"; position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:52px; height:52px; border-radius:50%; background:#fff; color:var(--deep); display:grid; place-items:center; font-size:1.35rem; font-weight:800; box-shadow:0 8px 24px rgba(0,0,0,.35); }
+  .cmp input { position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:ew-resize; margin:0; }
+  .cmp .lb { position:absolute; top:16px; background:rgba(0,0,0,.6); color:#fff; font-weight:700; font-size:.85rem; padding:6px 12px; border-radius:999px; pointer-events:none; }
+  .cmp .lb.l { left:16px; } .cmp .lb.r { right:16px; background:var(--sun); color:var(--ink); }
+  .cmp:has(input:focus-visible) { outline:3px solid var(--sun); outline-offset:4px; }
+  /* seasons */
+  .seasons { background:#0e241a; color:#fff; }
+  .seasons .head p { color:#a9c2b3; }
+  .track { position:relative; margin:0 0 30px; }
+  .track .bar { height:8px; border-radius:99px; background:linear-gradient(90deg, #7fc8a9 0 16.6%, #9ad06b 16.6% 41.6%, #ffb703 41.6% 66.6%, #e07a3f 66.6% 91.6%, #7fc8a9 91.6%); position:relative; opacity:.9; }
+  .track i { position:absolute; top:50%; left:var(--at,0%); width:22px; height:22px; margin:-11px 0 0 -11px; border-radius:50%; background:#fff; border:5px solid var(--sun); box-shadow:0 0 0 8px rgba(255,183,3,.18); transition:left 1.6s cubic-bezier(.3,.8,.3,1); }
+  .track i::after { content:attr(data-l); position:absolute; bottom:24px; left:50%; transform:translateX(-50%); white-space:nowrap; background:var(--sun); color:var(--ink); font-weight:800; font-size:.8rem; padding:4px 10px; border-radius:999px; font-style:normal; }
+  .months { display:flex; justify-content:space-between; color:#7e9a8a; font-size:.8rem; font-weight:600; margin-top:10px; }
+  .sea { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+  .sea article { border:1px solid rgba(255,255,255,.1); border-radius:20px; padding:24px; background:rgba(255,255,255,.03); transition:border-color .3s, background .3s, transform .3s; position:relative; }
+  .sea article.now { border-color:var(--sun); background:rgba(255,183,3,.08); transform:translateY(-6px); }
+  .sea article.now::before { content:"We're here now"; position:absolute; top:-12px; left:20px; background:var(--sun); color:var(--ink); font-weight:800; font-size:.75rem; padding:3px 10px; border-radius:999px; }
+  .sea .em { font-size:1.9rem; line-height:1; }
+  .sea h3 { margin:12px 0 0; font-size:1.3rem; }
+  .sea small { color:#7e9a8a; font-weight:600; }
+  .sea ul { margin:14px 0 0; padding:0; list-style:none; display:grid; gap:8px; color:#cfe5d7; font-size:.97rem; }
+  .sea li { display:flex; gap:8px; } .sea li::before { content:"✓"; color:var(--sun); font-weight:800; }
+  @media (max-width:900px) {
+    .slot { display:none; }
+    .est-grid { grid-template-columns:1fr; }
+    .sea { grid-template-columns:1fr 1fr; }
+    .cmp { aspect-ratio:4/3; }
+  }
+  @media (max-width:520px) {
+    .adds { grid-template-columns:1fr; }
+    .est-ctrl, .est-out { padding:22px 18px; }
+    .sea { grid-template-columns:1fr; }
+    .seg span { font-size:.86rem; padding:11px 2px; }
+    .pricebox strong { font-size:2.8rem; }
+  }
+  @media (prefers-reduced-motion:reduce) {
+    .hero-bg, .grass path, .slot, .hero h1 .w { animation:none; opacity:1; transform:none; }
+    #yardg, .yard *, .track i { transition:none !important; }
+  }
 </style>
 </head>
 <body>
@@ -154,15 +265,22 @@
 
 <main id="top">
 <section class="hero" aria-label="Introduction">
+  <div class="hero-bg" aria-hidden="true"></div>
   <div class="wrap">
     <span class="pill"><b>★★★★★</b> 4.9 from 86 Google reviews</span>
-    <h1>The best-looking yard on your street.</h1>
+    <h1 aria-label="The best-looking yard on your street."><span aria-hidden="true"><span class="w" style="--i:0">The</span> <span class="w" style="--i:1">best-looking</span> <span class="w" style="--i:2">yard</span> <span class="w" style="--i:3">on</span> <span class="w" style="--i:4">your</span> <span class="w" style="--i:5">street.</span></span></h1>
     <p class="lead">Weekly mowing, crisp edging, fresh mulch and seasonal clean-ups for homes across Little Rock, Maumelle and North Little Rock. Family-owned, fully insured, and we always show up.</p>
     <div class="btns">
-      <a class="btn sun" href="#quote">Get a free quote</a>
+      <a class="btn sun" href="#estimate">Price my yard now</a>
       <a class="btn line" href="#services">See our services</a>
     </div>
   </div>
+  <div class="slot" aria-live="polite"><small>Next open start</small><strong id="next-slot">This week</strong><span><i aria-hidden="true"></i><b id="slots-left">3</b>&nbsp;spots left this week</span></div>
+  <svg class="grass" viewBox="0 0 1200 46" preserveAspectRatio="none" aria-hidden="true"><g fill="#173d2c">
+    <path d="M0 46V30l14 16zM20 46l8-34 6 34zM40 46l14-40 4 40zM64 46l6-26 10 26zM90 46l12-36 2 36zM112 46l4-22 12 22zM136 46l10-40 6 40zM160 46l14-28 2 28zM184 46l6-38 8 38zM210 46l10-24 6 24zM232 46l8-36 8 36zM258 46l12-30 2 30zM280 46l6-40 10 40zM306 46l12-26 4 26zM330 46l8-34 6 34zM354 46l12-22 2 22zM376 46l6-38 8 38zM400 46l12-30 4 30zM424 46l8-40 6 40zM448 46l12-24 2 24z"/>
+    <path d="M470 46l6-34 8 34zM494 46l12-28 4 28zM518 46l8-40 6 40zM542 46l12-24 2 24zM566 46l6-36 8 36zM590 46l12-30 4 30zM614 46l8-38 6 38zM638 46l12-22 2 22zM662 46l6-40 8 40zM686 46l12-28 4 28zM710 46l8-34 6 34zM734 46l12-24 2 24zM758 46l6-38 8 38zM782 46l12-30 4 30zM806 46l8-36 6 36zM830 46l12-22 2 22zM854 46l6-40 8 40zM878 46l12-26 4 26zM902 46l8-34 6 34zM926 46l12-30 2 30z"/>
+    <path d="M950 46l6-38 8 38zM974 46l12-24 4 24zM998 46l8-40 6 40zM1022 46l12-28 2 28zM1046 46l6-34 8 34zM1070 46l12-22 4 22zM1094 46l8-38 6 38zM1118 46l12-30 2 30zM1142 46l6-36 8 36zM1166 46l12-26 4 26zM1186 46l6-34 8 34z"/>
+    <rect y="40" width="1200" height="6"/></g></svg>
 </section>
 
 <div class="trust">
@@ -182,19 +300,83 @@
       <p>Simple, upfront pricing. Most quotes are ready the same day.</p>
     </div>
     <div class="svc">
-      <article><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 20h18M5 20c1-6 3-10 7-12M19 20c-1-6-3-10-7-12M12 8v12"/></svg></div><h3>Weekly mowing</h3><p>Mow, edge, trim and blow, every week on the same day.</p><span class="from">From $40 a visit</span></article>
-      <article><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 18c3-1 5-4 8-4s5 3 8 4M7 14c0-4 2-8 5-10 3 2 5 6 5 10"/></svg></div><h3>Mulch &amp; flower beds</h3><p>Fresh mulch, weeding and sharp bed edges that last all season.</p><span class="from">From $150</span></article>
-      <article><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3c-4 4-6 7-6 10a6 6 0 0 0 12 0c0-3-2-6-6-10z"/><path d="M12 21v-8"/></svg></div><h3>Leaf &amp; yard clean-ups</h3><p>Leaves, limbs and storm debris hauled away. Your yard, reset.</p><span class="from">From $120</span></article>
-      <article><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="9" width="16" height="11" rx="3"/><path d="M8 9V6a4 4 0 0 1 8 0v3"/></svg></div><h3>Hedge &amp; shrub trimming</h3><p>Neat, healthy shrubs shaped exactly the way you like them.</p><span class="from">From $75</span></article>
-      <article><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="7" cy="17" r="1.5"/><circle cx="12" cy="17" r="1.5"/><circle cx="17" cy="17" r="1.5"/><circle cx="9.5" cy="12" r="1.5"/><circle cx="14.5" cy="12" r="1.5"/><path d="M3 21h18"/></svg></div><h3>Aeration &amp; overseeding</h3><p>Thicker, greener Bermuda and fescue lawns, every fall.</p><span class="from">From $95</span></article>
-      <article><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2v6M8 6l4 4 4-4M5 22h14l-2-8H7z"/></svg></div><h3>Weed &amp; feed program</h3><p>Fertilizer and weed control timed for Arkansas seasons.</p><span class="from">From $55 a visit</span></article>
+      <article data-rv style="--d:0.00s"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 20h18M5 20c1-6 3-10 7-12M19 20c-1-6-3-10-7-12M12 8v12"/></svg></div><h3>Weekly mowing</h3><p>Mow, edge, trim and blow, every week on the same day.</p><span class="from">From $40 a visit</span></article>
+      <article data-rv style="--d:0.08s"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 18c3-1 5-4 8-4s5 3 8 4M7 14c0-4 2-8 5-10 3 2 5 6 5 10"/></svg></div><h3>Mulch &amp; flower beds</h3><p>Fresh mulch, weeding and sharp bed edges that last all season.</p><span class="from">From $150</span></article>
+      <article data-rv style="--d:0.16s"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3c-4 4-6 7-6 10a6 6 0 0 0 12 0c0-3-2-6-6-10z"/><path d="M12 21v-8"/></svg></div><h3>Leaf &amp; yard clean-ups</h3><p>Leaves, limbs and storm debris hauled away. Your yard, reset.</p><span class="from">From $120</span></article>
+      <article data-rv style="--d:0.00s"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="9" width="16" height="11" rx="3"/><path d="M8 9V6a4 4 0 0 1 8 0v3"/></svg></div><h3>Hedge &amp; shrub trimming</h3><p>Neat, healthy shrubs shaped exactly the way you like them.</p><span class="from">From $75</span></article>
+      <article data-rv style="--d:0.08s"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="7" cy="17" r="1.5"/><circle cx="12" cy="17" r="1.5"/><circle cx="17" cy="17" r="1.5"/><circle cx="9.5" cy="12" r="1.5"/><circle cx="14.5" cy="12" r="1.5"/><path d="M3 21h18"/></svg></div><h3>Aeration &amp; overseeding</h3><p>Thicker, greener Bermuda and fescue lawns, every fall.</p><span class="from">From $95</span></article>
+      <article data-rv style="--d:0.16s"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2v6M8 6l4 4 4-4M5 22h14l-2-8H7z"/></svg></div><h3>Weed &amp; feed program</h3><p>Fertilizer and weed control timed for Arkansas seasons.</p><span class="from">From $55 a visit</span></article>
+    </div>
+  </div>
+</section>
+
+<section class="est" id="estimate">
+  <div class="wrap">
+    <div class="head" data-rv>
+      <p class="eyebrow" style="color:var(--sun)">Instant estimate</p>
+      <h2>Price your yard in 10 seconds</h2>
+      <p>Slide, tap, done. No phone tag, no waiting on a callback.</p>
+    </div>
+    <div class="est-grid">
+      <div class="est-ctrl" data-rv="left">
+        <div class="fld">
+          <div class="fl"><b>How big is your yard?</b><output id="e-size-l" for="e-size">Medium</output></div>
+          <input type="range" id="e-size" min="1" max="5" step="1" value="2" aria-label="Yard size">
+          <div class="ticks" aria-hidden="true"><span>Small lot</span><span>Acre +</span></div>
+        </div>
+        <div class="fld">
+          <b id="freq-l">How often?</b>
+          <div class="seg" role="radiogroup" aria-labelledby="freq-l">
+            <label><input type="radio" name="freq" value="w" checked><span>Weekly</span></label>
+            <label><input type="radio" name="freq" value="b"><span>Every 2 weeks</span></label>
+            <label><input type="radio" name="freq" value="o"><span>One time</span></label>
+          </div>
+        </div>
+        <div class="fld">
+          <b id="adds-l">Add extras</b>
+          <div class="adds" role="group" aria-labelledby="adds-l">
+            <label><input type="checkbox" value="mulch"><span><em>Fresh mulch</em><small data-p="mulch"></small></span></label>
+            <label><input type="checkbox" value="hedges"><span><em>Hedge trim</em><small data-p="hedges"></small></span></label>
+            <label><input type="checkbox" value="leaves"><span><em>Leaf clean-up</em><small data-p="leaves"></small></span></label>
+            <label><input type="checkbox" value="feed"><span><em>Weed &amp; feed</em><small data-p="feed"></small></span></label>
+          </div>
+        </div>
+      </div>
+      <div class="est-out" data-rv="right">
+        <svg class="yard" id="yard" viewBox="0 0 420 300" role="img" aria-label="Illustration of your yard that updates with your choices">
+          <defs>
+            <pattern id="stripes" width="40" height="300" patternUnits="userSpaceOnUse"><rect class="s1" width="20" height="300"/><rect class="s2" x="20" width="20" height="300"/></pattern>
+            <pattern id="shaggy" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#8fae66"/><path d="M2 8l1-5M6 9l1-6M8 5l1-4" stroke="#7b9a55" stroke-width="1.3"/></pattern>
+            <clipPath id="mowclip"><rect id="mowrect" x="40" y="108" width="340" height="176"/></clipPath>
+          </defs>
+          <g id="yardg">
+            <rect x="40" y="108" width="340" height="176" rx="16" fill="url(#shaggy)"/>
+            <rect x="40" y="108" width="340" height="176" rx="16" fill="url(#stripes)" clip-path="url(#mowclip)"/>
+            <rect x="196" y="108" width="28" height="176" fill="#e4ddcf"/>
+            <rect x="128" y="22" width="164" height="72" rx="4" fill="#f1ece2"/>
+            <path d="M118 30L210 4l92 26z" fill="#5d6b74"/>
+            <rect x="198" y="58" width="24" height="36" rx="3" fill="#2d6a4f"/>
+            <rect x="146" y="44" width="30" height="22" rx="3" fill="#a8c6dc"/><rect x="244" y="44" width="30" height="22" rx="3" fill="#a8c6dc"/>
+            <rect class="bed" x="96" y="94" width="96" height="16" rx="8"/><rect class="bed" x="228" y="94" width="96" height="16" rx="8"/>
+            <circle class="hedge" cx="64" cy="104" r="15"/><circle class="hedge" cx="92" cy="98" r="12"/><circle class="hedge" cx="328" cy="98" r="12"/><circle class="hedge" cx="356" cy="104" r="15"/>
+            <g fill="#d9822b"><ellipse class="leaf" cx="90" cy="160" rx="6" ry="3.5"/><ellipse class="leaf" cx="140" cy="236" rx="6" ry="3.5" fill="#c4572a"/><ellipse class="leaf" cx="300" cy="150" rx="6" ry="3.5"/><ellipse class="leaf" cx="262" cy="250" rx="6" ry="3.5" fill="#e3a32f"/><ellipse class="leaf" cx="342" cy="214" rx="6" ry="3.5" fill="#c4572a"/><ellipse class="leaf" cx="74" cy="262" rx="6" ry="3.5" fill="#e3a32f"/><ellipse class="leaf" cx="170" cy="182" rx="6" ry="3.5"/><ellipse class="leaf" cx="250" cy="196" rx="6" ry="3.5" fill="#c4572a"/></g>
+            <g id="mower" transform="translate(40 120)"><rect x="-11" y="-9" width="22" height="18" rx="5" fill="#ffb703"/><rect x="-7" y="-5" width="14" height="10" rx="3" fill="#173d2c"/><path d="M-11 -6h-9M-11 6h-9" stroke="#173d2c" stroke-width="3" stroke-linecap="round"/></g>
+          </g>
+        </svg>
+        <div class="pricebox" aria-live="polite">
+          <div><small>Mow, edge, trim &amp; blow</small><strong>$<span id="e-price">50</span></strong><em id="e-per">per visit</em></div>
+        </div>
+        <ul class="lines" id="e-lines"></ul>
+        <a class="btn sun" href="#quote" id="e-go" style="margin-top:auto">Lock in this price</a>
+        <p class="fine">Sample prices for a made-up business. Your site would use your real prices.</p>
+      </div>
     </div>
   </div>
 </section>
 
 <section class="bg-mint">
   <div class="wrap split">
-    <img src="https://images.unsplash.com/photo-1782613064276-750c3a3ccdec?w=900&q=70&auto=format&fit=crop" alt="Crew member mowing a front yard with a push mower" loading="lazy" width="900" height="1125">
+    <img data-rv="left" src="https://images.unsplash.com/photo-1782613064276-750c3a3ccdec?w=900&q=70&auto=format&fit=crop" alt="Crew member mowing a front yard with a push mower" loading="lazy" width="900" height="1125">
     <div>
       <p class="eyebrow">Why neighbors switch to us</p>
       <h2>A crew you never have to chase</h2>
@@ -214,9 +396,16 @@
     <div class="head">
       <p class="eyebrow">Recent work</p>
       <h2>Yards we're proud of</h2>
-      <p>On your real site, this gallery shows your own before-and-after photos.</p>
+      <p>Drag the slider. On your real site, this shows your own before-and-after photos.</p>
     </div>
-    <div class="gal">
+    <div class="cmp" id="cmp" data-rv="zoom">
+      <img src="https://images.unsplash.com/photo-1783197677947-12060a1405fe?w=1400&q=70&auto=format&fit=crop" alt="Front yard after a Green Ridge visit: green, striped and edged" loading="lazy">
+      <img class="before" src="https://images.unsplash.com/photo-1783197677947-12060a1405fe?w=1400&q=70&auto=format&fit=crop" alt="" loading="lazy">
+      <span class="lb l">Before</span><span class="lb r">After</span>
+      <span class="bar2" aria-hidden="true"></span>
+      <input type="range" min="0" max="100" value="50" aria-label="Drag to compare the yard before and after">
+    </div>
+    <div class="gal" data-rv>
       <img src="https://images.unsplash.com/photo-1783197677947-12060a1405fe?w=900&q=70&auto=format&fit=crop" alt="Freshly mowed front yard of a gray house" loading="lazy">
       <img src="https://images.unsplash.com/photo-1779636489740-6077a4198be6?w=600&q=70&auto=format&fit=crop" alt="Two crew members mowing and trimming a front lawn" loading="lazy">
       <img src="https://images.unsplash.com/photo-1690068023694-053da714f95f?w=600&q=70&auto=format&fit=crop" alt="Push mower cutting thick grass" loading="lazy">
@@ -226,16 +415,36 @@
   </div>
 </section>
 
+<section class="seasons" id="seasons">
+  <div class="wrap">
+    <div class="head" data-rv>
+      <p class="eyebrow" style="color:var(--sun)">All year long</p>
+      <h2>Your yard, every season</h2>
+      <p>One crew that knows what an Arkansas lawn needs, and when. Here's where we are right now.</p>
+    </div>
+    <div class="track" data-rv>
+      <div class="bar"><i id="s-now" data-l="Today"></i></div>
+      <div class="months" aria-hidden="true"><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span></div>
+    </div>
+    <div class="sea">
+      <article data-s="spring" data-rv style="--d:0s"><div class="em" aria-hidden="true">🌱</div><h3>Spring</h3><small>March – May</small><ul><li>Pre-emergent weed control</li><li>First mows of the year</li><li>Fresh mulch in every bed</li></ul></article>
+      <article data-s="summer" data-rv style="--d:.1s"><div class="em" aria-hidden="true">☀️</div><h3>Summer</h3><small>June – August</small><ul><li>Weekly mowing, same day</li><li>Hedge and shrub shaping</li><li>Heat-smart cutting height</li></ul></article>
+      <article data-s="fall" data-rv style="--d:.2s"><div class="em" aria-hidden="true">🍂</div><h3>Fall</h3><small>September – November</small><ul><li>Aeration and overseeding</li><li>Leaf clean-ups, hauled away</li><li>Last feed before winter</li></ul></article>
+      <article data-s="winter" data-rv style="--d:.3s"><div class="em" aria-hidden="true">❄️</div><h3>Winter</h3><small>December – February</small><ul><li>Storm and limb clean-ups</li><li>Pruning while plants rest</li><li>Plan next year's yard</li></ul></article>
+    </div>
+  </div>
+</section>
+
 <section class="bg-mint" id="reviews">
   <div class="wrap">
     <div class="score">
-      <strong>4.9</strong>
+      <strong data-count="4.9">4.9</strong>
       <div><div class="stars">★★★★★</div><span style="color:var(--soft)">86 Google reviews (sample)</span></div>
     </div>
     <div class="revs">
-      <div class="rev"><div class="stars">★★★★★</div><p>"Three years with Green Ridge and they've never missed a week. The edges are always perfect, and they text a photo when they're done."</p><div class="who"><i>KM</i><div>Sample review<small>Chenal Valley</small></div></div></div>
-      <div class="rev"><div class="stars">★★★★★</div><p>"Booked a fall clean-up on Monday and it was done by Wednesday. Fair price, friendly crew, and they hauled everything off."</p><div class="who"><i>DR</i><div>Sample review<small>Maumelle</small></div></div></div>
-      <div class="rev"><div class="stars">★★★★★</div><p>"Our yard has never looked this good. The neighbors keep asking who we use, so we just hand them the card."</p><div class="who"><i>AT</i><div>Sample review<small>Lakewood, North Little Rock</small></div></div></div>
+      <div class="rev" data-rv style="--d:0.0s"><div class="stars">★★★★★</div><p>"Three years with Green Ridge and they've never missed a week. The edges are always perfect, and they text a photo when they're done."</p><div class="who"><i>KM</i><div>Sample review<small>Chenal Valley</small></div></div></div>
+      <div class="rev" data-rv style="--d:0.1s"><div class="stars">★★★★★</div><p>"Booked a fall clean-up on Monday and it was done by Wednesday. Fair price, friendly crew, and they hauled everything off."</p><div class="who"><i>DR</i><div>Sample review<small>Maumelle</small></div></div></div>
+      <div class="rev" data-rv style="--d:0.2s"><div class="stars">★★★★★</div><p>"Our yard has never looked this good. The neighbors keep asking who we use, so we just hand them the card."</p><div class="who"><i>AT</i><div>Sample review<small>Lakewood, North Little Rock</small></div></div></div>
     </div>
   </div>
 </section>
@@ -260,7 +469,7 @@
 
 <section id="quote" style="padding-top:0">
   <div class="wrap">
-    <div class="quote">
+    <div class="quote" data-rv>
       <div>
         <p class="eyebrow" style="color:var(--sun)">Free quote</p>
         <h2>Get your price today</h2>
@@ -294,5 +503,125 @@
   <a class="btn sun" href="#quote">Free quote</a>
 </div>
 <script src="../sample.js"></script>
+<script>
+(function () {
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $ = function (id) { return document.getElementById(id); };
+
+  /* Hero: next open start date, worked out from today */
+  var d = new Date(); d.setDate(d.getDate() + 2); if (d.getDay() === 0) d.setDate(d.getDate() + 1);
+  $('next-slot').textContent = d.toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' });
+  $('slots-left').textContent = Math.max(1, 5 - ((new Date().getDay() + 6) % 7));
+
+  /* Instant estimate */
+  var SIZES = ['Small lot · under 5,000 sq ft', 'Medium · 5,000–10,000 sq ft', 'Large · 10,000–15,000 sq ft', 'Extra large · 15,000–25,000 sq ft', 'Acre + · 25,000 sq ft and up'];
+  var MOW = [40, 50, 62, 78, 95], SCALE = [.7, .79, .87, .94, 1];
+  var ADD = {
+    mulch: { n: 'Fresh mulch', p: [150, 180, 220, 260, 320], u: 'one time' },
+    hedges: { n: 'Hedge trim', p: [75, 90, 110, 130, 160], u: 'one time' },
+    leaves: { n: 'Leaf clean-up', p: [120, 150, 185, 225, 280], u: 'one time' },
+    feed: { n: 'Weed & feed', p: [55, 65, 75, 90, 110], u: 'per treatment' }
+  };
+  var FREQ = { w: { m: 1, per: 'per visit', v: 4.33, n: 'weekly mowing' }, b: { m: 1.15, per: 'per visit', v: 2.17, n: 'mowing every 2 weeks' }, o: { m: 1.4, per: 'one visit', v: 0, n: 'a one-time mow' } };
+  var size = $('e-size'), yard = $('yard'), priceEl = $('e-price'), shown = 50, summary = '';
+  var money = function (n) { return '$' + Math.round(n).toLocaleString(); };
+
+  function tween(to) {
+    if (reduce) { priceEl.textContent = to; shown = to; return; }
+    var from = shown, t0 = null;
+    (function step(t) {
+      if (!t0) t0 = t;
+      var p = Math.min(1, (t - t0) / 500);
+      priceEl.textContent = Math.round(from + (to - from) * (1 - Math.pow(1 - p, 3)));
+      if (p < 1) requestAnimationFrame(step);
+    })(performance.now());
+    shown = to;
+  }
+
+  var mowing = 0;
+  function mow() {
+    var rect = $('mowrect'), mower = $('mower');
+    if (reduce) { rect.setAttribute('width', 340); mower.setAttribute('transform', 'translate(392 272)'); return; }
+    var id = ++mowing, t0 = null, dur = 1700, lanes = 7;
+    (function step(t) {
+      if (id !== mowing) return;
+      if (!t0) t0 = t;
+      var p = Math.min(1, (t - t0) / dur), x = 40 + 340 * p, l = p * lanes, f = l % 1, down = Math.floor(l) % 2 === 0;
+      var y = 122 + 148 * (down ? f : 1 - f);
+      rect.setAttribute('width', 340 * p);
+      mower.setAttribute('transform', 'translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ') rotate(' + (down ? 90 : -90) + ')');
+      if (p < 1) requestAnimationFrame(step);
+      else mower.setAttribute('transform', 'translate(392 272)');
+    })(performance.now());
+  }
+
+  function update(runMow) {
+    var i = size.value - 1, fq = FREQ[document.querySelector('[name=freq]:checked').value];
+    size.style.setProperty('--fill', (i / 4 * 100) + '%');
+    $('e-size-l').textContent = SIZES[i];
+    $('yardg').style.transform = 'scale(' + SCALE[i] + ')';
+    document.querySelectorAll('[data-p]').forEach(function (s) { s.textContent = '+$' + ADD[s.getAttribute('data-p')].p[i]; });
+    var per = Math.round(MOW[i] * fq.m / 1) , first = per, lines = [];
+    tween(per);
+    $('e-per').textContent = fq.per;
+    if (fq.v) lines.push(['About ' + Math.round(fq.v) + ' visits a month', '≈ ' + money(per * fq.v) + '/mo']);
+    var picked = [];
+    document.querySelectorAll('.adds input').forEach(function (c) {
+      yard.classList.toggle(c.value, c.checked);
+      if (!c.checked) return;
+      var a = ADD[c.value], p = a.p[i]; first += p; picked.push(a.n);
+      lines.push([a.n + ' (' + a.u + ')', money(p)]);
+    });
+    lines.push(['<b>First visit total</b>', '<b>' + money(first) + '</b>']);
+    $('e-lines').innerHTML = lines.map(function (l) { return '<li><span>' + l[0] + '</span><span>' + l[1] + '</span></li>'; }).join('');
+    summary = 'Instant estimate: ' + SIZES[i].split(' · ')[0] + ' yard, ' + fq.n + ' at ' + money(per) + ' ' + fq.per + (picked.length ? ', plus ' + picked.join(', ').toLowerCase() : '') + '. First visit about ' + money(first) + '.';
+    if (runMow) mow();
+  }
+  size.addEventListener('input', function () { update(true); });
+  document.querySelectorAll('[name=freq], .adds input').forEach(function (el) { el.addEventListener('change', function () { update(false); }); });
+  update(false);
+  $('mowrect').setAttribute('width', reduce ? 340 : 0);
+  if (reduce) $('mower').setAttribute('transform', 'translate(392 272)');
+  $('e-go').addEventListener('click', function () {
+    var f = document.querySelector('#quote form');
+    f.querySelector('textarea').value = summary;
+    f.querySelector('select').selectedIndex = document.querySelector('[name=freq][value=o]').checked ? 4 : 0;
+  });
+
+  /* Before / after slider */
+  var cmp = $('cmp'), range = cmp.querySelector('input'), touched = false;
+  range.addEventListener('input', function () { touched = true; cmp.style.setProperty('--pos', range.value + '%'); });
+
+  /* Seasons: highlight the current one and slide the marker to today */
+  var now = new Date(), m = now.getMonth();
+  var season = m < 2 || m === 11 ? 'winter' : m < 5 ? 'spring' : m < 8 ? 'summer' : 'fall';
+  document.querySelector('[data-s="' + season + '"]').classList.add('now');
+  var doy = (now - new Date(now.getFullYear(), 0, 1)) / 864e5;
+  var marker = $('s-now');
+  marker.setAttribute('data-l', 'Today · ' + now.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }));
+
+  /* Play things when they scroll into view */
+  function onView(el, fn) {
+    if (!('IntersectionObserver' in window)) return fn();
+    var io = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { io.disconnect(); fn(); } }, { threshold: .35 });
+    io.observe(el);
+  }
+  onView(yard, mow);
+  onView(marker, function () { marker.style.setProperty('--at', (doy / 365 * 100).toFixed(1) + '%'); });
+  onView(cmp, function () {
+    if (reduce) return;
+    var keys = [50, 22, 78, 50], k = 0, t0 = null;
+    (function step(t) {
+      if (touched) return;
+      if (!t0) t0 = t;
+      var p = Math.min(1, (t - t0) / 700), e = p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+      var v = keys[k] + (keys[k + 1] - keys[k]) * e;
+      cmp.style.setProperty('--pos', v + '%'); range.value = v;
+      if (p < 1) return requestAnimationFrame(step);
+      if (++k < keys.length - 1) { t0 = null; requestAnimationFrame(step); }
+    })(performance.now());
+  });
+})();
+</script>
 </body>
 </html>
