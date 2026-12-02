@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Request a Change to Your Website | On The Map Sites</title>
+<meta name="description" content="For On The Map Sites clients: tell me what you'd like changed on your website, like new hours, prices or photos.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#14213d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23e4572e' d='M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7z'/%3E%3Ccircle cx='12' cy='9' r='2.6' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+  .req { max-width: 760px; margin: 0 auto; }
+  .req fieldset { border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); padding: 22px 24px 24px; margin: 0 0 22px; display: grid; gap: 14px; min-width: 0; }
+  .req legend { font-weight: 800; font-size: 1.15rem; padding: 0 8px; margin-left: -8px; color: var(--ink); }
+  .req legend .step { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--ink); color: #fff; font-size: .9rem; margin-right: 8px; }
+  .req label:not(.kind) { display: block; }
+  .req label > input, .req label > textarea, .req label > select { display: block; margin-top: 6px; }
+  .req .missing { border-color: var(--btn); outline: 3px solid #fbd9cc; }
+  .hint { display: block; font-weight: 400; font-size: .88rem; color: var(--ink-soft); margin-top: 2px; }
+  .opt { font-weight: 400; color: var(--ink-soft); font-size: .85rem; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: end; }
+  .two > * { min-width: 0; }
+  .q { font-weight: 700; font-size: .95rem; margin: 0; }
+  .kinds { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .kinds.missing { outline: 3px solid #fbd9cc; border-radius: 14px; }
+  .kind { position: relative; display: block; cursor: pointer; }
+  .kind input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .kind span { display: flex; flex-direction: column; gap: 4px; height: 100%; border: 2px solid var(--line); border-radius: 14px; padding: 14px; background: #fff; transition: border-color .2s, box-shadow .2s, transform .2s; }
+  .kind span b { font-size: 1.4rem; line-height: 1; }
+  .kind span strong { font-size: .97rem; }
+  .kind span small { color: var(--ink-soft); font-size: .84rem; line-height: 1.35; }
+  .kind:hover span { transform: translateY(-2px); }
+  .kind input:checked + span { border-color: var(--map); box-shadow: 0 10px 24px -16px rgba(31,122,111,.8); background: var(--map-light); }
+  .kind input:focus-visible + span { outline: 3px solid var(--map-bright); outline-offset: 2px; }
+  .note-box { background: var(--map-light); border-radius: 10px; padding: 12px 14px; font-size: .92rem; margin: 0; }
+  .warn-box { background: #fff3cd; border: 1px solid #f0d98a; border-radius: 10px; padding: 12px 14px; font-size: .92rem; margin: 0; }
+  .when { display: flex; gap: 10px; flex-wrap: wrap; }
+  .when label { display: flex !important; gap: 8px; align-items: center; font-weight: 500; border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; background: #fff; cursor: pointer; }
+  .when input { width: auto; margin: 0; accent-color: var(--map); }
+  .hp { position: absolute; left: -9999px; }
+  #status { font-weight: 700; }
+  .done { text-align: center; }
+  .done .sum { text-align: left; background: var(--paper); border-radius: 12px; padding: 14px 18px; margin: 18px auto; max-width: 34em; white-space: pre-wrap; font-size: .95rem; color: var(--ink-soft); }
+  @media (max-width: 700px) { .kinds { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 600px) { .two { grid-template-columns: 1fr; } .req fieldset { padding: 18px 16px 20px; } }
+  @media (max-width: 380px) { .kinds { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="index.html">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#e4572e" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7z"/><circle cx="12" cy="9" r="2.6" fill="#fff"/></svg>
+      On The Map Sites
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="help.html">Client help</a>
+      <a class="btn" href="request.html" aria-current="page">Request a change</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<section>
+  <div class="wrap req">
+    <p class="eyebrow">For care plan clients</p>
+    <h1>Request a change to your website</h1>
+    <p class="lead">Tell me what you'd like changed. Most changes are live within <strong>3 business days</strong>, and you'll get an email when it's done.</p>
+    <p class="muted">New hours, prices, photos, a holiday notice, a typo: send them all here. Not on the care plan? You can still ask. Changes are $50 an hour, and I'll tell you the price first.
+      <a href="help.html">What's included?</a></p>
+
+    <form id="req" style="margin-top:26px" novalidate>
+      <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+      <fieldset>
+        <legend><span class="step">1</span>Who's asking</legend>
+        <div class="two">
+          <label>Your name <input name="Name" required autocomplete="name"></label>
+          <label>Business name <input name="Business" required autocomplete="organization"></label>
+        </div>
+        <div class="two">
+          <label>Email <span class="hint">I'll email you when it's done</span><input name="email" type="email" required autocomplete="email"></label>
+          <label>Phone <span class="opt">(optional)</span><input name="Phone" type="tel" autocomplete="tel"></label>
+        </div>
+        <label>Your website address <span class="opt">(optional)</span><input name="Website" placeholder="yourbusiness.com" autocomplete="url"></label>
+      </fieldset>
+
+      <fieldset>
+        <legend><span class="step">2</span>What kind of change?</legend>
+        <div class="kinds" id="kinds" role="radiogroup" aria-label="What kind of change">
+          <label class="kind"><input type="radio" name="Type" value="Hours or holiday notice"><span><b aria-hidden="true">🕒</b><strong>Hours or closures</strong><small>New hours, holidays, vacation</small></span></label>
+          <label class="kind"><input type="radio" name="Type" value="Prices or services"><span><b aria-hidden="true">🏷️</b><strong>Prices or services</strong><small>Add, remove or reprice</small></span></label>
+          <label class="kind"><input type="radio" name="Type" value="Photos"><span><b aria-hidden="true">📷</b><strong>Photos</strong><small>Add or swap pictures</small></span></label>
+          <label class="kind"><input type="radio" name="Type" value="Words or menu"><span><b aria-hidden="true">✏️</b><strong>Words or menu</strong><small>Text, specials, typos</small></span></label>
+          <label class="kind"><input type="radio" name="Type" value="Something is broken"><span><b aria-hidden="true">⚠️</b><strong>Something's broken</strong><small>A button, form or page isn't working</small></span></label>
+          <label class="kind"><input type="radio" name="Type" value="Something bigger"><span><b aria-hidden="true">✨</b><strong>Something bigger</strong><small>New page, booking, a new feature</small></span></label>
+        </div>
+        <p class="note-box" id="kind-note" hidden></p>
+      </fieldset>
+
+      <fieldset>
+        <legend><span class="step">3</span>The details</legend>
+        <label>What should change? <span class="hint" id="ex">Say exactly what it should say, if you can.</span>
+          <textarea name="Change" required style="min-height:130px" placeholder="Example: Change Saturday hours to 9am–1pm"></textarea></label>
+        <label>Which page? <span class="opt">(optional)</span>
+          <input name="Page" placeholder="Home, Services, Menu… or paste the link"></label>
+        <div>
+          <p class="q">When does it need to be live?</p>
+          <div class="when" style="margin-top:8px">
+            <label><input type="radio" name="When" value="Normal (within 3 business days)" checked> Normal</label>
+            <label><input type="radio" name="When" value="By a date" id="when-date"> By a certain date</label>
+          </div>
+          <label id="date-wrap" hidden style="margin-top:10px">Live by <input type="date" name="Live by"></label>
+        </div>
+        <p class="note-box" id="photo-note" hidden><strong>Sending photos:</strong> after you press Send, you'll get a confirmation email. Just reply to it with the photos attached, or text them to <a href="sms:+15025324061">(502) 532-4061</a>.</p>
+      </fieldset>
+
+      <p class="warn-box"><strong>Never type a password here.</strong> If I need access to something, I'll show you how to invite me instead.</p>
+      <p style="margin-top:22px"><button class="btn" type="submit" id="send">Send my request</button></p>
+      <p id="status" role="status" aria-live="polite"></p>
+      <p class="muted" style="font-size:.9rem">Your request goes straight to Joel at onthemapsites@gmail.com. This device remembers your name and business for next time. <a href="privacy.html">Privacy</a></p>
+    </form>
+
+    <div id="thanks" class="card done" hidden>
+      <h2>Got it, thank you! 👍</h2>
+      <p class="lead" style="margin:0 auto">Your request is in. You'll get a confirmation email now, and another when the change is live.</p>
+      <div class="sum" id="sum"></div>
+      <p class="muted" id="thanks-extra"></p>
+      <p><button class="btn ghost" type="button" id="again">Send another change</button></p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div><strong style="color:#fff">On The Map Sites</strong><br>Websites for local businesses, wherever you are<br>Based in Little Rock, Arkansas</div>
+    <div><a href="help.html">Client help</a> · <a href="request.html">Request a change</a> · <a href="privacy.html">Privacy</a><br><a href="tel:+15025324061">(502) 532-4061</a> · <a href="mailto:onthemapsites@gmail.com">onthemapsites@gmail.com</a></div>
+    <div>© 2026 On The Map Sites</div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var form = document.getElementById('req'), KEY = 'otms-client-req';
+  var status = document.getElementById('status'), btn = document.getElementById('send');
+  var remember = ['Name', 'Business', 'email', 'Phone', 'Website'];
+
+  // Each client gets a personal link: request.html?b=Business+Name&site=theirsite.com
+  try {
+    var saved = JSON.parse(localStorage.getItem(KEY) || '{}');
+    remember.forEach(function (k) { if (saved[k]) form.elements[k].value = saved[k]; });
+  } catch (e) {}
+  var q = new URLSearchParams(location.search);
+  if (q.get('b')) form.elements.Business.value = q.get('b').slice(0, 80);
+  if (q.get('site')) form.elements.Website.value = q.get('site').slice(0, 120);
+
+  var EX = {
+    'Hours or holiday notice': ['Example: "Closed Dec 24–26. Back to normal hours Dec 27."', ''],
+    'Prices or services': ['Example: "Drain cleaning is now $139. Remove \'Gutter cleaning\'."', ''],
+    'Photos': ['Example: "Swap the top photo on the home page for the new truck photo."', ''],
+    'Words or menu': ['Example: "Add the Pumpkin Latte, $5.25, to the Coffee section."', ''],
+    'Something is broken': ['What happened, and on which page? Example: "The contact form says error when I send it."',
+      '<strong>Broken things come first.</strong> I look at these the same or next business day, and they never count toward your monthly change time.'],
+    'Something bigger': ['Describe what you have in mind. Example: "A page for our new catering service."',
+      '<strong>Bigger jobs get a quote first.</strong> New pages and features aren\'t part of the monthly change time. I\'ll reply with a price, and nothing starts until you say yes.']
+  };
+  var note = document.getElementById('kind-note'), photoNote = document.getElementById('photo-note');
+  function onType() {
+    var t = form.querySelector('[name=Type]:checked');
+    document.getElementById('kinds').classList.remove('missing');
+    if (!t) return;
+    var e = EX[t.value];
+    form.elements.Change.placeholder = e[0];
+    note.hidden = !e[1]; note.innerHTML = e[1];
+    photoNote.hidden = t.value !== 'Photos';
+  }
+  form.querySelectorAll('[name=Type]').forEach(function (r) { r.addEventListener('change', onType); });
+  form.querySelectorAll('[name=When]').forEach(function (r) {
+    r.addEventListener('change', function () {
+      var on = document.getElementById('when-date').checked;
+      document.getElementById('date-wrap').hidden = !on;
+      if (on) form.elements['Live by'].focus();
+    });
+  });
+
+  function answers() {
+    var out = {};
+    Array.prototype.forEach.call(form.elements, function (el) {
+      if (!el.name || el.name === '_honey') return;
+      if (el.type === 'radio' && !el.checked) return;
+      if (el.name === 'Live by' && document.getElementById('date-wrap').hidden) return;
+      if (el.value.trim()) out[el.name] = el.value.trim();
+    });
+    return out;
+  }
+  function niceDate(v) { var d = new Date(v + 'T12:00:00'); return isNaN(d) ? v : d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }); }
+  function asText(a) { return Object.keys(a).map(function (k) { return k + ': ' + a[k]; }).join('\n'); }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    form.querySelectorAll('.missing').forEach(function (el) { el.classList.remove('missing'); });
+    var missing = Array.prototype.filter.call(form.querySelectorAll('[required]'), function (el) { return !el.value.trim(); });
+    if (form.elements.email.value && !/^\S+@\S+\.\S+$/.test(form.elements.email.value)) missing.push(form.elements.email);
+    var noType = !form.querySelector('[name=Type]:checked');
+    missing.forEach(function (el) { el.classList.add('missing'); });
+    if (noType) document.getElementById('kinds').classList.add('missing');
+    if (missing.length || noType) {
+      status.textContent = noType && !missing.length ? 'Please pick what kind of change it is.' : 'Please fill in the highlighted boxes first.';
+      (missing[0] || form.querySelector('[name=Type]')).focus();
+      return;
+    }
+    if (form._honey.value) return;
+    var a = answers(), type = a.Type, urgent = type === 'Something is broken';
+    var auto = urgent
+      ? 'Thanks! I got your report that something on your website isn\'t working. I\'ll look at it the same or next business day and email you when it\'s fixed.'
+      : type === 'Something bigger'
+        ? 'Thanks! I got your idea. I\'ll reply with a price within 2 business days. Nothing starts until you say yes.'
+        : 'Thanks! I got your change request and will have it live ' + (a['Live by'] ? 'by ' + niceDate(a['Live by']) + ', as you asked' : 'within 3 business days') + '. I\'ll email you when it\'s done.';
+    if (type === 'Photos') auto += ' To send the photos, just reply to this email with them attached.';
+    auto += '\n\nYour request: ' + a.Change + '\n\n- Joel Jefferson, On The Map Sites · (502) 532-4061';
+    var payload = Object.assign({
+      _subject: (urgent ? 'URGENT: ' : '') + 'Change request: ' + a.Business + ' (' + type + ')',
+      _template: 'table',
+      _captcha: 'false',
+      _autoresponse: auto
+    }, a);
+    btn.disabled = true; status.textContent = 'Sending…';
+    try { var keep = {}; remember.forEach(function (k) { if (a[k]) keep[k] = a[k]; }); localStorage.setItem(KEY, JSON.stringify(keep)); } catch (e2) {}
+    fetch('https://formsubmit.co/ajax/onthemapsites@gmail.com', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(payload)
+    }).then(function (r) { return r.json(); }).then(function (d) {
+      if (String(d.success) !== 'true') throw new Error(d.message || 'not sent');
+      document.getElementById('sum').textContent = type + '\n' + a.Change + (a['Live by'] ? '\nLive by: ' + niceDate(a['Live by']) : '');
+      document.getElementById('thanks-extra').innerHTML = urgent ? 'Broken things come first: I\'ll look at this the same or next business day.'
+        : type === 'Something bigger' ? 'I\'ll send you a price within 2 business days. Nothing starts until you say yes.'
+        : type === 'Photos' ? 'Reply to the confirmation email with your photos attached, or text them to <a href="sms:+15025324061">(502) 532-4061</a>.'
+        : 'Most changes are live within 3 business days.';
+      form.hidden = true;
+      document.getElementById('thanks').hidden = false;
+      btn.disabled = false; status.textContent = '';
+      window.scrollTo(0, 0);
+    }).catch(function () {
+      btn.disabled = false;
+      status.innerHTML = 'That didn\'t go through, so I opened your email app with your request filled in. Just press Send. ' +
+        'Nothing opened? Text <a href="sms:+15025324061">(502) 532-4061</a>.';
+      location.href = 'mailto:onthemapsites@gmail.com?subject=' + encodeURIComponent('Change request: ' + a.Business + ' (' + type + ')') +
+        '&body=' + encodeURIComponent(asText(a));
+    });
+  });
+
+  document.getElementById('again').addEventListener('click', function () {
+    form.elements.Change.value = ''; form.elements.Page.value = '';
+    form.querySelectorAll('[name=Type]').forEach(function (r) { r.checked = false; });
+    note.hidden = true; photoNote.hidden = true;
+    document.getElementById('thanks').hidden = true; form.hidden = false;
+    form.querySelector('[name=Type]').focus();
+  });
+})();
+</script>
+<script src="site.js" defer></script>
+</body>
+</html>

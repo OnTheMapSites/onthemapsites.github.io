@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Client Help: How Your Website Works | On The Map Sites</title>
+<meta name="description" content="For On The Map Sites clients: how to update your hours and photos, request changes, what the care plan covers, and billing.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#14213d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23e4572e' d='M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7z'/%3E%3Ccircle cx='12' cy='9' r='2.6' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+  .help { max-width: 900px; margin: 0 auto; }
+  .jump { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 30px 0 10px; }
+  .jump a { display: flex; flex-direction: column; gap: 6px; text-decoration: none; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; transition: transform .25s var(--ease), box-shadow .25s var(--ease), border-color .25s; }
+  .jump a:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); border-color: var(--map); }
+  .jump a.main { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .jump a.main small { color: #c9d1e3; }
+  .jump b { font-size: 1.6rem; line-height: 1; }
+  .jump strong { font-size: 1.05rem; }
+  .jump small { color: var(--ink-soft); font-size: .9rem; line-height: 1.4; }
+  .help h2 { margin-top: 0; }
+  .help section { padding: 48px 0 0; border: 0; }
+  .who { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .who .card h3 { margin-top: 0; display: flex; gap: 10px; align-items: center; }
+  .who .card ul { margin: 0; padding-left: 20px; color: var(--ink-soft); }
+  .who .card li { margin: 6px 0; }
+  .steps3 { list-style: none; padding: 0; margin: 18px 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; counter-reset: s; }
+  .steps3 li { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px; position: relative; font-size: .95rem; color: var(--ink-soft); }
+  .steps3 li::before { counter-increment: s; content: counter(s); display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--map); color: #fff; font-weight: 800; margin-bottom: 8px; }
+  .steps3 strong { display: block; color: var(--ink); }
+  .tbl { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+  .tbl th, .tbl td { text-align: left; padding: 12px 16px; border-bottom: 1px solid var(--line); vertical-align: top; font-size: .95rem; }
+  .tbl th { background: var(--paper); font-weight: 800; }
+  .tbl tr:last-child td { border-bottom: 0; }
+  .warn-box { background: #fff3cd; border: 1px solid #f0d98a; border-radius: 10px; padding: 12px 14px; font-size: .95rem; }
+  .help details { margin-bottom: 10px; }
+  @media (max-width: 760px) { .jump, .who { grid-template-columns: 1fr; } .steps3 { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 420px) { .steps3 { grid-template-columns: 1fr; } .tbl th, .tbl td { padding: 10px 12px; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="index.html">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#e4572e" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7z"/><circle cx="12" cy="9" r="2.6" fill="#fff"/></svg>
+      On The Map Sites
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="help.html" aria-current="page">Client help</a>
+      <a class="btn" href="request.html">Request a change</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<section>
+  <div class="wrap help">
+    <p class="eyebrow">Client help</p>
+    <h1>Your website: how it works</h1>
+    <p class="lead">Everything you need after launch, in one place. Bookmark this page.</p>
+
+    <div class="jump">
+      <a class="main" href="request.html"><b aria-hidden="true">✏️</b><strong>Request a change</strong><small>New hours, prices, photos or a holiday notice. Live within 3 business days.</small></a>
+      <a href="#yourself"><b aria-hidden="true">📱</b><strong>Change it yourself</strong><small>Hours, holiday closures, photos, menu and booking, from your phone.</small></a>
+      <a href="#billing"><b aria-hidden="true">💳</b><strong>Care plan &amp; billing</strong><small>What's included, payments and cancelling.</small></a>
+    </div>
+
+    <section id="who">
+      <h2>Who looks after what</h2>
+      <div class="who">
+        <div class="card">
+          <h3><span aria-hidden="true">🙋</span> You (anytime, no need to ask me)</h3>
+          <ul>
+            <li>Hours, holiday hours and closures on your <strong>Google Business Profile</strong></li>
+            <li>Answering Google reviews and adding photos there</li>
+            <li>Your menu, prices and times in your <strong>ordering or booking app</strong> (Square, Toast, Calendly…), if you use one</li>
+            <li>Replying to messages and calls from your website</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3><span aria-hidden="true">🛠️</span> Me (on the care plan)</h3>
+          <ul>
+            <li>Hosting, security and keeping your site online</li>
+            <li>Changes to the website itself: up to <strong>30 minutes a month</strong>, usually 3 to 5 small edits</li>
+            <li>Fixing anything that breaks, first in line, never counted against your 30 minutes</li>
+            <li>A short <strong>monthly report</strong>: visitors, calls and messages your site brought in</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="change">
+      <h2>How a change request works</h2>
+      <ol class="steps3">
+        <li><strong>Send it</strong>Use the <a href="request.html">request form</a>. Say exactly what it should say.</li>
+        <li><strong>Confirmation</strong>You get an email right away. Reply to it with any photos.</li>
+        <li><strong>I make it</strong>Most changes are live within 3 business days. Need it by a date? Pick it on the form.</li>
+        <li><strong>Done</strong>You get an email when it's live, with a link to check.</li>
+      </ol>
+      <p class="muted" style="margin-top:16px">Bigger jobs, like a new page or online booking, get a price first ($50 an hour or a fixed quote). Nothing starts until you say yes. Unused minutes don't carry over to the next month.</p>
+    </section>
+
+    <section id="yourself">
+      <h2>Change it yourself in 2 minutes</h2>
+      <p class="muted">Most customers check Google before your website, so keeping these up to date matters most.</p>
+      <details><summary>Change your hours or add holiday hours on Google</summary><p>Search your business name on Google while signed in (or open the Google Maps app, then You, then your business). Tap <strong>Edit profile</strong>, then <strong>Hours</strong>. For one-off closures, use <strong>Special hours</strong>. Changes usually show within a day.</p></details>
+      <details><summary>Add photos or reply to reviews on Google</summary><p>From the same place, tap <strong>Add photo</strong> or <strong>Read reviews</strong>. Reply to every review, good or bad, with a short thank-you. It helps you show up higher on Maps.</p></details>
+      <details><summary>Change your menu, prices or available times</summary><p>If your site links to an ordering or booking app (like Square, Toast, Clover or Calendly), change them in that app. Your website's order or book button always shows what's in the app, so there's nothing to ask me.</p></details>
+      <details><summary>Something on the website itself needs changing</summary><p>That part's on me: use the <a href="request.html">request form</a>.</p></details>
+    </section>
+
+    <section id="messages">
+      <h2>Where messages from your site go</h2>
+      <table class="tbl">
+        <tr><th scope="row">Contact form</th><td>Straight to your email. In the first week, check your spam folder and mark it "Not spam" so they always land in your inbox.</td></tr>
+        <tr><th scope="row">Call button</th><td>Rings your business phone directly.</td></tr>
+        <tr><th scope="row">Order or book button</th><td>Goes to your ordering or booking app. Orders and money go straight to you, never through me.</td></tr>
+      </table>
+      <p class="muted" style="margin-top:12px">Your own welcome sheet (emailed at launch) lists exactly where each one goes for your site.</p>
+    </section>
+
+    <section id="billing">
+      <h2>Care plan &amp; billing</h2>
+      <table class="tbl">
+        <tr><th scope="row">Price</th><td>$49 a month, or $39 a month paid yearly ($468 a year). Billed automatically by card through Stripe.</td></tr>
+        <tr><th scope="row">Receipts</th><td>Stripe emails a receipt each time you're charged.</td></tr>
+        <tr><th scope="row">New card</th><td>If a payment doesn't go through, or you want to switch cards, I'll send you a secure Stripe link to update it. Just <a href="mailto:onthemapsites@gmail.com?subject=Update%20my%20card">email me</a>. I never see your card number.</td></tr>
+        <tr><th scope="row">Cancelling</th><td>Any time, with 30 days' notice by email. You keep your web address and everything on your site, and I'll help you move it. Yearly plans run to the end of the paid year.</td></tr>
+      </table>
+      <p class="muted" style="margin-top:12px">The full details are in the <a href="terms.html">service terms</a>.</p>
+    </section>
+
+    <section id="safe">
+      <h2>Keeping your accounts safe</h2>
+      <p class="warn-box"><strong>I'll never ask for your passwords.</strong> If I need access to your Google profile or web address, I'll send you a short guide to <em>invite</em> me as a manager instead. You can remove me any time. Never send a password by text or email, to anyone.</p>
+      <p class="muted">Everything is in your name: your web address, your Google Business Profile, your ordering or booking accounts, and your words and photos.</p>
+    </section>
+
+    <section id="grow">
+      <h2>Get more customers from your site</h2>
+      <ol class="muted">
+        <li><strong>Ask happy customers for a Google review.</strong> It's the biggest thing that helps you show up on Maps.</li>
+        <li>Put your web address on your <strong>truck, cards, receipts and social pages</strong>.</li>
+        <li>Send new photos every few months. Fresh, real photos win more calls than stock ones.</li>
+      </ol>
+    </section>
+
+    <section id="faq" style="padding-bottom:20px">
+      <h2>Questions</h2>
+      <details><summary>My website looks down. What do I do?</summary><p>Try it on your phone with Wi-Fi off first. Still down? Send a "Something's broken" <a href="request.html">request</a> or text me at <a href="tel:+15025324061">(502) 532-4061</a>. Broken things come first.</p></details>
+      <details><summary>Can I make changes to the website myself?</summary><p>Hours, photos, reviews, menus and booking times, yes (see "Change it yourself" above). Changes to the website itself go through the request form so nothing breaks.</p></details>
+      <details><summary>What if I'm not on the care plan?</summary><p>Your site is yours to host and update. You can still send a request any time. Changes are $50 an hour, and I'll tell you the price first.</p></details>
+      <details><summary>Who do I contact with a question?</summary><p>Text or call <a href="tel:+15025324061">(502) 532-4061</a> or email <a href="mailto:onthemapsites@gmail.com">onthemapsites@gmail.com</a>. I reply within one business day.</p></details>
+    </section>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="wrap">
+    <h2>Need something changed?</h2>
+    <p style="margin-top:22px"><a class="btn" href="request.html">Request a change</a></p>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div><strong style="color:#fff">On The Map Sites</strong><br>Websites for local businesses, wherever you are<br>Based in Little Rock, Arkansas</div>
+    <div><a href="help.html">Client help</a> · <a href="request.html">Request a change</a> · <a href="privacy.html">Privacy</a><br><a href="tel:+15025324061">(502) 532-4061</a> · <a href="mailto:onthemapsites@gmail.com">onthemapsites@gmail.com</a></div>
+    <div>© 2026 On The Map Sites</div>
+  </div>
+</footer>
+<script src="site.js" defer></script>
+</body>
+</html>
