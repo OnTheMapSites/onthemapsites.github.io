@@ -1,6 +1,6 @@
 # On The Map Sites website
 
-Websites for local businesses in Little Rock, North Little Rock, Maumelle and Conway, Arkansas.
+Websites for local businesses anywhere. Based in Little Rock, Arkansas.
 Plain HTML and CSS, no build step. `samples/` holds sample designs for **made-up** businesses, each labelled "Sample design".
 
 ## Where it's hosted
