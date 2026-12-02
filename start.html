@@ -99,15 +99,10 @@
       </fieldset>
 
       <fieldset>
-        <legend><span class="step">2</span>Your package</legend>
+        <legend><span class="step">2</span>Your website</legend>
         <div>
-          <p class="q">Which package would you like?</p>
-          <div class="choices">
-            <label><input type="radio" name="Package" value="Starter ($499)"> Starter: 1-page site ($499)</label>
-            <label><input type="radio" name="Package" value="Business ($999)"> Business: up to 6 pages ($999)</label>
-            <label><input type="radio" name="Package" value="Pro ($1,999+)"> Pro: booking or online ordering ($1,999+)</label>
-            <label><input type="radio" name="Package" value="Not sure"> Not sure yet</label>
-          </div>
+          <p class="note-box"><strong>Your website: $499, one time.</strong> Up to 5 pages, your Google Business Profile set up and linked, basic local SEO, tap-to-call and a contact form. Need online booking, ordering or more pages? Tell me in step 8 and I'll quote it first.</p>
+          <input type="hidden" name="Package" value="Website ($499)">
         </div>
         <div>
           <p class="q">Care plan (hosting, updates and small changes after launch)</p>
@@ -198,7 +193,7 @@
 
       <fieldset>
         <legend><span class="step">7</span>Extra requests <span class="opt">(optional)</span></legend>
-        <p class="hint" style="margin:0">Your wishes for the site. I'll fit in what your package covers, and if something
+        <p class="hint" style="margin:0">Your wishes for the site. I'll fit in what your website covers, and if something
           is beyond it, I'll tell you the price before doing anything.</p>
         <label>Pages or sections you'd like <input name="Extra: pages or sections" placeholder="e.g. a gallery of past jobs, an FAQ, a coupons page"></label>
         <label>Features you'd like <input name="Extra: features" placeholder="e.g. Spanish version, before/after photos, a 'Request a quote' button"></label>
@@ -209,7 +204,7 @@
 
       <fieldset>
         <legend><span class="step">8</span>Last bits</legend>
-        <label>Online booking, ordering or payments? <span class="hint">Pro package. Tell me what you use now (Square, Calendly, phone only…).</span>
+        <label>Online booking, ordering or payments? <span class="hint">Add-on, quoted before I do anything. Tell me what you use now (Square, Calendly, phone only…).</span>
           <textarea name="Booking or ordering" style="min-height:80px"></textarea></label>
         <label>Anything else I should know? <textarea name="Anything else" style="min-height:90px"></textarea></label>
         <label class="check"><input type="checkbox" name="Rights confirmed" value="Yes" required>
@@ -226,7 +221,7 @@
       <p class="lead" style="margin:0 auto 12px">I've got your information. Two steps left, whenever you're ready:</p>
       <ol class="muted" style="text-align:left;max-width:30em;margin:14px auto">
         <li><strong>Accept the service terms online</strong>: a short, plain-English page about what you get and how payment works</li>
-        <li><strong>Pay the deposit</strong> (half the price) and I start building</li>
+        <li><strong>Pay $499</strong> by secure Stripe link and I start building</li>
       </ol>
       <p><a class="btn" id="to-agreement" href="terms.html">Next: review the service terms</a></p>
       <p class="muted">Rather talk first? No problem. I'll call or text you within one business day, and I can show you a free preview before you commit to anything.
@@ -249,16 +244,15 @@
   var form = document.getElementById('intake'), KEY = 'otms-intake';
   var status = document.getElementById('status'), btn = document.getElementById('send');
 
-  // "Get started" buttons on the Pricing page pass the plan, e.g. start.html?package=business
+  // Links may pass ?care=monthly|yearly to pre-tick the care plan
   var q = new URLSearchParams(location.search);
-  var pick = {starter: 'Starter ($499)', business: 'Business ($999)', pro: 'Pro ($1,999+)'}[(q.get('package') || '').toLowerCase()];
-  var pickCare = {monthly: 'Monthly ($49/mo)', yearly: 'Yearly ($468/yr)'}[(q.get('care') || '').toLowerCase()];
+    var pickCare = {monthly: 'Monthly ($49/mo)', yearly: 'Yearly ($468/yr)'}[(q.get('care') || '').toLowerCase()];
 
   // Keep answers on this device while they type (so a long form is never lost).
   try {
     var saved = JSON.parse(localStorage.getItem(KEY) || '{}');
     Array.prototype.forEach.call(form.elements, function (el) {
-      if (!el.name || el.name === '_honey' || !(el.name in saved)) return;
+      if (!el.name || el.name === '_honey' || el.type === 'hidden' || !(el.name in saved)) return;
       if (el.type === 'radio') el.checked = saved[el.name] === el.value;
       else if (el.type === 'checkbox') el.checked = saved[el.name] === el.value;
       else el.value = saved[el.name];
@@ -274,7 +268,6 @@
     return out;
   }
   Array.prototype.forEach.call(form.elements, function (el) {
-    if (pick && el.name === 'Package') el.checked = el.value === pick;
     if (pickCare && el.name === 'Care plan') el.checked = el.value === pickCare;
   });
   form.addEventListener('input', function () { try { localStorage.setItem(KEY, JSON.stringify(answers())); } catch (e) {} });
@@ -302,7 +295,7 @@
       _captcha: 'false',
       _autoresponse: 'Thanks for choosing On The Map Sites! I got your information. ' +
         'Next steps, whenever you are ready: 1) review and accept the service terms at https://onthemapsites.github.io/terms.html ' +
-        '2) pay the deposit (half the price) and I start building. Nothing is owed until you accept the terms and pay the deposit. ' +
+        '2) pay $499 and I start building. Nothing is owed until you accept the terms and pay. ' +
         'Rather talk first? I will call or text you within one business day. ' +
         'Send your photos and logo any time by replying to this email or texting (502) 532-4061. - Joel Jefferson, On The Map Sites'
     }, a);
@@ -315,14 +308,12 @@
       if (String(d.success) !== 'true') throw new Error(d.message || 'not sent');
       try { localStorage.removeItem(KEY); } catch (e) {}
       // Hand their details to the service terms page (stays in this browser tab only)
-      var pk = (a['Package'] || '').split(' ')[0].toLowerCase();
       try {
         sessionStorage.setItem('otms-client', JSON.stringify({
           name: a['Owner name'] || '', business: a['Business legal name'] || '', address: a['Mailing address'] || '',
           phone: a['Your phone'] || '', email: a['email'] || '', care: a['Care plan'] || ''
         }));
       } catch (e) {}
-      if (['starter', 'business', 'pro'].indexOf(pk) > -1) document.getElementById('to-agreement').href = 'terms.html?package=' + pk;
       form.hidden = true;
       document.getElementById('thanks').hidden = false;
       window.scrollTo(0, 0);

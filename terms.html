@@ -66,16 +66,14 @@
     <p class="eyebrow no-print">Step 2 of 3 · Service terms</p>
     <h1 class="no-print">Review and accept the service terms</h1>
     <p class="lead no-print">Fill in your details and read the terms below. They're short and in plain English: what you get, what I need from you, and how payment works.
-      Then accept them at the bottom and pay the deposit, which is half the price. Questions first? Call or text <a href="tel:+15025324061">(502) 532-4061</a>.</p>
+      Then accept them at the bottom and pay for your website ($499). Questions first? Call or text <a href="tel:+15025324061">(502) 532-4061</a>.</p>
 
     <form id="details" novalidate>
       <fieldset>
         <legend>Your details</legend>
         <label>Package
           <select name="package" id="package">
-            <option value="starter">Starter: 1-page site, $499</option>
-            <option value="business">Business: up to 6 pages, $999</option>
-            <option value="pro">Pro: booking or online ordering, $1,999</option>
+            <option value="website">Website: up to 5 pages, $499</option>
           </select>
         </label>
         <div class="two">
@@ -112,15 +110,13 @@
 
       <h3>2. Price and payments</h3>
       <ul>
-        <li><strong>Total price:</strong> <span data-f="price"></span>.</li>
-        <li><strong>Deposit:</strong> half (<span data-f="deposit"></span>) before I start. I start once it's paid.</li>
-        <li><strong>The rest:</strong> the other half (<span data-f="deposit2"></span>) when you approve your site, <strong>before it goes live</strong>.</li>
+        <li><strong>Price:</strong> <span data-f="price"></span>, paid in full before I start building. I start once it's paid.</li>
         <li>You pay by card or bank transfer through a secure Stripe link or invoice.</li>
-        <li>The deposit is <strong>not refundable</strong> once I've started designing.</li>
+        <li>Your payment is <strong>not refundable</strong> once I've started building your site.</li>
       </ul>
 
       <h3>3. Timing</h3>
-      <p>I aim to send your first draft within <strong><span data-f="timeline"></span></strong> after I have your deposit <strong>and</strong>
+      <p>I aim to send your first draft within <strong><span data-f="timeline"></span></strong> after I have your payment <strong>and</strong>
         your content (logo, photos, services, prices, hours). If your content comes later, the date moves back.</p>
 
       <h3>4. Changes</h3>
@@ -133,7 +129,7 @@
         <li>Replies to my drafts within <strong>7 days</strong>.</li>
         <li>Your own <strong>web address</strong> (the .com, about $12–20 a year), registered <strong>in your name</strong> and paid by you.</li>
         <li><strong>Approving your finished site:</strong> when I send it, you have <strong>7 days</strong> to approve it or send one list of changes
-          (that counts as a round of changes). If you do neither, the site counts as approved and the rest of the payment is due. I'll remind you by email first.</li>
+          (that counts as a round of changes). If you do neither, the site counts as approved and I can launch it. I'll remind you by email first.</li>
       </ul>
 
       <h3>6. Who owns what</h3>
@@ -171,8 +167,8 @@
       </ul>
 
       <h3>9. Stopping early</h3>
-      <p>Either of us can stop the project by email. If you stop before launch, I keep the deposit, and finished work beyond the deposit is billed at
-        $50 an hour. If I stop before I've started, I refund your deposit. If I stop after I've started, I refund the part of the deposit I haven't
+      <p>Either of us can stop the project by email. If you stop after I've started building, I keep your payment and give you the work done so far.
+        If I stop before I've started, I refund your payment in full. If I stop after I've started, I refund the part of your payment I haven't
         earned yet (at $50 an hour) and give you the work done so far.</p>
 
       <h3>10. The small print</h3>
@@ -199,8 +195,7 @@
         <div class="summary">
           <div><span>Package</span><strong data-f="pkg"></strong></div>
           <div><span>Total price</span><strong data-f="price"></strong></div>
-          <div><span>Deposit to pay now (50%)</span><strong data-f="deposit"></strong></div>
-          <div><span>Due when you approve your site</span><strong data-f="deposit2"></strong></div>
+          <div><span>To pay now</span><strong data-f="deposit"></strong></div>
         </div>
         <label>Type your full name <input name="signature" id="signature" required autocomplete="name"></label>
         <label class="check"><input type="checkbox" id="agree1" required>
@@ -210,14 +205,14 @@
         <button class="btn" type="submit" id="send">Accept and continue</button>
         <p id="status" role="status" aria-live="polite"></p>
         <p class="muted" style="font-size:.9rem;margin:0">You'll get a copy of these terms by email. Nothing is charged when you accept:
-          you pay the deposit on the next screen.</p>
+          you pay on the next screen.</p>
       </fieldset>
     </form>
 
     <div id="paid-step" class="card no-print" hidden style="text-align:center">
       <h2>All set. Thank you! ✅</h2>
-      <p class="lead" style="margin:0 auto 14px">Last step: pay your deposit of <strong data-f="deposit"></strong>, and I'll start building.</p>
-      <p><a class="btn" id="pay" href="#" rel="noopener">Pay the deposit securely with Stripe</a></p>
+      <p class="lead" style="margin:0 auto 14px">Last step: pay <strong data-f="deposit"></strong> for your website, and I'll start building.</p>
+      <p><a class="btn" id="pay" href="#" rel="noopener">Pay securely with Stripe</a></p>
       <p class="muted">A copy of the terms is on its way to your email.
         <button class="btn ghost" type="button" onclick="window.print()" style="padding:8px 14px;font-size:.9rem">Print or save a copy</button></p>
       <p class="muted" style="font-size:.9rem">Have the care plan in mind? Nothing to pay for it now: it starts on your launch day, and I'll send you that link then.</p>
@@ -237,15 +232,9 @@
 <script>
 (function () {
   var PKG = {
-    starter: {name: 'Starter', price: 499, rounds: '2', timeline: '5 business days',
-      desc: 'a 1-page website with your services, photos and reviews, a Google map, a tap-to-call button and a contact form',
-      pay: 'https://buy.stripe.com/fZu14nem3fya5kd0ea0Ny00'},
-    business: {name: 'Business', price: 999, rounds: '2', timeline: '7–10 business days',
-      desc: 'a website of up to 6 pages (Home, Services, About, Gallery, Reviews, Contact), your Google Business Profile set up and linked, basic local SEO and Google Analytics visitor tracking, plus everything in Starter',
-      pay: 'https://buy.stripe.com/3cI28r5Px85IdQJ4uq0Ny02'},
-    pro: {name: 'Pro', price: 1999, rounds: '4', timeline: 'the time I confirm by email within 2 business days of you accepting these terms',
-      desc: 'a website with online booking, ordering or a quote form and a menu or blog you can update, plus everything in Business',
-      pay: 'https://buy.stripe.com/00w9ATem32Lo3c5f940Ny04'}
+    website: {name: 'Website', price: 499, rounds: '2', timeline: '7 business days',
+      desc: 'a website of up to 5 pages with your services, photos and reviews, your Google Business Profile set up and linked, basic local SEO, a Google map, a tap-to-call button and a contact form',
+      pay: 'https://buy.stripe.com/4gM4gz5Px0Dg8wp1ie0Ny08'}
   };
   var usd = function (n) { return '$' + n.toLocaleString('en-US', {minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2}); };
   var details = document.getElementById('details'), sign = document.getElementById('sign');
@@ -268,7 +257,7 @@
       set(k, v || {name: '[your name]', business: '[Business legal name]', address: '[address]', phone: '[phone]', email: '[email]'}[k]);
     });
     set('date', today); set('pkg', p.name); set('desc', p.desc); set('price', usd(p.price));
-    set('deposit', usd(p.price / 2)); set('deposit2', usd(p.price / 2)); set('timeline', p.timeline); set('rounds', p.rounds);
+    set('deposit', usd(p.price)); set('timeline', p.timeline); set('rounds', p.rounds);
   }
   details.addEventListener('input', render); sel.addEventListener('change', render); render();
 
@@ -305,10 +294,10 @@
         _subject: 'Terms accepted: ' + d.business.value.trim() + ' (' + p.name + ')',
         _template: 'box', _captcha: 'false',
         _autoresponse: 'Thanks! Here is your copy of the On The Map Sites service terms you accepted.\n\n' + text +
-          '\n\nLast step: pay your deposit (' + usd(p.price / 2) + ') with the secure Stripe link on the terms page. ' +
+          '\n\nLast step: pay for your website (' + usd(p.price) + ') with the secure Stripe link on the terms page. ' +
           'Questions? Reply to this email or call/text (502) 532-4061. - Joel Jefferson, On The Map Sites',
         'Package': p.name + ' (' + usd(p.price) + ')',
-        'Deposit due': usd(p.price / 2),
+        'Amount due': usd(p.price),
         'Client name': d.name.value.trim(), 'Title': d.title.value.trim(), 'Business legal name': d.business.value.trim(),
         'Address': d.address.value.trim(), 'Phone': d.phone.value.trim(), email: d.email.value.trim(),
         'Accepted by (typed name)': sig,

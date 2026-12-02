@@ -96,7 +96,7 @@ main > section:first-child:not(.hero):not(.home-hero) { background:
 .price-card.featured { border: 2px solid var(--btn); position: relative; box-shadow: var(--shadow-lg); }
 .badge { position: absolute; top: -13px; left: 24px; background: var(--btn); color: #fff; font-size: 0.72rem; font-weight: 800; padding: 4px 12px; border-radius: 999px; text-transform: uppercase; letter-spacing: 0.08em; }
 .price { font-size: 2.5rem; font-weight: 800; margin: 6px 0 2px; letter-spacing: -0.03em; }
-.price small { font-size: 1rem; font-weight: 600; color: var(--ink-soft); }
+.price small { font-size: 1rem; font-weight: 600; color: var(--ink-soft); margin-left: 4px; }
 .ticks { list-style: none; padding: 0; margin: 16px 0 22px; flex: 1; }
 .ticks li { padding: 6px 0 6px 28px; position: relative; }
 .ticks li::before { content: ""; position: absolute; left: 0; top: 12px; width: 16px; height: 9px; border-left: 3px solid var(--map); border-bottom: 3px solid var(--map); transform: rotate(-45deg); }
@@ -104,6 +104,10 @@ main > section:first-child:not(.hero):not(.home-hero) { background:
 .care .price { color: #fff; }
 .care .price small { color: #c9d1e3; }
 .care .muted { color: #c9d1e3; }
+.plan-single { max-width: 620px; margin: 0 auto; }
+.plan-single .btn { align-self: flex-start; }
+.small-note { font-size: .9rem; margin: 14px 0 0; }
+.opt-tag { font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; background: rgba(255,255,255,.14); padding: 3px 9px; border-radius: 999px; vertical-align: middle; }
 
 /* Portfolio */
 .work { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
