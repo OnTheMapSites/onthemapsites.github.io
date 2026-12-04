@@ -17,7 +17,8 @@
   }
   var io = new IntersectionObserver(function (entries) {
     entries.forEach(function (e) {
-      if (!e.isIntersecting) return;
+      // Reveal when on screen OR already scrolled past (fast scrolls and jump links skip the "on screen" moment).
+      if (!e.isIntersecting && e.boundingClientRect.top > 0) return;
       var el = e.target;
       el.classList.add('in');
       io.unobserve(el);
@@ -26,4 +27,13 @@
     });
   }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
   items.forEach(function (el) { io.observe(el); });
+  // Safety net: anything still hidden after the visitor has scrolled past it gets shown.
+  var sweep = function () {
+    var vh = window.innerHeight;
+    items.forEach(function (el) {
+      if (!el.classList.contains('in') && el.getBoundingClientRect().top < vh) { el.classList.add('in'); io.unobserve(el); }
+    });
+  };
+  var busy = false; window.addEventListener('scroll', function () { if (busy) return; busy = true; setTimeout(function () { busy = false; sweep(); }, 100); }, { passive: true });
+  window.addEventListener('load', sweep);
 })();

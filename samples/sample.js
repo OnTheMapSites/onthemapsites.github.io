@@ -30,11 +30,18 @@
   });
 
   var css = document.createElement('style');
-  css.textContent = '.sample-toast{position:fixed;left:50%;bottom:88px;transform:translate(-50%,20px);background:#111;color:#fff;padding:12px 18px;border-radius:12px;font:600 15px/1.4 system-ui,sans-serif;max-width:min(92vw,440px);text-align:center;opacity:0;pointer-events:none;transition:.25s;z-index:99;box-shadow:0 12px 30px -10px rgba(0,0,0,.5)}.sample-toast.show{opacity:1;transform:translate(-50%,0)}'
-    + '.js [data-rv]{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}'
+  css.textContent = '.sample-toast{position:fixed;left:50%;bottom:88px;transform:translate(-50%,20px);background:#111;color:#fff;padding:12px 18px;border-radius:12px;font:600 15px/1.4 system-ui,sans-serif;max-width:min(92vw,440px);text-align:center;opacity:0;pointer-events:none;transition:opacity .22s cubic-bezier(.2,.7,.2,1),transform .26s cubic-bezier(.34,1.56,.64,1);z-index:99;box-shadow:0 12px 30px -10px rgba(0,0,0,.5)}.sample-toast.show{opacity:1;transform:translate(-50%,0)}'
+    + '.js [data-rv]{opacity:0;transform:translateY(26px);transition:opacity .55s cubic-bezier(.2,.7,.2,1),transform .65s cubic-bezier(.34,1.3,.64,1);transition-delay:var(--d,0s)}'
     + '.js [data-rv="left"]{transform:translateX(-34px)}.js [data-rv="right"]{transform:translateX(34px)}.js [data-rv="zoom"]{transform:scale(.94)}'
+    + '@media (max-width:760px){.js [data-rv="left"],.js [data-rv="right"]{transform:translateY(26px)}}'
     + '.js [data-rv].in{opacity:1;transform:none}'
-    + '@media (prefers-reduced-motion:reduce){.js [data-rv]{opacity:1;transform:none;transition:none}}';
+    + '@media (prefers-reduced-motion:reduce){.js [data-rv]{opacity:1;transform:none;transition:none}}'
+    // Shared design-rule polish for every sample (On The Map Sites design rules, 2026-12-04)
+    + 'body{overflow-x:clip}html{-webkit-tap-highlight-color:rgb(0 0 0 / .08)}'
+    + 'h1,h2,h3{text-wrap:balance}p,li{text-wrap:pretty}[data-count]{font-variant-numeric:tabular-nums}'
+    + 'a,button,summary,label{touch-action:manipulation}'
+    + 'button:not(:disabled):active,.btn:active{transform:scale(.96,.94)!important;transition-duration:.08s!important}'
+    + '@media (prefers-reduced-motion:reduce){button:active,.btn:active{transform:none!important}}';
   document.head.appendChild(css);
 
   // Count-ups: <span data-count="212">212</span> (decimals allowed, e.g. 4.8)
@@ -58,11 +65,16 @@
   }
   var io = new IntersectionObserver(function (entries) {
     entries.forEach(function (e) {
-      if (!e.isIntersecting) return;
+      // also reveal things already scrolled past (fast scrolls / jump links)
+      if (!e.isIntersecting && e.boundingClientRect.top > 0) return;
       if (e.target.hasAttribute('data-count')) countUp(e.target); else e.target.classList.add('in');
       io.unobserve(e.target);
     });
   }, { rootMargin: '0px 0px -8% 0px', threshold: 0.1 });
   rv.forEach(function (el) { io.observe(el); });
   cn.forEach(function (el) { io.observe(el); });
+  // safety net: show anything still hidden once it's on or above the screen
+  var sweep = function () { var vh = innerHeight; rv.forEach(function (el) { if (!el.classList.contains('in') && el.getBoundingClientRect().top < vh) { el.classList.add('in'); io.unobserve(el); } }); };
+  var busy = false; addEventListener('scroll', function () { if (busy) return; busy = true; setTimeout(function () { busy = false; sweep(); }, 100); }, { passive: true });
+  addEventListener('load', sweep);
 })();
