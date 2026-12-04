@@ -291,3 +291,73 @@ main > section:first-child:not(.hero):not(.home-hero) { background: var(--paper)
 .cta-band { background: #c84520; }
 .cta-band::before { display: none; }
 .care { background: var(--night); }
+
+/* Display menu (shared component, web-business/display-settings) */
+/* Display settings menu (see display.js). Each site sets --dsp-bg, --dsp-ink, --dsp-line, --dsp-on, --dsp-on-ink. */
+.dsp-wrap{position:relative;display:inline-flex;align-items:center}
+.dsp-btn{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border-radius:8px;cursor:pointer;font:inherit;font-weight:700;font-size:14px;background:transparent;color:inherit;border:1px solid var(--dsp-line,rgb(0 0 0/.18));transition:transform 150ms ease-out,border-color .15s}
+.dsp-btn:active{transform:scale(.97)}
+.dsp-btn svg{flex:none}
+.dsp{position:absolute;right:0;top:calc(100% + 8px);z-index:200;width:min(300px,calc(100vw - 24px));background:var(--dsp-bg,#fff);color:var(--dsp-ink,#111);border:1px solid var(--dsp-line,rgb(0 0 0/.18));border-radius:10px;padding:14px 14px 10px;text-align:left;font-size:14px;line-height:1.3;font-weight:400;letter-spacing:normal;text-transform:none}
+.dsp[hidden]{display:none}
+.dsp-t{margin:0 0 10px;font-weight:800;font-size:15px}
+.dsp fieldset{border:0;margin:0 0 12px;padding:0;min-width:0}
+.dsp legend{font-weight:700;margin:0 0 6px;padding:0;font-size:13px}
+.dsp-seg{display:flex;border:1px solid var(--dsp-line,rgb(0 0 0/.18));border-radius:8px;overflow:hidden}
+.dsp-seg input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.dsp-seg label{flex:1;display:grid;place-items:center;min-height:40px;padding:6px 4px;cursor:pointer;font-weight:600;font-size:13.5px;color:inherit}
+.dsp-seg input+label~label{border-left:1px solid var(--dsp-line,rgb(0 0 0/.18))}
+.dsp-seg input:checked+label{background:var(--dsp-on,#111);color:var(--dsp-on-ink,#fff)}
+.dsp-seg input:focus-visible+label{outline:2px solid var(--dsp-on,#111);outline-offset:-4px}
+.dsp-n{margin:0;font-size:12.5px;opacity:.75}
+html[data-text="1"] body{zoom:1.125}
+html[data-text="2"] body{zoom:1.25}
+.reduce-motion *,.reduce-motion *::before,.reduce-motion *::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+.theme-switching *,.theme-switching *::before,.theme-switching *::after{transition:none!important}
+
+/* Dark theme + Display menu (2026-12-04, Joel: every site needs light/dark and accessibility options).
+   Auto follows the device; the Display menu can force light or dark. Mock-ups of client sites stay light. */
+:root { --dsp-bg: var(--card); --dsp-ink: var(--ink); --dsp-line: var(--line-strong); --dsp-on: var(--ink); --dsp-on-ink: #fff; color-scheme: light; }
+:root[data-theme="dark"] { --ink: #e9ecf3; --ink-soft: #aeb7ca; --paper: #0d1322; --card: #141c31; --night: #070c19; --night-2: #0b1226;
+  --line: rgb(233 236 243 / .12); --line-strong: rgb(233 236 243 / .24); --map: #5fd0bd; --map-light: #13302d; --pin-dark: #ff8a63;
+  --dsp-on-ink: #0d1322; color-scheme: dark; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --ink: #e9ecf3; --ink-soft: #aeb7ca; --paper: #0d1322; --card: #141c31; --night: #070c19; --night-2: #0b1226;
+  --line: rgb(233 236 243 / .12); --line-strong: rgb(233 236 243 / .24); --map: #5fd0bd; --map-light: #13302d; --pin-dark: #ff8a63;
+  --dsp-on-ink: #0d1322; color-scheme: dark; } }
+  :root[data-theme="dark"] .site-header { background: rgb(13 19 34 / .85); }
+  :root[data-theme="dark"] .site-header.scrolled { background: rgb(13 19 34 / .95); }
+  :root[data-theme="dark"] input, :root[data-theme="dark"] textarea, :root[data-theme="dark"] select, :root[data-theme="dark"] .chip span, :root[data-theme="dark"] .tl-num, :root[data-theme="dark"] .kind span { background: var(--card); color: var(--ink); }
+  :root[data-theme="dark"] .num, :root[data-theme="dark"] .how-list li > span, :root[data-theme="dark"] .tl-step.lit .tl-num, :root[data-theme="dark"] .chip input:checked + span, :root[data-theme="dark"] .skip { background: var(--ink); color: var(--paper); }
+  :root[data-theme="dark"] .btn.ghost:hover, :root[data-theme="dark"] .cta-band .btn:hover { background: var(--ink); color: var(--paper); }
+  :root[data-theme="dark"] .warn-box, :root[data-theme="dark"] .fill { color: #3d2e00; }
+  :root[data-theme="dark"] .warn-box a, :root[data-theme="dark"] .fill a { color: #7a2a10; }
+  :root[data-theme="dark"] .browser, :root[data-theme="dark"] .phone .site, :root[data-theme="dark"] .listing, :root[data-theme="dark"] .cmp-card, :root[data-theme="dark"] .float-chip, :root[data-theme="dark"] .ms, :root[data-theme="dark"] .search-demo, :root[data-theme="dark"] .area-map { --ink: #14213d; --ink-soft: #4a5672; --card: #ffffff; --paper: #fbfaf7; --line: rgb(20 33 61 / .12); --line-strong: rgb(20 33 61 / .2); --map: #1f7a6f; --map-light: #e6f4f1; --pin-dark: #c2401b; color: var(--ink); }
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .site-header { background: rgb(13 19 34 / .85); }
+    :root:not([data-theme="light"]) .site-header.scrolled { background: rgb(13 19 34 / .95); }
+    :root:not([data-theme="light"]) input,   :root:not([data-theme="light"]) textarea,   :root:not([data-theme="light"]) select,   :root:not([data-theme="light"]) .chip span,   :root:not([data-theme="light"]) .tl-num,   :root:not([data-theme="light"]) .kind span { background: var(--card); color: var(--ink); }
+    :root:not([data-theme="light"]) .num,   :root:not([data-theme="light"]) .how-list li > span,   :root:not([data-theme="light"]) .tl-step.lit .tl-num,   :root:not([data-theme="light"]) .chip input:checked + span,   :root:not([data-theme="light"]) .skip { background: var(--ink); color: var(--paper); }
+    :root:not([data-theme="light"]) .btn.ghost:hover,   :root:not([data-theme="light"]) .cta-band .btn:hover { background: var(--ink); color: var(--paper); }
+    :root:not([data-theme="light"]) .warn-box,   :root:not([data-theme="light"]) .fill { color: #3d2e00; }
+    :root:not([data-theme="light"]) .warn-box a,   :root:not([data-theme="light"]) .fill a { color: #7a2a10; }
+    :root:not([data-theme="light"]) .browser,   :root:not([data-theme="light"]) .phone .site,   :root:not([data-theme="light"]) .listing,   :root:not([data-theme="light"]) .cmp-card,   :root:not([data-theme="light"]) .float-chip,   :root:not([data-theme="light"]) .ms,   :root:not([data-theme="light"]) .search-demo,   :root:not([data-theme="light"]) .area-map { --ink: #14213d; --ink-soft: #4a5672; --card: #ffffff; --paper: #fbfaf7; --line: rgb(20 33 61 / .12); --line-strong: rgb(20 33 61 / .2); --map: #1f7a6f; --map-light: #e6f4f1; --pin-dark: #c2401b; color: var(--ink); }
+}
+html.hc { --ink-soft: var(--ink); --line: rgb(20 33 61 / .45); --line-strong: rgb(20 33 61 / .75); }
+html.hc[data-theme="dark"] { --line: rgb(233 236 243 / .5); --line-strong: rgb(233 236 243 / .8); }
+@media (prefers-color-scheme: dark) { html.hc:not([data-theme="light"]) { --line: rgb(233 236 243 / .5); --line-strong: rgb(233 236 243 / .8); } }
+html.hc a { text-decoration-thickness: 2px; }
+.reduce-motion [data-reveal] { opacity: 1 !important; transform: none !important; }
+.nav .dsp-wrap { margin-left: 6px; }
+.nav .dsp-btn { color: inherit; }
+.home .site-header:not(.scrolled) .dsp-btn { border-color: rgb(255 255 255 / .35); color: #fff; }
+@media (max-width: 600px) { .dsp-lbl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; } .nav .dsp-btn { padding: 0 11px; min-height: 44px; } }
+
+/* Dark theme: page-specific pieces (forms, client help, setup) */
+:root[data-theme="dark"] .step, :root[data-theme="dark"] .stepcard .n, :root[data-theme="dark"] .copy button, :root[data-theme="dark"] .jump a.main, :root[data-theme="dark"] .steps3 li::before { background: var(--ink); color: var(--paper); }
+:root[data-theme="dark"] .when label { background: var(--card); color: var(--ink); }
+:root[data-theme="dark"] .done-card { background: var(--card); border: 1px solid var(--line-strong); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .step, :root:not([data-theme="light"]) .stepcard .n, :root:not([data-theme="light"]) .copy button, :root:not([data-theme="light"]) .jump a.main, :root:not([data-theme="light"]) .steps3 li::before { background: var(--ink); color: var(--paper); }
+  :root:not([data-theme="light"]) .when label { background: var(--card); color: var(--ink); }
+  :root:not([data-theme="light"]) .done-card { background: var(--card); border: 1px solid var(--line-strong); }
+}

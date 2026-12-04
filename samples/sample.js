@@ -20,6 +20,17 @@
     badge.textContent = 'Sample site';
     brand.insertAdjacentElement('afterend', badge);
   }
+
+  /* Display menu (Theme, Text size, Contrast, Motion), same component as the main site. */
+  var dst = document.createElement('style'); dst.textContent = "/* Display settings menu (see display.js). Each site sets --dsp-bg, --dsp-ink, --dsp-line, --dsp-on, --dsp-on-ink. */\n.dsp-wrap{position:relative;display:inline-flex;align-items:center}\n.dsp-btn{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border-radius:8px;cursor:pointer;font:inherit;font-weight:700;font-size:14px;background:transparent;color:inherit;border:1px solid var(--dsp-line,rgb(0 0 0/.18));transition:transform 150ms ease-out,border-color .15s}\n.dsp-btn:active{transform:scale(.97)}\n.dsp-btn svg{flex:none}\n.dsp{position:absolute;right:0;top:calc(100% + 8px);z-index:200;width:min(300px,calc(100vw - 24px));background:var(--dsp-bg,#fff);color:var(--dsp-ink,#111);border:1px solid var(--dsp-line,rgb(0 0 0/.18));border-radius:10px;padding:14px 14px 10px;text-align:left;font-size:14px;line-height:1.3;font-weight:400;letter-spacing:normal;text-transform:none}\n.dsp[hidden]{display:none}\n.dsp-t{margin:0 0 10px;font-weight:800;font-size:15px}\n.dsp fieldset{border:0;margin:0 0 12px;padding:0;min-width:0}\n.dsp legend{font-weight:700;margin:0 0 6px;padding:0;font-size:13px}\n.dsp-seg{display:flex;border:1px solid var(--dsp-line,rgb(0 0 0/.18));border-radius:8px;overflow:hidden}\n.dsp-seg input{position:absolute;opacity:0;width:1px;height:1px;margin:0}\n.dsp-seg label{flex:1;display:grid;place-items:center;min-height:40px;padding:6px 4px;cursor:pointer;font-weight:600;font-size:13.5px;color:inherit}\n.dsp-seg input+label~label{border-left:1px solid var(--dsp-line,rgb(0 0 0/.18))}\n.dsp-seg input:checked+label{background:var(--dsp-on,#111);color:var(--dsp-on-ink,#fff)}\n.dsp-seg input:focus-visible+label{outline:2px solid var(--dsp-on,#111);outline-offset:-4px}\n.dsp-n{margin:0;font-size:12.5px;opacity:.75}\nhtml[data-text=\"1\"] body{zoom:1.125}\nhtml[data-text=\"2\"] body{zoom:1.25}\n.reduce-motion *,.reduce-motion *::before,.reduce-motion *::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}\n.theme-switching *,.theme-switching *::before,.theme-switching *::after{transition:none!important}\n.sample-bar{position:relative;z-index:60}.sample-bar .smp-dsp{position:static;margin-left:6px;vertical-align:middle}.sample-bar .smp-dsp .dsp{left:50%;right:auto;transform:translateX(-50%);top:calc(100% + 4px)}.smp-dsp .dsp-btn{min-height:32px;padding:0 10px;font-size:13px;background:#fff;color:#5c4400;border-color:rgb(92 68 0/.35)}:root{--dsp-bg:var(--surface,#fff);--dsp-ink:var(--ink,var(--brown-t,var(--brown,#111)));--dsp-line:rgb(127 127 127/.4);--dsp-on:var(--ink,var(--brown-t,var(--brown,#111)));--dsp-on-ink:var(--surface,#fff)}.reduce-motion [data-rv]{opacity:1!important;transform:none!important}";
+  document.head.appendChild(dst);
+  if (brand) {
+    var wrap = document.createElement('span'); wrap.className = 'dsp-wrap smp-dsp';
+    wrap.innerHTML = '<button class="dsp-btn" id="dsp-btn" type="button" aria-label="Display settings"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg><span class="dsp-lbl">Display</span></button>';
+    var bar = document.querySelector('.sample-bar');
+    if (bar) { bar.appendChild(document.createTextNode(' ')); bar.appendChild(wrap); } else { (badge || brand).insertAdjacentElement('afterend', wrap); }
+  }
+
   var timer;
   function show(msg) {
     toast.textContent = msg;
@@ -54,6 +65,7 @@
     // a wrong or missing field shakes (0,-10,10,-6,6,-3,0px over 360ms) and turns red; animated accordions
     + ':root{interpolate-size:allow-keywords}'
     + '.smp-badge{flex:none;align-self:center;margin:0 auto 0 10px;font:700 11px/1 system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#5c4400;background:#fff3cd;border:1px solid rgb(92 68 0/.25);border-radius:6px;padding:5px 7px;white-space:nowrap}'
+    + '@media (max-width:600px){header .wrap,#hdr .wrap{position:relative}.smp-badge{position:absolute;left:18px;bottom:-11px;margin:0;z-index:5;font-size:10px;padding:3px 6px;pointer-events:none}}'
     + '.btn,button{transition:transform 150ms ease-out,background .2s,color .2s,border-color .2s,box-shadow .2s}'
     + 'button:not(:disabled):active,.btn:active{transform:scale(.97)!important}'
     + '.js [data-rv]:not(.in):not([data-rv="left"]):not([data-rv="right"]){transform:scale(.97)}'
@@ -103,3 +115,58 @@
   var busy = false; addEventListener('scroll', function () { if (busy) return; busy = true; setTimeout(function () { busy = false; sweep(); }, 100); }, { passive: true });
   addEventListener('load', sweep);
 })();
+
+/* Display settings menu shared by Joel's sites (2026-12-04): Theme (Auto/Light/Dark), Text size, Contrast, Motion.
+   Saved in localStorage; applied on <html>: data-theme="light|dark", data-text="1|2", .hc, .reduce-motion.
+   Usage: put HEAD_SNIPPET (below, as an inline <script> in <head>) on every page so nothing flashes, then
+   DisplaySettings.build(buttonElement). The button must sit inside an element with class "dsp-wrap". */
+(function () {
+  var R = document.documentElement;
+  function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function set(k, v) { try { if (v) localStorage.setItem(k, v); else localStorage.removeItem(k); } catch (e) {} }
+  function apply() {
+    R.classList.add('theme-switching');
+    var t = get('theme'); if (t) R.setAttribute('data-theme', t); else R.removeAttribute('data-theme');
+    var x = get('a11y-text'); if (x) R.setAttribute('data-text', x); else R.removeAttribute('data-text');
+    R.classList.toggle('reduce-motion', get('a11y-motion') === 'reduce');
+    R.classList.toggle('hc', get('a11y-contrast') === 'high');
+    if (document.body) getComputedStyle(document.body).color;
+    setTimeout(function () { R.classList.remove('theme-switching'); }, 1);
+  }
+  var GROUPS = [
+    ['theme', 'Theme', [['', 'Auto'], ['light', 'Light'], ['dark', 'Dark']]],
+    ['a11y-text', 'Text size', [['', 'Standard'], ['1', 'Large'], ['2', 'Larger']]],
+    ['a11y-contrast', 'Contrast', [['', 'Standard'], ['high', 'High']]],
+    ['a11y-motion', 'Motion', [['', 'Auto'], ['reduce', 'Reduce']]]
+  ];
+  function build(btn) {
+    if (!btn) return;
+    var p = document.createElement('div');
+    p.className = 'dsp'; p.id = 'dsp'; p.hidden = true;
+    p.setAttribute('role', 'dialog'); p.setAttribute('aria-label', 'Display settings');
+    var h = '<p class="dsp-t">Display</p>';
+    GROUPS.forEach(function (g) {
+      h += '<fieldset><legend>' + g[1] + '</legend><div class="dsp-seg">';
+      g[2].forEach(function (o) {
+        var id = 'dsp-' + g[0] + '-' + (o[0] || 'auto');
+        h += '<input type="radio" name="' + g[0] + '" id="' + id + '" value="' + o[0] + '"' +
+             ((get(g[0]) || '') === o[0] ? ' checked' : '') + '><label for="' + id + '">' + o[1] + '</label>';
+      });
+      h += '</div></fieldset>';
+    });
+    h += '<p class="dsp-n">Auto follows your device settings.</p>';
+    p.innerHTML = h;
+    p.addEventListener('change', function (e) { set(e.target.name, e.target.value); apply(); });
+    btn.parentNode.appendChild(p);
+    btn.setAttribute('aria-haspopup', 'dialog'); btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-controls', 'dsp');
+    function open(o) {
+      p.hidden = !o; btn.setAttribute('aria-expanded', o ? 'true' : 'false');
+      if (o) { var c = p.querySelector('input:checked'); if (c) c.focus(); }
+    }
+    btn.addEventListener('click', function (e) { e.stopPropagation(); open(p.hidden); });
+    document.addEventListener('click', function (e) { if (!p.hidden && !p.contains(e.target)) open(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !p.hidden) { open(false); btn.focus(); } });
+  }
+  window.DisplaySettings = { apply: apply, build: build };
+})();
+if (document.getElementById('dsp-btn')) DisplaySettings.build(document.getElementById('dsp-btn'));
