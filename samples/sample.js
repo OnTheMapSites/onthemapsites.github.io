@@ -10,6 +10,16 @@
   toast.className = 'sample-toast';
   toast.setAttribute('role', 'status');
   document.body.appendChild(toast);
+
+  /* A "Sample site" badge beside the logo stays in the header the whole way down the page,
+     so nobody mistakes the made-up business (or its reviews) for a real one. */
+  var brand = document.querySelector('header .brand, header .logo, #hdr .logo, .brand, .logo');
+  if (brand) {
+    var badge = document.createElement('span');
+    badge.className = 'smp-badge';
+    badge.textContent = 'Sample site';
+    brand.insertAdjacentElement('afterend', badge);
+  }
   var timer;
   function show(msg) {
     toast.textContent = msg;
@@ -43,6 +53,7 @@
     // Joel's animation rules (2026-12-04): entrances from scale .97 + opacity 0; buttons press to .97 over 150ms ease-out;
     // a wrong or missing field shakes (0,-10,10,-6,6,-3,0px over 360ms) and turns red; animated accordions
     + ':root{interpolate-size:allow-keywords}'
+    + '.smp-badge{flex:none;align-self:center;margin:0 auto 0 10px;font:700 11px/1 system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#5c4400;background:#fff3cd;border:1px solid rgb(92 68 0/.25);border-radius:6px;padding:5px 7px;white-space:nowrap}'
     + '.btn,button{transition:transform 150ms ease-out,background .2s,color .2s,border-color .2s,box-shadow .2s}'
     + 'button:not(:disabled):active,.btn:active{transform:scale(.97)!important}'
     + '.js [data-rv]:not(.in):not([data-rv="left"]):not([data-rv="right"]){transform:scale(.97)}'
