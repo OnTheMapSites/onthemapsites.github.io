@@ -217,8 +217,8 @@
   .seasons { background:#0e241a; color:#fff; }
   .seasons .head p { color:#a9c2b3; }
   .track { position:relative; margin:0 0 30px; }
-  .track .bar { height:8px; border-radius:99px; background:linear-gradient(90deg, #7fc8a9 0 16.6%, #9ad06b 16.6% 41.6%, #ffb703 41.6% 66.6%, #e07a3f 66.6% 91.6%, #7fc8a9 91.6%); position:relative; opacity:.9; }
-  .track i { position:absolute; top:50%; left:var(--at,0%); width:22px; height:22px; margin:-11px 0 0 -11px; border-radius:50%; background:#fff; border:5px solid var(--sun); box-shadow:0 0 0 8px rgba(255,183,3,.18); transition:left 1.6s cubic-bezier(.3,.8,.3,1); }
+  .track .bar { height:8px; border-radius:99px; background:linear-gradient(90deg, #7fc8a9 0 16.6%, #9ad06b 16.6% 41.6%, #ffb703 41.6% 66.6%, #e07a3f 66.6% 91.6%, #7fc8a9 91.6%); position:relative; opacity:.9; container-type:inline-size; }
+  .track i { position:absolute; top:50%; left:0; transform:translateX(calc(var(--atn, 0) * 1cqw)); width:22px; height:22px; margin:-11px 0 0 -11px; border-radius:50%; background:#fff; border:5px solid var(--sun); box-shadow:0 0 0 8px rgba(255,183,3,.18); transition:transform 1.6s cubic-bezier(.3,.8,.3,1); }
   .track i::after { content:attr(data-l); position:absolute; bottom:24px; left:50%; transform:translateX(-50%); white-space:nowrap; background:var(--sun); color:var(--ink); font-weight:800; font-size:.8rem; padding:4px 10px; border-radius:999px; font-style:normal; }
   .months { display:flex; justify-content:space-between; color:#7e9a8a; font-size:.8rem; font-weight:600; margin-top:10px; }
   .sea { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
@@ -502,7 +502,7 @@
   <a class="btn call2" href="tel:+15015550142">Call now</a>
   <a class="btn sun" href="#quote">Free quote</a>
 </div>
-<script src="../sample.js?v=20261205"></script>
+<script src="../sample.js?v=20261205b"></script>
 <script>
 (function () {
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -607,7 +607,7 @@
     io.observe(el);
   }
   onView(yard, mow);
-  onView(marker, function () { marker.style.setProperty('--at', (doy / 365 * 100).toFixed(1) + '%'); });
+  onView(marker, function () { marker.style.setProperty('--atn', (doy / 365 * 100).toFixed(1)); });
   onView(cmp, function () {
     if (reduce) return;
     var keys = [50, 22, 78, 50], k = 0, t0 = null;

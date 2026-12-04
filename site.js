@@ -38,3 +38,11 @@
   window.addEventListener('load', sweep);
 })();
 
+/* A missing or wrong form field shakes and turns red (native validation), and clears as soon as it's edited. */
+document.addEventListener('invalid', function (e) {
+  var f = e.target; f.classList.remove('bad'); void f.offsetWidth; f.classList.add('bad'); f.setAttribute('aria-invalid', 'true');
+}, true);
+document.addEventListener('input', function (e) {
+  var f = e.target; if (f.classList && f.classList.contains('bad')) { f.classList.remove('bad'); f.removeAttribute('aria-invalid'); }
+}, true);
+

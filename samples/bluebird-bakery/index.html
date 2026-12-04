@@ -136,7 +136,7 @@
   .tabs { display:flex; justify-content:center; gap:4px; margin:0 auto 38px; position:relative; background:#f4ebdd; border-radius:999px; padding:6px; width:max-content; max-width:100%; }
   .tabs button { position:relative; z-index:1; font:inherit; font-weight:700; border:0; background:transparent; color:var(--cocoa); padding:10px 20px; border-radius:999px; cursor:pointer; transition:color .3s; }
   .tabs button[aria-selected="true"] { color:#fff; }
-  .tabs .pill { position:absolute; z-index:0; top:6px; bottom:6px; left:6px; border-radius:999px; background:var(--brown); transition:left .28s cubic-bezier(.34,1.4,.64,1), width .28s cubic-bezier(.34,1.4,.64,1); }
+  .tabs .pill { position:absolute; z-index:0; top:6px; bottom:6px; left:0; border-radius:999px; background:var(--brown); transition:transform .28s cubic-bezier(.34,1.4,.64,1), width .28s cubic-bezier(.34,1.4,.64,1); }
   .panel { max-width:860px; margin:0 auto; display:grid; grid-template-columns:1fr 1fr; gap:4px 50px; }
   .panel[hidden] { display:none; }
   .panel .item { animation:fade .45s both; }
@@ -532,7 +532,7 @@
 </div>
 
 <script src="../sheet-content.js?v=20261204"></script>
-<script src="../sample.js?v=20261205"></script>
+<script src="../sample.js?v=20261205b"></script>
 <script>
 (function () {
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -663,7 +663,7 @@
     wireTabs();
   }
   var tabs = [], pillEl;
-  function movePill(t) { if (t && pillEl) { pillEl.style.left = t.offsetLeft + 'px'; pillEl.style.width = t.offsetWidth + 'px'; } }
+  function movePill(t) { if (t && pillEl) { pillEl.style.transform = 'translateX(' + t.offsetLeft + 'px)'; pillEl.style.width = t.offsetWidth + 'px'; } }
   function select(t) {
     tabs.forEach(function (x) {
       var on = x === t;

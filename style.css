@@ -191,7 +191,7 @@ textarea { min-height: 130px; resize: vertical; }
 .towns li::before { content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--pin); margin-right: 8px; vertical-align: middle; }
 
 /* Scroll reveal (only when JS is running) */
-.js [data-reveal] { opacity: 0; transform: translateY(22px); transition: opacity .55s var(--ease), transform .6s var(--spring); transition-delay: var(--d, 0s); }
+.js [data-reveal] { opacity: 0; transform: scale(.97); transition: opacity .55s var(--ease), transform .6s var(--spring); transition-delay: var(--d, 0s); }
 .js [data-reveal].in { opacity: 1; transform: none; }
 .js [data-reveal].done { transition: transform var(--ui) var(--spring), box-shadow var(--ui) var(--ease), border-color var(--ui); }
 
@@ -242,9 +242,9 @@ main:focus { outline: none; }
    actions and pins only), flat surfaces separated by hairlines, ONE shadow tier for things that float, photo-first
    sample cards, a pill search bar ending in an accent "orb". The unfolding map stays the single signature moment. */
 :root { --float: 0 0 0 1px rgb(0 0 0 / .02), 0 2px 6px rgb(0 0 0 / .04), 0 4px 8px rgb(0 0 0 / .1); --r-ctl: 10px; }
-.btn, .nav a.btn { border-radius: var(--r-ctl); box-shadow: none; }
+.btn, .nav a.btn { border-radius: var(--r-ctl); box-shadow: none; transition: transform 150ms ease-out, background var(--fast), color var(--fast), border-color var(--fast), box-shadow var(--fast); }
 .btn:hover { transform: none; box-shadow: var(--float); }
-.btn:active { transform: scale(.97, .95); box-shadow: none; }
+.btn:active { transform: scale(.97); box-shadow: none; transition-duration: 150ms; }
 .btn.ghost { border-width: 1.5px; }
 .card { box-shadow: none; }
 .card:hover, .grid-3 > .card:hover { transform: none; box-shadow: var(--float); }
@@ -265,4 +265,11 @@ details, details[open] { box-shadow: none; }
   .home .work::-webkit-scrollbar { display: none; }
   .home .work > .work-card { flex: 0 0 84%; scroll-snap-align: center; }
 }
-@media (prefers-reduced-motion: reduce) { .btn:active { transform: none; } }
+/* Joel's animation rules: animated accordions; a missing/wrong field shakes and turns red */
+:root { interpolate-size: allow-keywords; }
+details::details-content { height: 0; overflow: clip; transition: height .25s ease-out, content-visibility .25s allow-discrete; }
+details[open]::details-content { height: auto; }
+@keyframes shake { 0%, 100% { transform: translateX(0); } 16% { transform: translateX(-10px); } 33% { transform: translateX(10px); } 50% { transform: translateX(-6px); } 66% { transform: translateX(6px); } 83% { transform: translateX(-3px); } }
+.missing, .bad { animation: shake 360ms ease-out; border-color: #c13515 !important; }
+.bad { outline: 3px solid #fbd9cc; }
+@media (prefers-reduced-motion: reduce) { .btn:active { transform: none; } .missing, .bad { animation: none; } details::details-content { transition: none; } }

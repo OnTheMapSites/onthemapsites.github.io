@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="style.css?v=20261205c">
+<link rel="stylesheet" href="style.css?v=20261205d">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23e4572e' d='M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7z'/%3E%3Ccircle cx='12' cy='9' r='2.6' fill='%23fff'/%3E%3C/svg%3E">
 <style>
   .req { max-width: 760px; margin: 0 auto; }
@@ -209,8 +209,8 @@
     var missing = Array.prototype.filter.call(form.querySelectorAll('[required]'), function (el) { return !el.value.trim(); });
     if (form.elements.email.value && !/^\S+@\S+\.\S+$/.test(form.elements.email.value)) missing.push(form.elements.email);
     var noType = !form.querySelector('[name=Type]:checked');
-    missing.forEach(function (el) { el.classList.add('missing'); });
-    if (noType) document.getElementById('kinds').classList.add('missing');
+    missing.forEach(function (el) { void el.offsetWidth; el.classList.add('missing'); });
+    if (noType) { var k = document.getElementById('kinds'); void k.offsetWidth; k.classList.add('missing'); }
     if (missing.length || noType) {
       status.textContent = noType && !missing.length ? 'Please pick what kind of change it is.' : 'Please fill in the highlighted boxes first.';
       (missing[0] || form.querySelector('[name=Type]')).focus();
@@ -266,6 +266,6 @@
   });
 })();
 </script>
-<script src="site.js?v=20261205c" defer></script>
+<script src="site.js?v=20261205d" defer></script>
 </body>
 </html>
