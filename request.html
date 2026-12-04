@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="style.css?v=20261205d">
+<link rel="stylesheet" href="style.css?v=20261205e">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23e4572e' d='M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7z'/%3E%3Ccircle cx='12' cy='9' r='2.6' fill='%23fff'/%3E%3C/svg%3E">
 <style>
   .req { max-width: 760px; margin: 0 auto; }
@@ -30,10 +30,9 @@
   .kind { position: relative; display: block; cursor: pointer; }
   .kind input { position: absolute; opacity: 0; width: 1px; height: 1px; }
   .kind span { display: flex; flex-direction: column; gap: 4px; height: 100%; border: 2px solid var(--line); border-radius: 14px; padding: 14px; background: #fff; transition: border-color .2s, box-shadow .2s, transform .2s; }
-  .kind span b { font-size: 1.4rem; line-height: 1; }
   .kind span strong { font-size: .97rem; }
   .kind span small { color: var(--ink-soft); font-size: .84rem; line-height: 1.35; }
-  .kind:hover span { transform: translateY(-2px); }
+  .kind:hover span { border-color: var(--line-strong); }
   .kind input:checked + span { border-color: var(--map); box-shadow: 0 10px 24px -16px rgba(31,122,111,.8); background: var(--map-light); }
   .kind input:focus-visible + span { outline: 3px solid var(--map-bright); outline-offset: 2px; }
   .note-box { background: var(--map-light); border-radius: 10px; padding: 12px 14px; font-size: .92rem; margin: 0; }
@@ -94,12 +93,12 @@
       <fieldset>
         <legend><span class="step">2</span>What kind of change?</legend>
         <div class="kinds" id="kinds" role="radiogroup" aria-label="What kind of change">
-          <label class="kind"><input type="radio" name="Type" value="Hours or holiday notice"><span><b aria-hidden="true">🕒</b><strong>Hours or closures</strong><small>New hours, holidays, vacation</small></span></label>
-          <label class="kind"><input type="radio" name="Type" value="Prices or services"><span><b aria-hidden="true">🏷️</b><strong>Prices or services</strong><small>Add, remove or reprice</small></span></label>
-          <label class="kind"><input type="radio" name="Type" value="Photos"><span><b aria-hidden="true">📷</b><strong>Photos</strong><small>Add or swap pictures</small></span></label>
-          <label class="kind"><input type="radio" name="Type" value="Words or menu"><span><b aria-hidden="true">✏️</b><strong>Words or menu</strong><small>Text, specials, typos</small></span></label>
-          <label class="kind"><input type="radio" name="Type" value="Something is broken"><span><b aria-hidden="true">⚠️</b><strong>Something's broken</strong><small>A button, form or page isn't working</small></span></label>
-          <label class="kind"><input type="radio" name="Type" value="Something bigger"><span><b aria-hidden="true">✨</b><strong>Something bigger</strong><small>New page, booking, a new feature</small></span></label>
+          <label class="kind"><input type="radio" name="Type" value="Hours or holiday notice"><span><strong>Hours or closures</strong><small>New hours, holidays, vacation</small></span></label>
+          <label class="kind"><input type="radio" name="Type" value="Prices or services"><span><strong>Prices or services</strong><small>Add, remove or reprice</small></span></label>
+          <label class="kind"><input type="radio" name="Type" value="Photos"><span><strong>Photos</strong><small>Add or swap pictures</small></span></label>
+          <label class="kind"><input type="radio" name="Type" value="Words or menu"><span><strong>Words or menu</strong><small>Text, specials, typos</small></span></label>
+          <label class="kind"><input type="radio" name="Type" value="Something is broken"><span><strong>Something's broken</strong><small>A button, form or page isn't working</small></span></label>
+          <label class="kind"><input type="radio" name="Type" value="Something bigger"><span><strong>Something bigger</strong><small>New page, booking, a new feature</small></span></label>
         </div>
         <p class="note-box" id="kind-note" hidden></p>
       </fieldset>
@@ -128,7 +127,7 @@
     </form>
 
     <div id="thanks" class="card done" hidden>
-      <h2>Got it, thank you! 👍</h2>
+      <h2>Got it, thank you.</h2>
       <p class="lead" style="margin:0 auto">Your request is in. You'll get a confirmation email now, and another when the change is live.</p>
       <div class="sum" id="sum"></div>
       <p class="muted" id="thanks-extra"></p>
@@ -266,6 +265,6 @@
   });
 })();
 </script>
-<script src="site.js?v=20261205d" defer></script>
+<script src="site.js?v=20261205e" defer></script>
 </body>
 </html>

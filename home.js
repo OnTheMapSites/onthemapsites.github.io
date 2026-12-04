@@ -36,7 +36,7 @@
 
   function siteHTML(d, name, town) {
     var svc = d.svc.map(function (s) {
-      return '<div class="ms-svc"><i>✓</i><b>' + esc(s[0]) + '</b><span>' + esc(s[1]) + '</span></div>';
+      return '<div class="ms-svc"><b>' + esc(s[0]) + '</b><span>' + esc(s[1]) + '</span></div>';
     }).join('');
     return '<div class="ms-nav"><span class="ms-logo"><i></i><span data-f="name">' + esc(name) + '</span></span>' +
       '<span class="ms-links"><em></em><em></em><em></em></span><span class="ms-call">Call</span></div>' +

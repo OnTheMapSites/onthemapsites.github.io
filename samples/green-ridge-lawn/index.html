@@ -229,7 +229,7 @@
   .sea h3 { margin:12px 0 0; font-size:1.3rem; }
   .sea small { color:#7e9a8a; font-weight:600; }
   .sea ul { margin:14px 0 0; padding:0; list-style:none; display:grid; gap:8px; color:#cfe5d7; font-size:.97rem; }
-  .sea li { display:flex; gap:8px; } .sea li::before { content:"✓"; color:var(--sun); font-weight:800; }
+  .sea li { display:flex; gap:8px; } .sea li::before { content:""; flex:none; width:6px; height:6px; margin-top:.6em; border-radius:1px; background:var(--sun); }
   @media (max-width:900px) {
     .slot { display:none; }
     .est-grid { grid-template-columns:1fr; }
@@ -427,10 +427,10 @@
       <div class="months" aria-hidden="true"><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span></div>
     </div>
     <div class="sea">
-      <article data-s="spring" data-rv style="--d:0s"><div class="em" aria-hidden="true">🌱</div><h3>Spring</h3><small>March – May</small><ul><li>Pre-emergent weed control</li><li>First mows of the year</li><li>Fresh mulch in every bed</li></ul></article>
-      <article data-s="summer" data-rv style="--d:.1s"><div class="em" aria-hidden="true">☀️</div><h3>Summer</h3><small>June – August</small><ul><li>Weekly mowing, same day</li><li>Hedge and shrub shaping</li><li>Heat-smart cutting height</li></ul></article>
-      <article data-s="fall" data-rv style="--d:.2s"><div class="em" aria-hidden="true">🍂</div><h3>Fall</h3><small>September – November</small><ul><li>Aeration and overseeding</li><li>Leaf clean-ups, hauled away</li><li>Last feed before winter</li></ul></article>
-      <article data-s="winter" data-rv style="--d:.3s"><div class="em" aria-hidden="true">❄️</div><h3>Winter</h3><small>December – February</small><ul><li>Storm and limb clean-ups</li><li>Pruning while plants rest</li><li>Plan next year's yard</li></ul></article>
+      <article data-s="spring" data-rv style="--d:0s"><h3>Spring</h3><small>March – May</small><ul><li>Pre-emergent weed control</li><li>First mows of the year</li><li>Fresh mulch in every bed</li></ul></article>
+      <article data-s="summer" data-rv style="--d:.1s"><h3>Summer</h3><small>June – August</small><ul><li>Weekly mowing, same day</li><li>Hedge and shrub shaping</li><li>Heat-smart cutting height</li></ul></article>
+      <article data-s="fall" data-rv style="--d:.2s"><h3>Fall</h3><small>September – November</small><ul><li>Aeration and overseeding</li><li>Leaf clean-ups, hauled away</li><li>Last feed before winter</li></ul></article>
+      <article data-s="winter" data-rv style="--d:.3s"><h3>Winter</h3><small>December – February</small><ul><li>Storm and limb clean-ups</li><li>Pruning while plants rest</li><li>Plan next year's yard</li></ul></article>
     </div>
   </div>
 </section>

@@ -15,7 +15,7 @@
   --btn: #c84520;        /* button orange, passes contrast with white text */
   --btn-dark: #a3361a;
   --map-light: #e6f4f1;
-  --radius: 16px;
+  --radius: 10px;
   --max: 1140px;
   --shadow-sm: 0 1px 2px rgba(20,33,61,.06), 0 4px 14px -6px rgba(20,33,61,.12);
   --shadow-lg: 0 30px 60px -30px rgba(11,21,48,.45), 0 12px 24px -16px rgba(11,21,48,.25);
@@ -81,7 +81,7 @@ a[href^="tel:"] { white-space: nowrap; }
 .btn.ghost { background: transparent; color: var(--ink); border: 2px solid var(--ink); box-shadow: none; padding: 12px 22px; }
 .btn.ghost:hover { background: var(--ink); color: #fff; }
 .btn .arrow { transition: transform var(--ui) var(--spring); }
-.btn:hover .arrow { transform: translateX(4px); }   /* secondary action backing up the hover */
+
 .nav .btn { padding: 8px 16px; min-height: 40px; box-shadow: none; }
 .nav .btn:hover { transform: none; }
 
@@ -124,8 +124,8 @@ main > section:first-child:not(.hero):not(.home-hero) { background:
 .price { font-size: 2.5rem; font-weight: 800; margin: 6px 0 2px; letter-spacing: -0.03em; }
 .price small { font-size: 1rem; font-weight: 600; color: var(--ink-soft); margin-left: 4px; }
 .ticks { list-style: none; padding: 0; margin: 16px 0 22px; flex: 1; }
-.ticks li { padding: 6px 0 6px 28px; position: relative; }
-.ticks li::before { content: ""; position: absolute; left: 0; top: 12px; width: 16px; height: 9px; border-left: 3px solid var(--map); border-bottom: 3px solid var(--map); transform: rotate(-45deg); }
+.ticks li { padding: 6px 0 6px 22px; position: relative; }
+.ticks li::before { content: ""; position: absolute; left: 4px; top: 16px; width: 7px; height: 7px; border-radius: 1px; background: var(--map); }
 .care { display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: center; background: linear-gradient(135deg, var(--night) 0%, var(--night-2) 60%, #153a4a 100%); background: linear-gradient(135deg in oklch, var(--night) 0%, var(--night-2) 60%, #153a4a 100%); color: #fff; border-radius: var(--radius); padding: 34px; margin-top: 28px; box-shadow: var(--shadow-lg); }
 .care .price { color: #fff; }
 .care .price small { color: #c9d1e3; }
@@ -273,3 +273,21 @@ details[open]::details-content { height: auto; }
 .missing, .bad { animation: shake 360ms ease-out; border-color: #c13515 !important; }
 .bad { outline: 3px solid #fbd9cc; }
 @media (prefers-reduced-motion: reduce) { .btn:active { transform: none; } .missing, .bad { animation: none; } details::details-content { transition: none; } }
+
+/* Joel's "30 signs a site looks vibecoded" (2026-12-04): no drop shadows, no hover lifts, no animated arrows,
+   tight radius, no checkmark bullets, no emoji icons. Depth comes from hairlines and tone, hover only changes colour. */
+:root { --shadow-sm: none; --shadow-lg: none; --float: 0 0 0 1px var(--line-strong); }
+.btn, .btn:hover, .cta-band .btn, .site-header.scrolled { box-shadow: none; }
+.btn:hover, .card:hover, .grid-3 > .card:hover, .work-card:hover { transform: none; box-shadow: none; }
+.card:hover { border-color: var(--line-strong); }
+.site-header.scrolled { border-bottom: 1px solid var(--line); }
+.price-card.featured { box-shadow: none; }
+details[open] { box-shadow: none; }
+.btn:active { transform: scale(.97); }
+.work-card:hover .work-thumb img { transform: none; }
+.price-card, details, .work-thumb { border-radius: 10px; }
+/* No grid backdrops, glow orbs or gradient fills (vibecoded list #1, #22, #23) */
+main > section:first-child:not(.hero):not(.home-hero) { background: var(--paper); border-bottom: 1px solid var(--line); }
+.cta-band { background: #c84520; }
+.cta-band::before { display: none; }
+.care { background: var(--night); }
