@@ -40,8 +40,14 @@
     + 'body{overflow-x:clip}html{-webkit-tap-highlight-color:rgb(0 0 0 / .08)}'
     + 'h1,h2,h3{text-wrap:balance}p,li{text-wrap:pretty}[data-count]{font-variant-numeric:tabular-nums}'
     + 'a,button,summary,label{touch-action:manipulation}'
-    + 'button:not(:disabled):active,.btn:active{transform:scale(.96,.94)!important;transition-duration:.08s!important}'
-    + '@media (prefers-reduced-motion:reduce){button:active,.btn:active{transform:none!important}}';
+    // Visible layer: buttons sit on a solid base and press into it (squash), stretch on hover, cards swing in on an arc
+    + '.btn{box-shadow:0 4px 0 rgb(0 0 0 / .24),0 12px 20px -12px rgb(0 0 0 / .45);transition:transform .26s cubic-bezier(.34,1.56,.64,1),box-shadow .2s,background .2s,color .2s}'
+    + '@keyframes smp-boing{0%{transform:translateY(0) scale(1)}30%{transform:translateY(-3px) scale(1.06,.93)}55%{transform:translateY(-2px) scale(.98,1.04)}100%{transform:translateY(-2px) scale(1)}}'
+    + '@media (hover:hover){.btn:hover{animation:smp-boing .45s cubic-bezier(.2,.7,.2,1) both;box-shadow:0 6px 0 rgb(0 0 0 / .24),0 16px 24px -12px rgb(0 0 0 / .45)}}'
+    + 'button:not(:disabled):active{transform:scale(.96,.94)!important;transition-duration:.08s!important}'
+    + '.btn:active{animation:none!important;transform:translateY(3px) scale(1.04,.92)!important;box-shadow:0 1px 0 rgb(0 0 0 / .24)!important;transition-duration:.07s!important}'
+    + '.js [data-rv]:not(.in):not([data-rv="left"]):not([data-rv="right"]):not([data-rv="zoom"]){transform:translateY(30px) rotate(-1.5deg);transform-origin:0 100%}'
+    + '@media (prefers-reduced-motion:reduce){button:active,.btn:active{transform:none!important}.btn:hover{animation:none!important}}';
   document.head.appendChild(css);
 
   // Count-ups: <span data-count="212">212</span> (decimals allowed, e.g. 4.8)

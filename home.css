@@ -362,3 +362,9 @@
     linear-gradient(180deg, transparent calc(50% - 16px), rgb(0 0 0 / .1) 50%, rgb(255 255 255 / .025) calc(50% + 1px), transparent calc(50% + 18px)); }
 @media (max-aspect-ratio: 3/4) { .mo-sheet { --w: 92vw; --h: calc(var(--w) * 1.1); } }
 @media (prefers-reduced-motion: reduce) { .intro .map-open { display: none; } }
+
+/* Hero search: a pill that ends in the accent "orb" (Airbnb pattern), echoing "Customers are searching" */
+.search-demo { padding: 7px 7px 7px 24px; box-shadow: var(--float), 0 0 0 6px rgb(255 255 255 / .06); }
+.search-demo .s-ico { display: none; }
+.search-demo::after { content: ""; flex: none; width: 44px; height: 44px; margin-left: auto; border-radius: 50%; background: var(--btn) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='6.5'/%3E%3Cpath d='m16 16 4 4'/%3E%3C/svg%3E") center / 20px no-repeat; }
+.tilt-group .work-card { transform-style: flat; will-change: auto; }

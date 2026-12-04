@@ -205,7 +205,7 @@
   .bag-head { display:flex; justify-content:space-between; align-items:center; padding:22px 24px; border-bottom:1px solid var(--line); }
   .bag h3 { font-family:"Fraunces", Georgia, serif; font-size:1.6rem; margin:0; }
   .bag .close { border:0; background:#f4ebdd; width:40px; height:40px; border-radius:50%; font-size:1.1rem; cursor:pointer; color:var(--brown); }
-  .bag-items { flex:1; overflow:auto; padding:8px 24px; }
+  .bag-items { flex:1; overflow:auto; overscroll-behavior:contain; padding:8px 24px; }
   .bag-empty { text-align:center; color:var(--soft); padding:50px 10px; }
   .bag-empty b { display:block; font-family:"Fraunces", Georgia, serif; font-size:1.3rem; color:var(--brown); margin-bottom:4px; }
   .line { display:grid; grid-template-columns:1fr auto auto; gap:12px; align-items:center; padding:14px 0; border-bottom:1px dashed var(--line); animation:fade .3s both; }
@@ -532,7 +532,7 @@
 </div>
 
 <script src="../sheet-content.js?v=20261204"></script>
-<script src="../sample.js?v=20261204c"></script>
+<script src="../sample.js?v=20261205"></script>
 <script>
 (function () {
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
